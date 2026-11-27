@@ -1,0 +1,59 @@
+name: Test and deploy Tensor Lab
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+      - run: npm ci --prefix webapp
+      - run: go test ./...
+        working-directory: api
+        env:
+          TENSOR_TEST_CONTRACT: '1'
+      - run: npm run cf:test --prefix webapp
+      - name: Smoke test production Compose
+        run: |
+          install -d -m 700 .data
+          export TENSOR_UID="$(id -u)" TENSOR_GID="$(id -g)"
+          docker compose up -d --build --wait
+          curl --retry 5 --retry-connrefused --fail --silent --output /dev/null http://127.0.0.1:4173/admin
+          curl --fail --silent http://127.0.0.1:4173/api/site | jq -e '.groups.other and (.people | length > 0)'
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cloudflare-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - run: npm ci --prefix webapp
+      - name: Migrate D1 and deploy Worker
+        run: npm run cf:deploy --prefix webapp
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

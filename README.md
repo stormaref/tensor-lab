@@ -38,7 +38,7 @@ npm run dev
 | `webapp/src/views/`, `webapp/src/components/` | Views compose shared member profiles, publication entries, research cards, and admin panels. |
 | `webapp/src/services/`, `utils/`, `features/` | HTTP client, DBLP XML parsing, and the interactive landscape. |
 | `webapp/src/assets/`, `webapp/public/assets/` | Styles processed by Vite and images served at stable URLs. |
-| `webapp/vite.config.mjs` | Vue single-file component compilation, multi-page builds, and the local API proxy. Production routing lives in `webapp/nginx.conf`. |
+| `webapp/vite.config.mjs` | Vue single-file component compilation, multi-page builds, and the local API proxy. Compose uses Nginx routing. Cloudflare uses Workers Static Assets. |
 | `api/main.go` | Starts the HTTP server and connects the Gin router, SQLite store, and DBLP client. |
 | `api/internal/httpapi/` | Gin routes, request decoding, and HTTP responses. |
 | `api/internal/middleware/` | API security headers, administrator authentication, and browser origin checks. |
@@ -66,7 +66,7 @@ go vet ./...
 
 The tests exercise authentication, profile revisions, legacy data, and duplicate imports using temporary databases. The VS Code Go extension formats Go files on save. To use breakpoints, stop the running API task to free port 8080, then select **Debug Tensor API** in Run and Debug. Go debugging uses Delve.
 
-Run `npm run build` in `webapp/` to compile the production pages into `dist/`. When changing the webapp, check the affected page through Vite and verify both mobile and desktop layouts. Keep API writes and validation in Go. Commit `webapp/package-lock.json` with npm dependency changes and `api/go.sum` with Go dependency changes.
+Run `npm run build` in `webapp/` to compile the production pages into `dist/`. When changing the webapp, check the affected page through Vite and verify both mobile and desktop layouts. Run the shared catalogue contract against both production backends when changing the API. Commit `webapp/package-lock.json` with npm dependency changes and `api/go.sum` with Go dependency changes.
 
 ## Production containers
 
@@ -82,3 +82,31 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). Compose binds this port to loopba
 Production Nginx limits requests to admin API routes by client IP (two per second, with bursts of ten). Both containers run as unprivileged users with read-only root filesystems. The web image uses precompiled Vue templates and a runtime-only build; the browser policy permits scripts from the same origin and blocks inline scripts, dynamic evaluation, and framing.
 
 For a public deployment, terminate HTTPS at a trusted reverse proxy in front of the loopback frontend port. Keep the Go listener private. Set `TENSOR_PUBLIC_ORIGIN` for the API to the exact external HTTPS origin (for example `https://tensor.example.edu`) so admin writes validate the browser origin behind TLS termination. Set the admin token through the deployment secret store, and restart the API after rotating it.
+
+## Cloudflare Workers and D1
+
+The hosted site serves the same Vue build and same-origin API as Compose. Workers Static Assets serves the four public and admin pages, and `webapp/worker/` handles API requests. D1 persists members, publication edits and imports across deployments. The Go and Worker backends use the same catalogue table names, document format and DBLP query.
+
+Run `npm ci` in `webapp/` before using Wrangler. For a local Cloudflare preview, put a development-only `TENSOR_ADMIN_TOKEN` of at least 32 characters in `webapp/.dev.vars` and run `npm run cf:dev`. Wrangler applies migrations to local D1 and prints the preview URL.
+
+For the configured production database, run `npx wrangler login` and `npm run cf:deploy` from `webapp/`. This builds the site, applies pending D1 migrations and deploys the Worker. The production admin panel uses the Worker secret `TENSOR_ADMIN_TOKEN`. Set or rotate it with `npx wrangler secret put TENSOR_ADMIN_TOKEN`. A new account needs its own binding, which can be created with `npx wrangler d1 create tensor-lab --binding DB --update-config`.
+
+### GitHub Actions
+
+Pull requests and pushes to `main` run the Go tests, the same authenticated catalogue checks on Go and D1, and a smoke test of the production Compose stack. After the checks pass on `main`, the deployment job applies D1 migrations and publishes the Worker. The job uses repository Actions secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Scope the API token to the deployment account with Workers Scripts Edit and D1 Edit permissions. The site administrator key lives on the Worker.
+
+Run the shared checks locally with `TENSOR_TEST_CONTRACT=1 go test ./...` in `api/` and `npm run cf:test` in `webapp/`. Both start isolated test databases.
+
+### Move the hosted catalogue to Compose
+
+During cutover, pause admin edits and export the two application tables from D1. Run from `webapp/` and choose a fresh private directory for the export:
+
+```sh
+umask 077
+export_dir="$(mktemp -d)"
+npx wrangler d1 export DB --remote --table members --table imported_papers --output "$export_dir/catalogue.sql"
+sqlite3 -bail "$export_dir/tensor.sqlite" < "$export_dir/catalogue.sql"
+sqlite3 -bail "$export_dir/tensor.sqlite" 'PRAGMA user_version = 2; PRAGMA integrity_check;'
+```
+
+Version 2 tells Go that the initial publications have already been seeded, preserving deletions. On the new Compose host, place the verified database in a fresh `.data/` directory before the first startup, give the API user write access, and follow **Production containers** above. Set the production origin and admin key for the new host. The two deployments have independent storage after the cutover.
