@@ -1,5 +1,7 @@
 <script setup>
 import { ref } from 'vue';
+import '@fontsource/stix-two-text/latin-400.css';
+import '@fontsource/stix-two-text/latin-400-italic.css';
 import AppButton from '../components/ui/AppButton.vue';
 import AppTextLink from '../components/ui/AppTextLink.vue';
 import LandscapePlot from '../components/LandscapePlot.vue';
@@ -32,7 +34,7 @@ const areas = [
     <div class="wrap hero-layout">
       <div class="intro">
         <p class="affiliation">Amirkabir University of Technology</p>
-        <h1 id="title">AI and<br>optimization.</h1>
+        <h1 id="title">AI and<br><em>optimization.</em></h1>
         <p class="lede">We study how neural networks learn to represent visual information and how optimization shapes what they learn.</p>
         <div class="actions"><AppButton variant="primary" href="#research">Explore research <span aria-hidden="true">↓</span></AppButton><AppTextLink href="/publications">Browse publications <span aria-hidden="true">→</span></AppTextLink></div>
       </div>
