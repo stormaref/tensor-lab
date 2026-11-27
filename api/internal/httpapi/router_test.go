@@ -322,3 +322,54 @@ func TestDeploymentOrigin(t *testing.T) {
 		}
 	}
 }
+
+func TestManualPapers(t *testing.T) {
+	f := newFixture(t)
+	const path = "/api/admin/manual-papers"
+	initial := f.site()
+	seed := initial.Papers[0]
+	p := services.Paper{Title: "A manual paper", Year: 2026, Group: "other", DOI: "10.1234/Test", Methods: []string{" Models ", "Models"}}
+	f.request("POST", path, p, "", 401)
+	f.request("POST", path, seed, testKey, 409)
+	f.request("POST", path, p, testKey, 201)
+	items := f.site().Papers
+	added := items[len(items)-1]
+	if added.Key != "" || added.Revision != 1 || added.DOI != "https://doi.org/10.1234/test" || added.Areas == nil || len(added.Methods) != 1 || added.Methods[0] != "Models" {
+		t.Fatal(added)
+	}
+	p.Title = "Different title with same DOI"
+	f.request("POST", path, p, testKey, 409)
+	added.Title = "Revised title"
+	added.URL = "javascript:alert(1)"
+	f.request("PUT", path+"/"+added.ID, added, testKey, 400)
+	added.URL = "https://example.org/paper"
+	f.request("PUT", path+"/"+added.ID, added, testKey, 200)
+	f.request("DELETE", path+"/"+added.ID, added, testKey, 409)
+	f.request("PUT", path+"/"+added.ID, added, testKey, 409)
+	f.request("PUT", path+"/"+seed.ID, seed, testKey, 200)
+	record := services.ImportRecord{Key: "conf/test/Isolated", Title: "Different DBLP paper", Kind: "Conference paper", Year: 2026}
+	f.request("POST", "/api/admin/import", map[string]any{"group": "other", "records": []services.ImportRecord{record}}, testKey, 200)
+	importID := "dblp-conf~test~Isolated"
+	f.request("DELETE", path+"/"+importID, map[string]int{"revision": 1}, testKey, 404)
+	f.request("PUT", path+"/"+importID, added, testKey, 404)
+	f.store.Close()
+	f.open()
+	var saved services.Paper
+	for _, paper := range f.site().Papers {
+		if paper.ID == added.ID {
+			saved = paper
+		}
+	}
+	if saved.Title != "Revised title" || saved.Revision != 2 {
+		t.Fatal(saved)
+	}
+	f.request("DELETE", path+"/"+saved.ID, saved, testKey, 200)
+	f.request("DELETE", path+"/"+seed.ID, map[string]int{"revision": 2}, testKey, 200)
+	f.store.Close()
+	f.open()
+	for _, paper := range f.site().Papers {
+		if paper.ID == seed.ID || paper.ID == added.ID {
+			t.Fatal("deleted paper reappeared")
+		}
+	}
+}

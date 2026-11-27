@@ -155,6 +155,8 @@ func readPapers(db *gorm.DB) ([]Paper, error) {
 		// Older imports may store the DBLP key only in the primary key column.
 		if recordKey.MatchString(row.Key) {
 			p.Key = row.Key
+		} else if p.Revision == 0 {
+			p.Revision = 1
 		}
 		papers = append(papers, p)
 	}

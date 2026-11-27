@@ -1,6 +1,6 @@
 <script setup>
 import AppTextLink from './ui/AppTextLink.vue';
-defineProps({ area: {type: Object, required: true} });
+defineProps({ area: {type: Object, required: true}, hasPaper: Boolean });
 </script>
 <template>
   <article class="card">
@@ -9,7 +9,7 @@ defineProps({ area: {type: Object, required: true} });
     </div>
     <div class="card-body">
       <h3>{{ area.title }}</h3><p>{{ area.question }}</p>
-      <AppTextLink :href="'#paper-' + area.id" :aria-label="'Related paper on ' + area.title">Related paper <span aria-hidden="true">→</span></AppTextLink>
+      <AppTextLink v-if="hasPaper" :href="'#paper-' + area.id" :aria-label="'Related paper on ' + area.title">Related paper <span aria-hidden="true">→</span></AppTextLink>
     </div>
   </article>
 </template>

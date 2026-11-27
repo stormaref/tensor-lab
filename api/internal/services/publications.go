@@ -17,18 +17,19 @@ import (
 )
 
 type Paper struct {
-	Key     string   `json:"key,omitempty"`
-	ID      string   `json:"id"`
-	Title   string   `json:"title"`
-	Year    int      `json:"year"`
-	Authors string   `json:"authors"`
-	Venue   string   `json:"venue"`
-	DOI     string   `json:"doi,omitempty"`
-	URL     string   `json:"url"`
-	Group   string   `json:"group"`
-	Areas   []string `json:"areas"`
-	Methods []string `json:"methods"`
-	Summary string   `json:"summary"`
+	Revision int      `json:"revision,omitempty"`
+	Key      string   `json:"key,omitempty"`
+	ID       string   `json:"id"`
+	Title    string   `json:"title"`
+	Year     int      `json:"year"`
+	Authors  string   `json:"authors"`
+	Venue    string   `json:"venue"`
+	DOI      string   `json:"doi,omitempty"`
+	URL      string   `json:"url"`
+	Group    string   `json:"group"`
+	Areas    []string `json:"areas"`
+	Methods  []string `json:"methods"`
+	Summary  string   `json:"summary"`
 }
 
 type ImportRecord struct {
@@ -193,7 +194,9 @@ func (s *Store) ImportPublications(ctx context.Context, group string, records []
 	known := map[string]bool{}
 	remember := func(p Paper) {
 		known[titleKey(p)] = true
-		known[strings.ToLower(p.URL)] = true
+		if p.URL != "" {
+			known[strings.ToLower(p.URL)] = true
+		}
 		if p.DOI != "" {
 			known[strings.ToLower(p.DOI)] = true
 		}

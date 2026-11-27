@@ -1,10 +1,12 @@
 <script setup>
+import { ref } from 'vue';
 import AppButton from '../components/ui/AppButton.vue';
 import AppTextLink from '../components/ui/AppTextLink.vue';
 import LandscapePlot from '../components/LandscapePlot.vue';
 import ResearchCard from '../components/ResearchCard.vue';
 import LabView from './LabView.vue';
 
+const cataloguePapers = ref([]);
 const areas = [
   {
     "id": "learning",
@@ -41,7 +43,7 @@ const areas = [
   <section id="research" class="section wrap" aria-labelledby="research-title">
     <div class="section-heading"><h2 id="research-title">Research areas</h2></div>
     <div class="cards">
-      <ResearchCard v-for="area in areas" :key="area.id" :area="area" />
+      <ResearchCard v-for="area in areas" :key="area.id" :area="area" :has-paper="cataloguePapers.some(p => p.id === 'paper-' + area.id)" />
     </div>
   </section>
 
@@ -54,7 +56,7 @@ const areas = [
 
   <section id="people" class="section wrap" aria-labelledby="people-title">
     <div class="section-heading people-heading"><h2 id="people-title">Current members</h2><AppTextLink href="/people">View member profiles <span aria-hidden="true">→</span></AppTextLink></div>
-    <LabView view="home" />
+    <LabView view="home" @loaded="cataloguePapers = $event.papers" />
   </section>
 
   <section id="contact" class="contact" aria-labelledby="contact-title"><div class="wrap contact-layout">

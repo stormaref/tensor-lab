@@ -7,7 +7,7 @@ defineProps({ paper: { type: Object, required: true }, featured: Boolean });
     <span class="year">{{ paper.year }}</span>
     <div>
       <p v-if="featured" class="venue">{{ paper.venue }}</p>
-      <component :is="featured ? 'h4' : 'h3'"><a :href="paper.url">{{ paper.title }}</a></component>
+      <component :is="featured ? 'h4' : 'h3'"><a v-if="paper.url || paper.doi" :href="paper.url || paper.doi">{{ paper.title }}</a><template v-else>{{ paper.title }}</template></component>
       <p class="authors">{{ paper.authors }}</p>
       <template v-if="!featured">
         <p class="venue">{{ paper.venue }}</p>

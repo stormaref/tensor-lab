@@ -39,6 +39,9 @@ func New(store *services.Store, client *http.Client, token, publicOrigin string)
 	admin.DELETE("/people/:id", h.removeMember)
 	admin.POST("/dblp", h.bibliography)
 	admin.POST("/import", h.importPublications)
+	admin.POST("/manual-papers", h.saveManualPaper)
+	admin.PUT("/manual-papers/:id", h.saveManualPaper)
+	admin.DELETE("/manual-papers/:id", h.removeManualPaper)
 	admin.PUT("/papers/category", h.updatePaperCategory)
 
 	// Gin's method and path fallbacks are outside the admin route group.
@@ -214,6 +217,37 @@ func (h handlers) updatePaperCategory(c *gin.Context) {
 		return
 	}
 	if err := h.store.UpdatePaperCategory(c.Request.Context(), input.Key, input.Group); err != nil {
+		respondError(c, err)
+		return
+	}
+	c.JSON(200, gin.H{"ok": true})
+}
+
+func (h handlers) saveManualPaper(c *gin.Context) {
+	var p services.Paper
+	if !readJSON(c, &p, 128000) {
+		return
+	}
+	id, err := h.store.SaveManualPaper(c.Request.Context(), c.Param("id"), p)
+	if err != nil {
+		respondError(c, err)
+		return
+	}
+	status := http.StatusOK
+	if c.Request.Method == http.MethodPost {
+		status = http.StatusCreated
+	}
+	c.JSON(status, gin.H{"id": id})
+}
+
+func (h handlers) removeManualPaper(c *gin.Context) {
+	var input struct {
+		Revision int `json:"revision"`
+	}
+	if !readJSON(c, &input, 4096) {
+		return
+	}
+	if err := h.store.RemoveManualPaper(c.Request.Context(), c.Param("id"), input.Revision); err != nil {
 		respondError(c, err)
 		return
 	}

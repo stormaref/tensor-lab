@@ -6,7 +6,7 @@ defineProps({
   multiline: Boolean
 });
 
-const [value, modifiers] = defineModel({ type: String });
+const [value, modifiers] = defineModel({ type: [String, Number] });
 
 function normalize(event) {
   if (modifiers.trim) event.target.value = event.target.value.trim();
