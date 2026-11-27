@@ -5,6 +5,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY vite.config.mjs *.html ./
 COPY src/ ./src/
 COPY public/ ./public/
+ARG SITE_ORIGIN
 RUN npm run build
 
 FROM nginx:stable-alpine

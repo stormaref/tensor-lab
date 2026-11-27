@@ -19,7 +19,15 @@ test('Cloudflare routes, authentication and concurrent catalogue updates', async
     const res = await server.fetch(page);
     assert.equal(res.status, 200, page);
     assert.match(res.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+    const html = await res.text();
+    const canonical = new URL(page, process.env.SITE_ORIGIN || 'https://tensor-lab.stormaref.workers.dev');
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical.href}">`), page);
+    assert.ok(html.includes(`property="og:url" content="${canonical.href}"`), page);
+    assert.ok(html.includes(`property="og:image" content="${canonical.origin}/assets/tensor-lab-preview.jpg"`), page);
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), page);
   }
+  assert.match((await server.fetch('/assets/tensor-lab-preview.jpg', { method: 'HEAD' })).headers.get('content-type'), /^image\/jpeg/);
+  assert.match((await server.fetch('/favicon.svg', { method: 'HEAD' })).headers.get('content-type'), /^image\/svg\+xml/);
   for (const [url, target] of [['/index.html?a=1', '/?a=1'], ['/index/', '/'], ['/index', '/'], ['/admin/', '/admin'], ['/people.html', '/people']]) {
     const res = await server.fetch(url, { redirect: 'manual' });
     assert.ok([301, 302, 307, 308].includes(res.status), url);

@@ -85,7 +85,7 @@ For a public deployment, terminate HTTPS at a trusted reverse proxy in front of 
 
 ## Cloudflare Workers and D1
 
-The hosted site serves the same Vue build and same-origin API as Compose. Workers Static Assets serves the four public and admin pages, and `webapp/worker/` handles API requests. D1 persists members, publication edits and imports across deployments. The Go and Worker backends use the same catalogue table names, document format and DBLP query.
+The hosted site serves the same Vue build and same-origin API as Compose. Set the build-time `SITE_ORIGIN` when publishing on a different hostname so canonical links and social previews point to that deployment. For Compose, pass it with `docker compose build --build-arg SITE_ORIGIN=https://lab.example.edu webapp`. Workers Static Assets serves the four public and admin pages, and `webapp/worker/` handles API requests. D1 persists members, publication edits and imports across deployments. The Go and Worker backends use the same catalogue table names, document format and DBLP query.
 
 Run `npm ci` in `webapp/` before using Wrangler. For a local Cloudflare preview, put a development-only `TENSOR_ADMIN_TOKEN` of at least 32 characters in `webapp/.dev.vars` and run `npm run cf:dev`. Wrangler applies migrations to local D1 and prints the preview URL.
 

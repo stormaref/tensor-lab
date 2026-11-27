@@ -1,10 +1,57 @@
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 
-const pages = ['index', 'people', 'publications', 'admin'];
+const pageMetadata = {
+  index: {
+    title: 'Tensor Lab — AI and Optimization',
+    description: 'Tensor Lab at Amirkabir University of Technology studies machine learning, optimal control, and numerical methods. Explore our research, people, and publications.'
+  },
+  people: {
+    title: 'People · Tensor Lab',
+    description: 'Meet the researchers at Tensor Lab, explore their work in AI and optimization, and find their publications and profiles.'
+  },
+  publications: {
+    title: 'Publications · Tensor Lab',
+    description: 'Browse Tensor Lab papers on machine learning, optimization, and numerical methods by research area, topic, and method.'
+  },
+  admin: {
+    title: 'Lab administration · Tensor Lab',
+    description: 'Sign in to manage Tensor Lab member profiles and publications.'
+  }
+};
+const pages = Object.keys(pageMetadata);
+const siteOrigin = new URL(process.env.SITE_ORIGIN || 'https://tensor-lab.stormaref.workers.dev').origin;
+
+function pageHead(_html, { filename }) {
+  const page = basename(filename, '.html');
+  if (!Object.hasOwn(pageMetadata, page)) return;
+  const { title, description } = pageMetadata[page];
+  const url = new URL(page === 'index' ? '/' : '/' + page, siteOrigin).href;
+  const image = new URL('/assets/tensor-lab-preview.jpg', siteOrigin).href;
+  const imageAlt = 'Tensor Lab at Amirkabir University of Technology. AI and optimization beside a plotted optimization landscape.';
+  const openGraph = {
+    'og:type': 'website', 'og:site_name': 'Tensor Lab', 'og:locale': 'en_US',
+    'og:url': url, 'og:title': title, 'og:description': description,
+    'og:image': image, 'og:image:type': 'image/jpeg', 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': imageAlt
+  };
+  const metadata = {
+    description, 'theme-color': '#155d4d',
+    'twitter:card': 'summary_large_image', 'twitter:title': title, 'twitter:description': description,
+    'twitter:image': image, 'twitter:image:alt': imageAlt
+  };
+  return [
+    { tag: 'title', children: title },
+    { tag: 'link', attrs: { rel: 'canonical', href: url } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' } },
+    { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' } },
+    ...Object.entries(openGraph).map(([property, content]) => ({ tag: 'meta', attrs: { property, content } })),
+    ...Object.entries(metadata).map(([name, content]) => ({ tag: 'meta', attrs: { name, content } }))
+  ].map(tag => ({ ...tag, injectTo: 'head' }));
+}
 const redirects = new Map([['/index', '/']]);
 for (const page of pages) {
   const path = page === 'index' ? '/' : '/' + page;
@@ -51,7 +98,7 @@ function localAdminProxy(proxy) {
 }
 
 export default defineConfig(({ command, isPreview }) => ({
-  plugins: [vue(), {
+  plugins: [vue(), { name: 'page-metadata', transformIndexHtml: pageHead }, {
     name: 'canonical-page-urls',
     configureServer: redirectPageAliases,
     configurePreviewServer: redirectPageAliases
