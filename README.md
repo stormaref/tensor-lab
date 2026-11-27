@@ -4,7 +4,7 @@ Tensor is the AI and optimization lab at Amirkabir University of Technology. Its
 
 ## Start developing in VS Code
 
-1. Open the **project root** in VS Code. It contains `go.work`, `api/`, `webapp/`, and `.vscode/`.
+1. Open the **project root** in VS Code so the development tasks can find the Go module in `api/` and the Vue app in `webapp/`.
 2. Have Go 1.26, a C compiler for the SQLite driver, and Node.js with npm available on your PATH. Node.js 24 matches the frontend Dockerfile.
 3. Install the locked frontend dependencies once from the root with `npm ci --prefix webapp`. Go downloads its modules on the first run.
 4. Open the Command Palette (`⇧⌘P` on macOS or `Ctrl+Shift+P` on Windows/Linux). Select **Tasks: Run Task**, then **Start Tensor dev stack**.
