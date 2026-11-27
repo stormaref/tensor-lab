@@ -50,6 +50,7 @@ On first startup the API creates `.data/admin-token` and `.data/tensor.sqlite` u
 
 - **People** lets you edit names, roles, research biographies, portraits, and social links. Current members appear on the homepage and in the directory. Former members appear in the directory. Removing a profile preserves its papers.
 - **DBLP import** accepts a DBLP author URL, a PID such as `31/9367`, or an author XML export. Preview the records, select the papers and category, then confirm. The API validates the selection and skips existing publications.
+- **Imported papers** lets you select a previously imported paper, change its catalogue category, and save. The public publications page uses the updated category and research area.
 
 ## Test and debug
 

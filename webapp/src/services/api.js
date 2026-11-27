@@ -26,6 +26,7 @@ export function createAdminApi(getToken) {
       : admin('people', 'POST', member),
     removeMember: member => admin('people/' + encodeURIComponent(member.id), 'DELETE', { revision: member.revision }),
     bibliography: source => admin('dblp', 'POST', { source }),
+    updatePaperCategory: (key, group) => admin('papers/category', 'PUT', { key, group }),
     importPapers: (records, group) => admin('import', 'POST', { records, group })
   };
 }

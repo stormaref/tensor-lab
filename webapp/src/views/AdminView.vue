@@ -7,11 +7,13 @@
   <template v-else><div class="admin-tools">
     <AppButton type="button" :aria-pressed="tab==='people'" :disabled="busy" @click="switchTab('people')">People</AppButton>
     <AppButton type="button" :aria-pressed="tab==='dblp'" :disabled="busy" @click="switchTab('dblp')">DBLP import</AppButton>
+    <AppButton type="button" :aria-pressed="tab==='papers'" :disabled="busy" @click="switchTab('papers')">Imported papers</AppButton>
     <AppButton v-if="token" type="button" class="sign-out" :disabled="busy" @click="signOut()">Sign out</AppButton>
   </div>
 
     <MemberManager v-show="tab === 'people'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" :error="error" />
     <DblpImport v-show="tab === 'dblp'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" />
+    <PaperCategories v-show="tab === 'papers'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" />
   </template>
 </template>
 
@@ -21,6 +23,7 @@ import AppTextField from '../components/ui/AppTextField.vue';
 import { ref } from 'vue';
 import MemberManager from '../components/admin/MemberManager.vue';
 import DblpImport from '../components/admin/DblpImport.vue';
+import PaperCategories from '../components/admin/PaperCategories.vue';
 import { createAdminApi, getSite } from '../services/api.js';
 
 const token = ref('');
