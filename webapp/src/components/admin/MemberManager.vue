@@ -18,9 +18,15 @@
       <AppTextField label="Homepage introduction" multiline v-model.trim="editing.intro" maxlength="600" rows="2" />
       <AppTextField label="Profile biography" multiline v-model.trim="editing.bio" maxlength="5000" rows="4" />
       <h3>Social and profile links</h3><div v-for="(link,i) in editing.links" :key="i" class="link-editor">
-        <AppTextField label="Label" v-model.trim="link.label" required maxlength="80" placeholder="LinkedIn" /><AppTextField label="URL" v-model.trim="link.url" type="url" required maxlength="1800" placeholder="https://" />
+        <AppTextField :id="'link-label-'+i" label="Label" v-model.trim="link.label" required maxlength="80" placeholder="LinkedIn" /><AppTextField :id="'link-url-'+i" label="URL" v-model.trim="link.url" type="url" required maxlength="1800" placeholder="https://" />
         <AdminActionButton action="remove" :label="'Remove link ' + (i + 1) + (link.label ? ' (' + link.label + ')' : '')" @click="editing.links.splice(i,1)" /></div>
-      <AppButton type="button" :disabled="editing.links.length>=20" @click="editing.links.push({label:'',url:''})">Add link</AppButton>
+      <div class="add-profile-link">
+        <AppSelect label="Link to add" v-model="linkPreset" :disabled="editing.links.length>=20">
+          <option v-for="preset in profileLinkPresets" :key="preset.icon" :value="preset.label">{{ preset.label }}</option>
+          <option value="">Custom link</option>
+        </AppSelect>
+        <AppButton type="button" :disabled="editing.links.length>=20" @click="addLink">Add link</AppButton>
+      </div>
       <div class="links"><AppButton variant="primary" type="submit">{{ busy ? 'Saving…' : 'Save member' }}</AppButton><AppButton type="button" @click="cancelEdit">Cancel</AppButton></div></fieldset>
     </form>
   </section>
@@ -32,6 +38,7 @@ import AdminActionButton from './AdminActionButton.vue';
 import AppSelect from '../ui/AppSelect.vue';
 import AppTextField from '../ui/AppTextField.vue';
 import { nextTick, ref } from 'vue';
+import { profileLinkPresets } from '../../utils/profileLinks.js';
 
 const props = defineProps({
   site: { type: Object, required: true },
@@ -43,6 +50,13 @@ const props = defineProps({
 });
 const editing = ref(null);
 const remove = ref(null);
+const linkPreset = ref(profileLinkPresets[0].label);
+
+function addLink() {
+  const index = editing.value.links.length;
+  editing.value.links.push({ label: linkPreset.value, url: '' });
+  focusControl((linkPreset.value ? 'link-url-' : 'link-label-') + index);
+}
 
 async function focusControl(id) {
   await nextTick();
@@ -50,6 +64,7 @@ async function focusControl(id) {
 }
 
 function edit(person) {
+  linkPreset.value = profileLinkPresets[0].label;
   editing.value = person ? JSON.parse(JSON.stringify(person)) : {
     name: '', role: '', intro: '', bio: '', photo: '', current: true, links: []
   };

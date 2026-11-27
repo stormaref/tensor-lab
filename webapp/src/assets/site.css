@@ -146,6 +146,8 @@ details p { max-width: 45rem; padding: .1rem 0 .6rem; }
 .profile-body { max-width: 65ch; }
 .profile-body > p { color: var(--muted); }
 .profile-body .links { margin-top: .35rem; gap: .15rem 1.2rem; }
+.profile-link { gap: .35rem; }
+.profile-link svg { flex: none; }
 .profile h3 { margin-top: 1rem; font: 600 1rem var(--sans); }
 .profile ul { margin: .5rem 0 0; padding-left: 1.25rem; }
 .profile li + li { margin-top: .5rem; }
@@ -228,6 +230,7 @@ footer > span { font-size: .9rem; color: var(--muted); }
 .admin-form :is(input,textarea,select), .import-review select { display: block; width: 100%; min-width: 0; padding: .7rem .8rem; font: inherit; font-weight: 400; color: var(--ink); border: 1px solid #91998f; background: var(--white); border-radius: .35rem; }
 .admin-form textarea { resize: vertical; }
 .link-editor { display: grid; grid-template-columns: minmax(7rem,1fr) minmax(12rem,2fr) auto; align-items: end; gap: .6rem; }
+.add-profile-link { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
 .confirm,.admin-notice,.admin-error { padding: 1rem; background: #f4e8df; border-radius: .35rem; }
 .confirm { width: 100%; }
 #admin-app .confirm .destructive { background: #863e2c; border-color: #863e2c; color: white; }
