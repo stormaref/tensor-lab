@@ -13,6 +13,8 @@ The task runs `go run .` in `api/` and `npm run dev` in `webapp/` in separate te
 
 For a Go change, restart **Run Tensor API** using **Tasks: Restart Running Task**. Vite watches frontend edits. To stop development, use **Tasks: Terminate Task** for each service.
 
+Open `/admin` on the local Vite URL to enter the admin panel without typing a key. The dev server supplies the API key for loopback requests. If you override `TENSOR_ADMIN_TOKEN` or `TENSOR_DATA_DIR`, start Go and Vite with the same settings. Production and preview builds use the admin sign-in form.
+
 ### Run from a terminal
 
 Run these commands in **two terminals**, each starting at the project root:

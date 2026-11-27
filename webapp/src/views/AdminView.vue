@@ -1,6 +1,7 @@
 <template>
 <p v-if="error" class="admin-error" role="alert">{{error}}</p><p v-if="notice" class="admin-notice" role="status">{{notice}}</p>
-  <form v-if="!loggedIn" class="admin-form login" @submit.prevent="signIn">
+  <p v-if="checkingSession" role="status">Opening admin panel…</p>
+  <form v-else-if="!loggedIn" class="admin-form login" @submit.prevent="signIn">
     <h2>Administrator sign-in</h2><AppTextField label="Admin access key" v-model="token" type="password" required autocomplete="current-password" />
     <AppButton variant="primary" :disabled="busy" type="submit">{{ busy ? 'Signing in…' : 'Sign in' }}</AppButton>
   </form>
@@ -20,7 +21,7 @@
 <script setup>
 import AppButton from '../components/ui/AppButton.vue';
 import AppTextField from '../components/ui/AppTextField.vue';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import MemberManager from '../components/admin/MemberManager.vue';
 import DblpImport from '../components/admin/DblpImport.vue';
 import PaperCategories from '../components/admin/PaperCategories.vue';
@@ -34,6 +35,18 @@ const site = ref({ people: [], papers: [], groups: {} });
 const notice = ref('');
 const error = ref('');
 const api = createAdminApi(() => token.value);
+const checkingSession = ref(import.meta.env.DEV);
+
+onMounted(async () => {
+  if (!checkingSession.value) return;
+  try {
+    await openSession();
+  } catch (e) {
+    if (e.status !== 401) error.value = e.message;
+  } finally {
+    checkingSession.value = false;
+  }
+});
 
 function switchTab(next) {
   tab.value = next;
@@ -65,11 +78,13 @@ async function refresh() {
   site.value = await getSite();
 }
 
+async function openSession() {
+  await api.session();
+  await refresh();
+  loggedIn.value = true;
+}
+
 function signIn() {
-  return run(async () => {
-    await api.session();
-    await refresh();
-    loggedIn.value = true;
-  });
+  return run(openSession);
 }
 </script>
