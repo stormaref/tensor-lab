@@ -113,7 +113,7 @@ func (s *Store) Catalogue(ctx context.Context) (Catalogue, error) {
 	result := Catalogue{People: []Member{}, Groups: s.seed.Groups}
 	db := s.db.WithContext(ctx)
 	var rows []memberRow
-	if err := db.Where("profile IS NOT NULL").Order("rowid").Find(&rows).Error; err != nil {
+	if err := db.Omit("portrait").Where("profile IS NOT NULL").Order("rowid").Find(&rows).Error; err != nil {
 		return result, err
 	}
 	directory := make(map[string]Member, len(rows))

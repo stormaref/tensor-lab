@@ -271,7 +271,7 @@ func TestAdminBoundaryAndLimits(t *testing.T) {
 	} {
 		f.request(tc.method, tc.path, nil, tc.key, tc.status)
 	}
-	f.request("POST", "/api/admin/people", map[string]string{"bio": strings.Repeat("x", 64000)}, testKey, 413)
+	f.request("POST", "/api/admin/people", map[string]string{"bio": strings.Repeat("x", memberBodyLimit)}, testKey, 413)
 	for _, tc := range []struct {
 		origin, fetchSite, media string
 		status                   int

@@ -17,13 +17,22 @@ export async function verifyCatalogue(request, token) {
   assert.deepEqual(initial.people, seed.people);
   assert.deepEqual(initial.papers.map(p => p.id), seed.papers.map(p => p.id));
 
-  const created = await admin('people', 'POST', { ...initial.people[0], name: 'New member' });
+  const jpeg = await readFile(new URL('../public/assets/aref-azizian.jpg', import.meta.url));
+  const created = await admin('people', 'POST', { ...initial.people[0], name: 'New member', photo: 'data:image/jpeg;base64,' + jpeg.toString('base64') });
   assert.equal(created.status, 201);
-  const memberPath = 'people/' + (await created.json()).id;
-  const profile = { ...initial.people[0], name: 'Edited member', revision: 1 };
+  const memberId = (await created.json()).id;
+  const memberPath = 'people/' + memberId;
+  const profile = (await site()).people.find(p => p.id === memberId);
+  assert.ok(profile.photo.startsWith('/api/people/'));
+  const portrait = await request(profile.photo);
+  assert.equal(portrait.headers.get('content-type'), 'image/jpeg');
+  assert.deepEqual(Buffer.from(await portrait.arrayBuffer()), jpeg);
+  profile.name = 'Edited member';
   assert.equal((await admin(memberPath, 'PUT', profile)).status, 200);
   assert.equal((await admin(memberPath, 'PUT', profile)).status, 409);
+  assert.equal((await request(profile.photo, { method: 'HEAD' })).status, 200);
   assert.equal((await admin(memberPath, 'DELETE', { revision: 2 })).status, 200);
+  assert.equal((await request(profile.photo)).status, 404);
 
   const manual = await admin('manual-papers', 'POST', { title: 'New manual paper', year: 2024, group: 'other' });
   assert.equal(manual.status, 201);

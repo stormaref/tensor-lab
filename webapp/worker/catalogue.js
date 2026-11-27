@@ -1,5 +1,5 @@
 import seed from '../../api/internal/services/seed.json';
-import { check, importedPaper, manualPaper, member, recordKey } from './validation.js';
+import { check, importedPaper, manualPaper, member, portrait, recordKey } from './validation.js';
 
 const selectPapers = "SELECT dblp_key, paper FROM imported_papers ORDER BY CASE WHEN dblp_key LIKE 'seed:%' THEN 0 ELSE 1 END, rowid";
 const version = 'SELECT revision FROM catalogue_version WHERE id = 1';
@@ -24,20 +24,28 @@ export async function catalogue(db) {
 }
 
 export async function changeMember(db, method, id, input) {
-  const profile = method === 'DELETE' ? null : member(input);
   if (method === 'POST') {
     id = crypto.randomUUID().replaceAll('-', '');
-    await db.prepare('INSERT INTO members (id, profile, revision) VALUES (?, ?, 1)')
-      .bind(id, JSON.stringify({ ...profile, id, featured: [], revision: 1 })).run();
+    const { photo, bytes } = portrait(input.photo, '', id, 1);
+    const profile = member(input, photo);
+    await db.prepare('INSERT INTO members (id, profile, revision, portrait) VALUES (?, ?, 1, ?)')
+      .bind(id, JSON.stringify({ ...profile, id, featured: [], revision: 1 }), bytes).run();
     return { id };
   }
   const row = await db.prepare('SELECT profile, revision FROM members WHERE id = ? AND profile IS NOT NULL').bind(id).first();
   check(row, 'This member has been removed.', 404);
   const conflict = 'This profile changed. Reload the directory and try again.';
   check(row.revision === input.revision, conflict, 409);
-  const document = profile && JSON.stringify({ ...profile, id, revision: row.revision + 1, featured: JSON.parse(row.profile).featured });
-  const result = await db.prepare('UPDATE members SET profile = ?, revision = revision + 1 WHERE id = ? AND revision = ?')
-    .bind(document, id, row.revision).run();
+  const previous = JSON.parse(row.profile);
+  let document = null, bytes = null, keep = false;
+  if (method !== 'DELETE') {
+    const upload = portrait(input.photo, previous.photo, id, row.revision + 1);
+    bytes = upload.bytes;
+    keep = upload.photo === previous.photo && bytes === null;
+    document = JSON.stringify({ ...member(input, upload.photo), id, revision: row.revision + 1, featured: previous.featured });
+  }
+  const result = await db.prepare('UPDATE members SET profile = ?, portrait = CASE WHEN ? THEN portrait ELSE ? END, revision = revision + 1 WHERE id = ? AND revision = ?')
+    .bind(document, Number(keep), bytes, id, row.revision).run();
   check(result.meta.changes === 1, conflict, 409);
   return { ok: true };
 }

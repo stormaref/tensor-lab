@@ -277,3 +277,5 @@ footer { justify-content: space-between; flex-wrap: wrap; gap: 1rem 1.5rem; padd
   .admin-row .member-status { grid-column: 1; }
   .admin-row .member-actions { grid-area: 1 / 2 / 3 / 3; }
 }
+.portrait-editor { display: grid; gap: .5rem; }
+.portrait-editor .links { align-items: center; }

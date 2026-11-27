@@ -10,9 +10,14 @@ const routes = [
     return new Response(null, { status: 204 });
   } },
   { path: /^\/api\/site$/, methods: ['GET', 'HEAD'], run: ({ db }) => catalogue(db) },
+  { path: /^\/api\/people\/([^/]+)\/portrait$/, methods: ['GET', 'HEAD'], async run({ db, id }) {
+    const row = await db.prepare('SELECT portrait FROM members WHERE id = ? AND profile IS NOT NULL AND portrait IS NOT NULL').bind(id).first();
+    check(row, 'Portrait not found.', 404);
+    return new Response(new Uint8Array(row.portrait), { headers: { 'Content-Type': 'image/jpeg' } });
+  } },
   { path: /^\/api\/admin\/session$/, methods: ['GET', 'HEAD'], run: () => ok },
-  { path: /^\/api\/admin\/people$/, methods: ['POST'], status: 201, run: ({ db, input }) => changeMember(db, 'POST', null, input) },
-  { path: /^\/api\/admin\/people\/([^/]+)$/, methods: ['PUT', 'DELETE'], run: ({ db, method, id, input }) => changeMember(db, method, id, input) },
+  { path: /^\/api\/admin\/people$/, methods: ['POST'], status: 201, limit: 256 * 1024, run: ({ db, input }) => changeMember(db, 'POST', null, input) },
+  { path: /^\/api\/admin\/people\/([^/]+)$/, methods: ['PUT', 'DELETE'], limit: 256 * 1024, run: ({ db, method, id, input }) => changeMember(db, method, id, input) },
   { path: /^\/api\/admin\/manual-papers$/, methods: ['POST'], status: 201, limit: 128000,
     run: ({ db, input }) => changePapers(db, 'POST', null, input) },
   { path: /^\/api\/admin\/manual-papers\/([^/]+)$/, methods: ['PUT', 'DELETE'], limit: 128000,

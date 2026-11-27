@@ -4,6 +4,7 @@ package services
 type memberRow struct {
 	ID       string  `gorm:"column:id;type:text;primaryKey;not null"`
 	Profile  *string `gorm:"column:profile;type:text"`
+	Portrait []byte  `gorm:"column:portrait;type:blob"`
 	Revision *int    `gorm:"column:revision;not null;default:1"`
 }
 

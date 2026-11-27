@@ -32,7 +32,7 @@ type Member struct {
 	Revision int          `json:"revision"`
 }
 
-var localPhoto = regexp.MustCompile(`^assets/[\w.-]+$`)
+var localPhoto = regexp.MustCompile(`^/?assets/[\w.-]+$`)
 
 func field(value *string, label string, max int, required bool) error {
 	*value = strings.TrimSpace(*value)
@@ -69,14 +69,8 @@ func (p *Member) validate() error {
 	if err := field(&p.Bio, "biography", 5000, false); err != nil {
 		return err
 	}
-	if err := field(&p.Photo, "portrait URL", 1800, false); err != nil {
-		return err
-	}
 	if p.Current == nil {
 		return failure(Invalid, "Choose a member status.")
-	}
-	if !validURL(p.Photo, true) {
-		return failure(Invalid, "Enter a valid HTTPS portrait URL.")
 	}
 	if p.Links == nil || len(p.Links) > 20 {
 		return failure(Invalid, "Supply up to 20 profile links.")
@@ -105,10 +99,16 @@ func (s *Store) CreateMember(ctx context.Context, p Member) (string, error) {
 		return "", err
 	}
 	p.ID, p.Featured, p.Revision = hex.EncodeToString(id), []string{}, 1
+	photo, data, err := preparePortrait(p.Photo, "", p.ID, p.Revision)
+	if err != nil {
+		return "", err
+	}
+	p.Photo = photo
 	row, err := encodeMember(p)
 	if err != nil {
 		return "", err
 	}
+	row.Portrait = data
 	err = s.db.WithContext(ctx).Create(&row).Error
 	return p.ID, err
 }
@@ -127,7 +127,7 @@ func (s *Store) RemoveMember(ctx context.Context, id string, revision *int) erro
 func (s *Store) changeMember(ctx context.Context, id string, revisionExpected *int, replacementProfile *Member) error {
 	return s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var row memberRow
-		err := tx.Where("id = ? AND profile IS NOT NULL", id).Take(&row).Error
+		err := tx.Omit("portrait").Where("id = ? AND profile IS NOT NULL", id).Take(&row).Error
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return failure(Missing, "This member has been removed.")
 		}
@@ -137,7 +137,7 @@ func (s *Store) changeMember(ctx context.Context, id string, revisionExpected *i
 		if revisionExpected == nil || *revisionExpected != *row.Revision {
 			return failure(Conflict, "This profile changed. Reload the directory and try again.")
 		}
-		var profile *string
+		changes := map[string]any{"profile": nil, "revision": *row.Revision + 1}
 		if replacementProfile != nil {
 			var previous Member
 			if err := json.Unmarshal([]byte(*row.Profile), &previous); err != nil {
@@ -145,14 +145,24 @@ func (s *Store) changeMember(ctx context.Context, id string, revisionExpected *i
 			}
 			p := *replacementProfile
 			p.ID, p.Revision, p.Featured = id, *row.Revision+1, previous.Featured
+			photo, data, err := preparePortrait(p.Photo, previous.Photo, id, p.Revision)
+			if err != nil {
+				return err
+			}
+			p.Photo = photo
+			if photo != previous.Photo || data != nil {
+				changes["portrait"] = data
+			}
 			encoded, err := encodeMember(p)
 			if err != nil {
 				return err
 			}
-			profile = encoded.Profile
+			changes["profile"] = encoded.Profile
+		} else {
+			changes["portrait"] = nil
 		}
 		update := tx.Model(&memberRow{}).Where("id = ? AND revision = ?", id, *revisionExpected).
-			Updates(map[string]any{"profile": profile, "revision": *revisionExpected + 1})
+			Updates(changes)
 		if update.Error != nil {
 			return update.Error
 		}

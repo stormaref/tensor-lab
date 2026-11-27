@@ -16,7 +16,7 @@
     <form v-else class="admin-form" @submit.prevent="save"><h2>{{editing.id?'Edit member':'Add member'}}</h2>
       <fieldset :disabled="busy"><AppTextField id="member-name" label="Name" required maxlength="150" v-model.trim="editing.name" /><AppTextField label="Role" required maxlength="120" v-model.trim="editing.role" placeholder="PhD student" />
       <AppSelect label="Status" v-model="editing.current"><option :value="true">Current member</option><option :value="false">Former member</option></AppSelect>
-      <AppTextField label="Portrait URL" maxlength="1800" v-model.trim="editing.photo" placeholder="Leave blank for the default avatar" />
+      <PortraitEditor v-model="editing.photo" :run="run" />
       <AppTextField label="Homepage introduction" multiline v-model.trim="editing.intro" maxlength="600" rows="2" />
       <AppTextField label="Profile biography" multiline v-model.trim="editing.bio" maxlength="5000" rows="4" />
       <h3>Social and profile links</h3><div v-for="(link,i) in editing.links" :key="i" class="link-editor">
@@ -39,6 +39,7 @@ import AppButton from '../ui/AppButton.vue';
 import AdminActionButton from './AdminActionButton.vue';
 import AppSelect from '../ui/AppSelect.vue';
 import AppTextField from '../ui/AppTextField.vue';
+import PortraitEditor from './PortraitEditor.vue';
 import { nextTick, ref } from 'vue';
 import { profileLinkPresets } from '../../utils/profileLinks.js';
 

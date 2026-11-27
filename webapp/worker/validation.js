@@ -26,9 +26,23 @@ function validURL(value, schemes) {
   }
 }
 
-export function member(input) {
-  const photo = field(input.photo, 'portrait URL', 1800);
-  check(!photo || /^assets\/[\w.-]+$/.test(photo) || validURL(photo, ['https:']), 'Enter a valid HTTPS portrait URL.');
+export function portrait(value, previous, id, revision) {
+  const prefix = 'data:image/jpeg;base64,';
+  if (typeof value === 'string' && value.startsWith(prefix)) {
+    const encoded = value.slice(prefix.length);
+    check(encoded.length <= 174764, 'The portrait is too large.', 413);
+    let binary;
+    try { binary = atob(encoded); } catch { throw new ApiError(400, 'Choose a valid portrait image.'); }
+    check(binary.length <= 131072 && binary.startsWith('\xff\xd8\xff') && binary.endsWith('\xff\xd9'), 'Choose a valid portrait image.');
+    return { photo: '/api/people/' + encodeURIComponent(id) + '/portrait?v=' + revision,
+      bytes: Uint8Array.from(binary, c => c.charCodeAt(0)).buffer };
+  }
+  const photo = field(value, 'portrait URL', 1800);
+  check(photo === previous || !photo || /^\/?assets\/[\w.-]+$/.test(photo) || validURL(photo, ['https:']), 'Upload a photo or enter a valid HTTPS portrait URL.');
+  return { photo, bytes: null };
+}
+
+export function member(input, photo) {
   check(typeof input.current === 'boolean', 'Choose a member status.');
   check(Array.isArray(input.links) && input.links.length <= 20, 'Supply up to 20 profile links.');
   return {

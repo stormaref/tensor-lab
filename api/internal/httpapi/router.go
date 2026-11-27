@@ -31,6 +31,7 @@ func New(store *services.Store, client *http.Client, token, publicOrigin string)
 	}))
 	router.Match([]string{"GET", "HEAD"}, "/healthz", h.health)
 	router.Match([]string{"GET", "HEAD"}, "/api/site", h.catalogue)
+	router.Match([]string{"GET", "HEAD"}, "/api/people/:id/portrait", h.portrait)
 
 	admin := router.Group("/api/admin", requireAdmin)
 	admin.Match([]string{"GET", "HEAD"}, "/session", func(c *gin.Context) { c.JSON(200, gin.H{"ok": true}) })
@@ -129,9 +130,20 @@ func (h handlers) catalogue(c *gin.Context) {
 	c.JSON(200, data)
 }
 
+func (h handlers) portrait(c *gin.Context) {
+	data, err := h.store.Portrait(c.Request.Context(), c.Param("id"))
+	if err != nil {
+		respondError(c, err)
+		return
+	}
+	c.Data(200, "image/jpeg", data)
+}
+
+const memberBodyLimit = 256 * 1024
+
 func (h handlers) createMember(c *gin.Context) {
 	var p services.Member
-	if !readJSON(c, &p, 64000) {
+	if !readJSON(c, &p, memberBodyLimit) {
 		return
 	}
 	id, err := h.store.CreateMember(c.Request.Context(), p)
@@ -147,7 +159,7 @@ func (h handlers) updateMember(c *gin.Context) {
 		services.Member
 		Expected *int `json:"revision"`
 	}
-	if !readJSON(c, &input, 64000) {
+	if !readJSON(c, &input, memberBodyLimit) {
 		return
 	}
 	err := h.store.UpdateMember(c.Request.Context(), c.Param("id"), input.Expected, input.Member)
