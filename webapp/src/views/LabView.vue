@@ -57,9 +57,9 @@ export default {
             <ol class="papers"><PublicationEntry v-for="p in group.papers" :key="p.id" :paper="p" featured /></ol>
           </section>
         </teleport>
-        <div :class="{members:view==='home'}"><MemberProfile v-for="p in current" :key="p.id" :person="p" :papers="site.papers" :compact="view==='home'"></MemberProfile></div>
+        <div :class="view === 'home' ? 'members' : 'directory'"><MemberProfile v-for="p in current" :key="p.id" :person="p" :papers="site.papers" :compact="view==='home'"></MemberProfile></div>
         <p v-if="!current.length">No current members listed.</p>
         <template v-if="view==='people' && former.length"><h2 class="former-heading">Former members</h2>
-          <MemberProfile v-for="p in former" :key="p.id" :person="p" :papers="site.papers"></MemberProfile></template>
+          <div class="directory"><MemberProfile v-for="p in former" :key="p.id" :person="p" :papers="site.papers"></MemberProfile></div></template>
       </template>
 </template>

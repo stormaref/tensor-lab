@@ -30,10 +30,9 @@ const areas = [
     <div class="wrap hero-layout">
       <div class="intro">
         <p class="affiliation">Amirkabir University of Technology</p>
-        <h1 id="title">AI and<br><em>optimization.</em></h1>
+        <h1 id="title">AI and<br>optimization.</h1>
         <p class="lede">We study how neural networks learn to represent visual information and how optimization shapes what they learn.</p>
-        <p class="lab-name"><strong>TENSOR</strong> stands for <strong>T</strong>heoretical <strong>E</strong>xploration of <strong>N</strong>eural <strong>S</strong>ystems, Spatial Vision, <strong>O</strong>ptimization and <strong>R</strong>epresentation Learning.</p>
-        <div class="actions"><AppButton variant="primary" href="#research">Explore research</AppButton><AppTextLink href="/publications">Browse publications</AppTextLink></div>
+        <div class="actions"><AppButton variant="primary" href="#research">Explore research <span aria-hidden="true">↓</span></AppButton><AppTextLink href="/publications">Browse publications <span aria-hidden="true">→</span></AppTextLink></div>
       </div>
       <LandscapePlot />
     </div>

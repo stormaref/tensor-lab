@@ -52,7 +52,7 @@ function clearFilters() {
   </form>
   <div v-if="sections.length" class="catalogue-layout">
     <nav class="topic-index" aria-label="Publication topics">
-      <a v-for="section in sections" :key="section.id" :href="'#' + section.id">{{ section.title }}</a>
+      <a v-for="section in sections" :key="section.id" :href="'#' + section.id">{{ section.title }} <span class="topic-count">{{ section.papers.length }}</span></a>
     </nav>
     <div>
       <section v-for="section in sections" :id="section.id" :key="section.id" class="catalogue-topic">
