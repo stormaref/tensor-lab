@@ -7,6 +7,7 @@
   --tint: #e6efeb;
   --rule: #cdd7d2;
   --button-height: 2rem;
+  --field-height: 2.75rem;
   --button-padding: .25rem .75rem;
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
@@ -101,7 +102,7 @@ h2 { font-size: clamp(1.75rem,3vw,2.8rem); line-height: 1.12; letter-spacing: -.
 .catalogue-heading p { color: var(--muted); max-width: 42rem; }
 .paper-filters { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: .55rem 1rem; padding: 1rem; border: 1px solid var(--rule); border-radius: .5rem; background: var(--white); }
 .paper-filters label { display: grid; min-width: 0; gap: .35rem; font-size: .9rem; font-weight: 600; }
-.paper-filters :is(input,select) { width: 100%; min-width: 0; min-height: 46px; padding: .65rem .75rem; border: 1px solid #8e998e; border-radius: .25rem; color: var(--ink); background: var(--white); font: 1rem var(--sans); }
+.paper-filters :is(input,select) { width: 100%; min-width: 0; height: var(--field-height); padding: 0 .75rem; border: 1px solid #8e998e; border-radius: .25rem; color: var(--ink); background: var(--white); font: 1rem/1.4 var(--sans); }
 .paper-filters select { appearance: none; grid-area: 2 / 1; padding-right: 2.25rem; cursor: pointer; }
 .paper-filters label:has(select)::after { content: ''; grid-area: 2 / 1; align-self: center; justify-self: end; width: .45rem; height: .45rem; margin: -.2rem 1rem 0 0; border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
 .filter-results { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; min-height: var(--button-height); border-top: 1px solid var(--rule); color: var(--muted); font-size: .94rem; }
@@ -248,6 +249,7 @@ footer { justify-content: space-between; flex-wrap: wrap; gap: 1rem 1.5rem; padd
 .admin-form button { justify-self: start; }
 .admin-form label, .import-review > label { display: grid; gap: .25rem; font-weight: 550; }
 .admin-form :is(input,textarea,select), .import-review select { display: block; width: 100%; min-width: 0; padding: .7rem .8rem; font: inherit; font-weight: 400; color: var(--ink); border: 1px solid #91998f; background: var(--white); border-radius: .35rem; }
+.admin-form :is(input:not([type=file]):not([type=checkbox]):not([type=radio]),select), .import-review select { height: var(--field-height); padding-block: 0; line-height: 1.4; }
 .admin-form textarea { resize: vertical; }
 .link-editor { display: grid; grid-template-columns: minmax(7rem,1fr) minmax(12rem,2fr) auto; align-items: end; gap: .6rem; }
 .add-profile-link { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
