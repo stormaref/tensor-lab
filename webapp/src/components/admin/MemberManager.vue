@@ -1,29 +1,32 @@
 <template>
 <section>
-    <template v-if="!editing"><div class="people-heading"><h2>Members</h2><button class="button dark" :disabled="busy" @click="edit(null)">Add member</button></div>
+    <template v-if="!editing"><div class="people-heading"><h2>Members</h2><AppButton id="add-member" variant="primary" :disabled="busy" @click="edit(null)">Add member</AppButton></div>
       <p v-if="!site.people.length">No members yet.</p>
       <article v-for="p in site.people" :key="p.id" class="admin-row"><div><strong>{{p.name}}</strong><p>{{p.role}}{{p.current?'':' · Former member'}}</p></div>
-        <div class="links"><button :aria-label="'Edit '+p.name" :disabled="busy" @click="edit(p)">Edit</button><button :aria-label="'Remove '+p.name" :disabled="busy" @click="remove=p">Remove</button></div>
-        <div v-if="remove?.id===p.id" class="confirm"><p>Remove {{p.name}} from the lab directory?</p><button :disabled="busy" @click="deletePerson">Confirm removal</button> <button :disabled="busy" @click="remove=null">Cancel</button></div>
+        <div class="links"><AppButton :id="'edit-'+p.id" :aria-label="'Edit '+p.name" :disabled="busy" @click="edit(p)">Edit</AppButton><AppButton :id="'remove-'+p.id" :aria-label="'Remove '+p.name" :disabled="busy" @click="confirmRemoval(p)">Remove</AppButton></div>
+        <div v-if="remove?.id===p.id" class="confirm" role="group" aria-labelledby="confirm-question"><p id="confirm-question">Remove {{p.name}} from the lab directory?</p><AppButton class="destructive" :disabled="busy" @click="deletePerson">{{ busy ? 'Removing…' : 'Confirm removal' }}</AppButton> <AppButton id="cancel-removal" :disabled="busy" @click="cancelRemoval">Cancel</AppButton></div>
       </article>
-      <button v-if="error" @click="run(refresh)">Reload directory</button>
+      <AppButton v-if="error" @click="run(refresh)">Reload directory</AppButton>
     </template>
     <form v-else class="admin-form" @submit.prevent="save"><h2>{{editing.id?'Edit member':'Add member'}}</h2>
-      <fieldset :disabled="busy"><label>Name<input required maxlength="150" v-model.trim="editing.name"></label><label>Role<input required maxlength="120" v-model.trim="editing.role" placeholder="PhD student"></label>
-      <label>Status<select v-model="editing.current"><option :value="true">Current member</option><option :value="false">Former member</option></select></label>
-      <label>Portrait URL<input maxlength="1800" v-model.trim="editing.photo" placeholder="Leave blank for the default avatar"></label>
-      <label>Homepage introduction<textarea v-model.trim="editing.intro" maxlength="600" rows="2"></textarea></label>
-      <label>Profile biography<textarea v-model.trim="editing.bio" maxlength="5000" rows="4"></textarea></label>
+      <fieldset :disabled="busy"><AppTextField id="member-name" label="Name" required maxlength="150" v-model.trim="editing.name" /><AppTextField label="Role" required maxlength="120" v-model.trim="editing.role" placeholder="PhD student" />
+      <AppSelect label="Status" v-model="editing.current"><option :value="true">Current member</option><option :value="false">Former member</option></AppSelect>
+      <AppTextField label="Portrait URL" maxlength="1800" v-model.trim="editing.photo" placeholder="Leave blank for the default avatar" />
+      <AppTextField label="Homepage introduction" multiline v-model.trim="editing.intro" maxlength="600" rows="2" />
+      <AppTextField label="Profile biography" multiline v-model.trim="editing.bio" maxlength="5000" rows="4" />
       <h3>Social and profile links</h3><div v-for="(link,i) in editing.links" :key="i" class="link-editor">
-        <label>Label<input v-model.trim="link.label" required maxlength="80" placeholder="LinkedIn"></label><label>URL<input v-model.trim="link.url" type="url" required maxlength="1800" placeholder="https://"></label><button type="button" @click="editing.links.splice(i,1)">Remove link</button></div>
-      <button type="button" :disabled="editing.links.length>=20" @click="editing.links.push({label:'',url:''})">Add link</button>
-      <div class="links"><button class="button dark">Save member</button><button type="button" @click="editing=null;run(refresh)">Cancel</button></div></fieldset>
+        <AppTextField label="Label" v-model.trim="link.label" required maxlength="80" placeholder="LinkedIn" /><AppTextField label="URL" v-model.trim="link.url" type="url" required maxlength="1800" placeholder="https://" /><AppButton type="button" @click="editing.links.splice(i,1)">Remove link</AppButton></div>
+      <AppButton type="button" :disabled="editing.links.length>=20" @click="editing.links.push({label:'',url:''})">Add link</AppButton>
+      <div class="links"><AppButton variant="primary" type="submit">{{ busy ? 'Saving…' : 'Save member' }}</AppButton><AppButton type="button" @click="cancelEdit">Cancel</AppButton></div></fieldset>
     </form>
   </section>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import AppButton from '../ui/AppButton.vue';
+import AppSelect from '../ui/AppSelect.vue';
+import AppTextField from '../ui/AppTextField.vue';
+import { nextTick, ref } from 'vue';
 
 const props = defineProps({
   site: { type: Object, required: true },
@@ -36,30 +39,56 @@ const props = defineProps({
 const editing = ref(null);
 const remove = ref(null);
 
+async function focusControl(id) {
+  await nextTick();
+  document.getElementById(id)?.focus();
+}
+
 function edit(person) {
   editing.value = person ? JSON.parse(JSON.stringify(person)) : {
     name: '', role: '', intro: '', bio: '', photo: '', current: true, links: []
   };
   remove.value = null;
+  focusControl('member-name');
 }
 
-function save() {
-  return props.run(async () => {
-    const member = editing.value;
+function confirmRemoval(person) {
+  remove.value = person;
+  focusControl('cancel-removal');
+}
+
+function cancelRemoval() {
+  const id = remove.value.id;
+  remove.value = null;
+  focusControl('remove-' + id);
+}
+
+async function cancelEdit() {
+  const id = editing.value.id;
+  editing.value = null;
+  await props.run(props.refresh);
+  focusControl(id ? 'edit-' + id : 'add-member');
+}
+
+async function save() {
+  const member = editing.value;
+  await props.run(async () => {
     await props.api.saveMember(member);
     editing.value = null;
     await props.refresh();
     return member.name + ' saved.';
   });
+  if (!editing.value) focusControl(member.id ? 'edit-' + member.id : 'add-member');
 }
 
-function deletePerson() {
-  return props.run(async () => {
+async function deletePerson() {
+  await props.run(async () => {
     const member = remove.value;
     await props.api.removeMember(member);
     remove.value = null;
     await props.refresh();
     return member.name + ' removed.';
   });
+  if (!remove.value) focusControl('add-member');
 }
 </script>

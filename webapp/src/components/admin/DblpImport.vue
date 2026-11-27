@@ -1,20 +1,23 @@
 <template>
 <section class="admin-import"><h2>Import publications</h2>
-    <form class="admin-form" @submit.prevent="lookup"><label>DBLP author profile or PID<input v-model.trim="source" required placeholder="https://dblp.org/pid/31/9367.html"></label>
-      <div class="links"><button class="button dark" :disabled="busy">Preview from DBLP</button><label class="file-label">Upload DBLP XML<input type="file" accept=".xml,text/xml,application/xml" :disabled="busy" @change="upload"></label></div>
+    <form class="admin-form" @submit.prevent="lookup"><AppTextField label="DBLP author profile or PID" v-model.trim="source" required placeholder="https://dblp.org/pid/31/9367.html" />
+      <div class="links"><AppButton variant="primary" :disabled="busy" type="submit">Preview from DBLP</AppButton><label class="file-label">Upload DBLP XML<input type="file" accept=".xml,text/xml,application/xml" :disabled="busy" @change="upload"></label></div>
     </form>
     <p role="status" v-if="busy">Working…</p>
     <div v-if="preview" class="import-review"><h3>{{preview.author}}</h3><p>{{preview.records.length}} records · {{available.length}} new · {{preview.records.length-available.length}} already listed</p>
-      <label>Catalogue category<select v-model="group"><option v-for="(label,id) in site.groups" :key="id" :value="id">{{label}}</option></select></label>
-      <div class="links"><button @click="chosen=available" :disabled="busy">Select all new</button><button @click="chosen=[]" :disabled="busy">Clear selection</button></div>
+      <AppSelect label="Catalogue category" v-model="group"><option v-for="(label,id) in site.groups" :key="id" :value="id">{{label}}</option></AppSelect>
+      <div class="links"><AppButton @click="chosen=available" :disabled="busy">Select all new</AppButton><AppButton @click="chosen=[]" :disabled="busy">Clear selection</AppButton></div>
       <ul class="import-list"><li v-for="r in visibleRecords" :key="r.key"><label><input type="checkbox" v-model="chosen" :value="r.key" :disabled="r.exists||busy"><span>{{r.title}}<small>{{r.year}} · {{r.venue}} {{r.exists?' · Already listed':''}}</small></span></label></li></ul>
-      <div v-if="pages>1" class="links"><button :disabled="!page" @click="page--">Previous</button><span>Page {{page+1}} of {{pages}}</span><button :disabled="page+1===pages" @click="page++">Next</button></div>
-      <button class="button dark" :disabled="!chosen.length||busy" @click="commitImport">Import selected ({{chosen.length}})</button>
+      <div v-if="pages>1" class="links"><AppButton :disabled="!page" @click="page--">Previous</AppButton><span>Page {{page+1}} of {{pages}}</span><AppButton :disabled="page+1===pages" @click="page++">Next</AppButton></div>
+      <AppButton variant="primary" :disabled="!chosen.length||busy" @click="commitImport">Import selected ({{chosen.length}})</AppButton>
     </div>
   </section>
 </template>
 
 <script setup>
+import AppButton from '../ui/AppButton.vue';
+import AppSelect from '../ui/AppSelect.vue';
+import AppTextField from '../ui/AppTextField.vue';
 import { computed, ref } from 'vue';
 import { parseBibliography } from '../../utils/dblp.js';
 

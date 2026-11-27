@@ -1,4 +1,5 @@
 <script setup>
+import AppButton from './ui/AppButton.vue';
 import { onMounted, onUnmounted, ref } from 'vue';
 import { enableSurface } from '../features/landscape.js';
 
@@ -8,21 +9,19 @@ const replay = ref(null);
 let stop;
 
 onMounted(() => {
-  stop = enableSurface(canvas.value, poster.value, replay.value);
+  stop = enableSurface(canvas.value, poster.value, replay.value.element);
 });
 onUnmounted(() => stop?.());
 </script>
 
 <template>
   <figure class="plot">
-    <div class="plot-frame">
-      <img id="landscape" ref="poster" src="/assets/landscape.webp" width="960" height="680" alt="Copper-colored contour lines trace two peaks and a valley in a mathematical objective surface.">
-      <canvas id="surface" ref="canvas" tabindex="0" role="slider" aria-label="Landscape rotation" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" aria-valuetext="0 degrees" title="Drag horizontally or use the arrow keys to rotate" hidden></canvas>
-      <button id="replay" ref="replay" class="plot-replay" type="button" aria-controls="surface" aria-label="Replay animation" title="Replay animation" hidden>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 5v5h5M4.6 9a8 8 0 1 1-.3 5"/>
-        </svg>
-      </button>
-    </div>
+    <img id="landscape" ref="poster" src="/assets/landscape.webp" width="960" height="680" alt="Copper-colored contour lines trace two peaks and a valley in a mathematical objective surface.">
+    <canvas id="surface" ref="canvas" tabindex="0" role="slider" aria-label="Landscape rotation" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" aria-valuetext="0 degrees" title="Drag horizontally or use the arrow keys to rotate" hidden></canvas>
+    <AppButton id="replay" ref="replay" class="plot-replay" type="button" aria-controls="surface" aria-label="Replay animation" title="Replay animation" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5v5h5M4.6 9a8 8 0 1 1-.3 5"/>
+      </svg>
+    </AppButton>
   </figure>
 </template>

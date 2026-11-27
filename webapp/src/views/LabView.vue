@@ -1,4 +1,5 @@
 <script>
+import AppButton from '../components/ui/AppButton.vue';
 import PublicationEntry from "../components/PublicationEntry.vue";
 import { nextTick } from 'vue';
 import MemberProfile from '../components/MemberProfile.vue';
@@ -6,7 +7,7 @@ import PublicationCatalogue from '../components/PublicationCatalogue.vue';
 import { getSite } from '../services/api.js';
 
 export default {
-  components: { MemberProfile, PublicationCatalogue, PublicationEntry },
+  components: { AppButton, MemberProfile, PublicationCatalogue, PublicationEntry },
   props: { view: {type: String, required: true} },
   data: () => ({site: null, error: ''}),
     computed:{
@@ -22,9 +23,19 @@ export default {
       try {
         this.site = await getSite();
         await nextTick();
-        if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+        if (location.hash) {
+          const hash = location.hash.slice(1);
+          // Imported paper IDs may keep percent escapes in the fragment itself.
+          let target = document.getElementById(hash);
+          if (!target) {
+            try { target = document.getElementById(decodeURIComponent(hash)); } catch (error) {
+              if (!(error instanceof URIError)) throw error;
+            }
+          }
+          target?.scrollIntoView();
+        }
       } catch {
-        this.error = 'Could not load the lab directory and publications.';
+        this.error = 'Could not load ' + (this.view === 'publications' ? 'the publications.' : 'the member directory.');
       }
     }
   },
@@ -33,8 +44,12 @@ export default {
 </script>
 
 <template>
-<div v-if="error" role="alert">{{error}} <button class="text-link plain" @click="load">Try again</button></div>
-      <p v-else-if="!site" role="status">Loading…</p>
+<Teleport defer v-if="view === 'home' && !site" to="#featured-list">
+  <p v-if="!error" role="status">Loading publications…</p>
+  <p v-else>Could not load the publications. <AppButton class="text-link plain" @click="load">Try again</AppButton></p>
+</Teleport>
+<div v-if="error" role="alert">{{error}} <AppButton class="text-link plain" @click="load">Try again</AppButton></div>
+      <p v-else-if="!site" role="status">{{ view === 'publications' ? 'Loading publications…' : 'Loading members…' }}</p>
       <PublicationCatalogue v-else-if="view==='publications'" :papers="site.papers" :groups="site.groups"></PublicationCatalogue>
       <template v-else>
         <teleport v-if="view==='home'" to="#featured-list">

@@ -1,5 +1,7 @@
 <script>
+import AppTextLink from './ui/AppTextLink.vue';
 export default {
+  components: { AppTextLink },
   props: {
     person: { type: Object, required: true },
     papers: { type: Array, required: true },
@@ -32,8 +34,8 @@ export default {
       </header>
       <component :is="compact ? 'div' : 'section'" class="profile-body">
         <p>{{compact ? person.intro || person.bio : person.bio || person.intro}}</p>
-        <a v-if="compact && selected.length" class="text-link member-paper" :href="'publications.html#'+selected[0].id">Read selected research</a>
-        <div class="links"><a v-for="(link,i) in person.links" :key="i" class="text-link" :href="link.url">{{link.label}}</a></div>
+        <AppTextLink v-if="compact && selected.length" class="member-paper" :href="'publications.html#'+selected[0].id">Read selected research</AppTextLink>
+        <div class="links"><AppTextLink v-for="(link,i) in person.links" :key="i" :href="link.url">{{link.label}}</AppTextLink></div>
         <template v-if="!compact && selected.length"><h3>Selected publications</h3><ul>
           <li v-for="paper in selected" :key="paper.id"><a :href="'publications.html#'+paper.id">{{paper.title}}</a></li>
         </ul></template>

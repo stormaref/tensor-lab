@@ -1,13 +1,13 @@
 <template>
 <p v-if="error" class="admin-error" role="alert">{{error}}</p><p v-if="notice" class="admin-notice" role="status">{{notice}}</p>
   <form v-if="!loggedIn" class="admin-form login" @submit.prevent="signIn">
-    <h2>Administrator sign-in</h2><label>Admin access key<input v-model="token" type="password" required autocomplete="current-password"></label>
-    <button class="button dark" :disabled="busy">Sign in</button>
+    <h2>Administrator sign-in</h2><AppTextField label="Admin access key" v-model="token" type="password" required autocomplete="current-password" />
+    <AppButton variant="primary" :disabled="busy" type="submit">{{ busy ? 'Signing in…' : 'Sign in' }}</AppButton>
   </form>
   <template v-else><div class="admin-tools">
-    <button type="button" :aria-pressed="tab==='people'" :disabled="busy" @click="switchTab('people')">People</button>
-    <button type="button" :aria-pressed="tab==='dblp'" :disabled="busy" @click="switchTab('dblp')">DBLP import</button>
-    <button v-if="token" type="button" class="sign-out" :disabled="busy" @click="signOut()">Sign out</button>
+    <AppButton type="button" :aria-pressed="tab==='people'" :disabled="busy" @click="switchTab('people')">People</AppButton>
+    <AppButton type="button" :aria-pressed="tab==='dblp'" :disabled="busy" @click="switchTab('dblp')">DBLP import</AppButton>
+    <AppButton v-if="token" type="button" class="sign-out" :disabled="busy" @click="signOut()">Sign out</AppButton>
   </div>
 
     <MemberManager v-show="tab === 'people'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" :error="error" />
@@ -16,6 +16,8 @@
 </template>
 
 <script setup>
+import AppButton from '../components/ui/AppButton.vue';
+import AppTextField from '../components/ui/AppTextField.vue';
 import { ref } from 'vue';
 import MemberManager from '../components/admin/MemberManager.vue';
 import DblpImport from '../components/admin/DblpImport.vue';

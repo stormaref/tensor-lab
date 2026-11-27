@@ -1,4 +1,5 @@
 <script setup>
+import AppTextLink from '../ui/AppTextLink.vue';
 import BrandLink from './BrandLink.vue';
 defineProps({ home: Boolean });
 </script>
@@ -7,7 +8,7 @@ defineProps({ home: Boolean });
   <footer class="wrap">
     <BrandLink :home="home" />
     <span>Amirkabir University of Technology</span>
-    <a class="text-link" href="admin.html">Lab admin</a>
-    <a class="text-link" href="#top">Back to top</a>
+    <AppTextLink href="admin.html">Lab admin</AppTextLink>
+    <AppTextLink href="#top">Back to top</AppTextLink>
   </footer>
 </template>
