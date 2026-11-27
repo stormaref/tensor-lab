@@ -1,5 +1,6 @@
 <script setup>
 import AppButton from '../ui/AppButton.vue';
+import TabIndicator from '../ui/TabIndicator.vue';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import BrandLink from './BrandLink.vue';
 
@@ -66,8 +67,10 @@ onUnmounted(() => {
       </AppButton>
       <nav id="main-nav" aria-label="Main navigation" :class="{ 'is-open': open }">
         <a v-for="link in links" :key="link.id" :href="link.href" :class="{ 'contact-nav': link.id === 'contact' }"
+          :data-tab-id="link.id === 'contact' ? undefined : link.id"
           :aria-current="page === link.id ? 'page' : active === link.id ? 'location' : undefined"
-          @click="close">{{ link.label }}</a>
+          @click="close"><span data-tab-label>{{ link.label }}</span></a>
+        <TabIndicator :active="home ? active : page" follow-links />
       </nav>
     </div>
   </header>
