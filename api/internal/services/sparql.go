@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	_ "embed"
 	"encoding/json"
 	"net/http"
 	"net/url"
@@ -11,21 +12,9 @@ import (
 
 // The PID substituted here has already passed authorPID validation.
 // Use signature ordinals to preserve bylines, including editors for edited works.
-const bibliographyQuery = `PREFIX d: <https://dblp.org/rdf/schema#>
-SELECT DISTINCT ?paper ?title ?year ?type ?profile ?name ?ordinal ?venue ?doi WHERE {
-  VALUES ?person { <https://dblp.org/pid/PERSON_PID> }
-  ?paper d:createdBy ?person ; d:title ?title ; d:yearOfPublication ?year .
-  OPTIONAL { ?person d:primaryCreatorName ?profile }
-  OPTIONAL { ?paper d:bibtexType ?type }
-  OPTIONAL { ?paper d:publishedIn ?venue }
-  OPTIONAL { ?paper d:doi ?doi }
-  OPTIONAL {
-    ?paper d:hasSignature ?signature .
-    ?signature d:signatureDblpName ?name ; d:signatureOrdinal ?ordinal ; a ?role .
-    VALUES ?role { d:AuthorSignature d:EditorSignature }
-    FILTER (?role = d:AuthorSignature || NOT EXISTS { ?paper d:authoredBy [] })
-  }
-} ORDER BY DESC(?year) ?paper ?ordinal ?doi ?venue`
+//
+//go:embed bibliography.rq
+var bibliographyQuery string
 
 var bibtexKinds = map[string]string{
 	"article":       "Journal article",
