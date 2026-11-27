@@ -89,13 +89,13 @@ The hosted site serves the same Vue build and same-origin API as Compose. Set th
 
 Run `npm ci` in `webapp/` before using Wrangler. For a local Cloudflare preview, put a development-only `TENSOR_ADMIN_TOKEN` of at least 32 characters in `webapp/.dev.vars` and run `npm run cf:dev`. Wrangler applies migrations to local D1 and prints the preview URL.
 
-For the configured production database, run `npx wrangler login` and `npm run cf:deploy` from `webapp/`. This builds the site, applies pending D1 migrations and deploys the Worker. The production admin panel uses the Worker secret `TENSOR_ADMIN_TOKEN`. Set or rotate it with `npx wrangler secret put TENSOR_ADMIN_TOKEN`. A new account needs its own binding, which can be created with `npx wrangler d1 create tensor-lab --binding DB --update-config`.
+For the configured production database, run `npx wrangler login` and `npm run cf:deploy` from `webapp/`. This builds the site and runs the release tests before applying pending D1 migrations and deploying the Worker. The production admin panel uses the Worker secret `TENSOR_ADMIN_TOKEN`. Set or rotate it with `npx wrangler secret put TENSOR_ADMIN_TOKEN`. A new account needs its own binding, which can be created with `npx wrangler d1 create tensor-lab --binding DB --update-config`.
 
-### GitHub Actions
+### Automatic deployment from GitHub
 
-Pull requests and pushes to `main` run the Go tests, the same authenticated catalogue checks on Go and D1, and a smoke test of the production Compose stack. After the checks pass on `main`, the deployment job applies D1 migrations and publishes the Worker. The job uses repository Actions secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Scope the API token to the deployment account with Workers Scripts Edit and D1 Edit permissions. The site administrator key lives on the Worker.
+Cloudflare Workers Builds watches `main` and reports its result on the GitHub commit. In **Settings → Builds**, use the repository root (`/`), leave **Build command** empty and set **Deploy command** to `npm ci --prefix webapp && npm run cf:deploy --prefix webapp`.
 
-Run the shared checks locally with `TENSOR_TEST_CONTRACT=1 go test ./...` in `api/` and `npm run cf:test` in `webapp/`. Both start isolated test databases.
+Run `npm run test:release` in `webapp/` to run the same checks locally. The suite builds Vue, tests the Worker against local D1, and runs the Go suite including the shared catalogue contract on SQLite. To smoke-test the containers on a Docker host, follow **Production containers** above and check `/admin` and `/api/site` through Nginx.
 
 ### Move the hosted catalogue to Compose
 

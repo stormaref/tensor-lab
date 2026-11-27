@@ -5,8 +5,9 @@
     "dev": "vite",
     "build": "vite build",
     "cf:dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev",
-    "cf:deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
-    "cf:test": "npm run build && node --test test/cloudflare.mjs"
+    "cf:deploy": "npm run test:release && wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "cf:test": "npm run build && node --test test/cloudflare.mjs",
+    "test:release": "npm run cf:test && TENSOR_TEST_CONTRACT=1 go -C ../api test ./..."
   },
   "dependencies": {
     "@fontsource/stix-two-text": "5.3.0",
