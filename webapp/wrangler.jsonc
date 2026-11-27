@@ -3,6 +3,12 @@
 	"name": "tensor-lab",
 	"main": "worker/index.js",
 	"compatibility_date": "2026-06-01",
+	"observability": {
+		"logs": {
+			"enabled": true,
+			"invocation_logs": true
+		}
+	},
 	"assets": {
 		"directory": "./dist",
 		"binding": "ASSETS",
