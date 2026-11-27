@@ -5,17 +5,19 @@
     <h2>Administrator sign-in</h2><AppTextField label="Admin access key" v-model="token" type="password" required autocomplete="current-password" />
     <AppButton variant="primary" :disabled="busy" type="submit">{{ busy ? 'Signing in…' : 'Sign in' }}</AppButton>
   </form>
-  <template v-else><div class="admin-tools">
-    <AppButton type="button" :aria-pressed="tab==='people'" :disabled="busy" @click="switchTab('people')">People</AppButton>
-    <AppButton type="button" :aria-pressed="tab==='dblp'" :disabled="busy" @click="switchTab('dblp')">DBLP import</AppButton>
-    <AppButton type="button" :aria-pressed="tab==='papers'" :disabled="busy" @click="switchTab('papers')">Imported papers</AppButton>
-    <AppButton v-if="token" type="button" class="sign-out" :disabled="busy" @click="signOut()">Sign out</AppButton>
+  <div v-else class="admin-workspace">
+    <div class="admin-tools" role="group" aria-label="Administration sections">
+      <AppButton type="button" :aria-pressed="tab==='people'" :disabled="busy" @click="switchTab('people')">People</AppButton>
+      <AppButton type="button" :aria-pressed="tab==='dblp'" :disabled="busy" @click="switchTab('dblp')">DBLP import</AppButton>
+      <AppButton type="button" :aria-pressed="tab==='papers'" :disabled="busy" @click="switchTab('papers')">Imported papers</AppButton>
+      <AppButton v-if="token" type="button" class="sign-out" :disabled="busy" @click="signOut()">Sign out</AppButton>
+    </div>
+    <div class="admin-panel">
+      <MemberManager v-show="tab === 'people'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" :error="error" />
+      <DblpImport v-show="tab === 'dblp'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" />
+      <PaperCategories v-show="tab === 'papers'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" />
+    </div>
   </div>
-
-    <MemberManager v-show="tab === 'people'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" :error="error" />
-    <DblpImport v-show="tab === 'dblp'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" />
-    <PaperCategories v-show="tab === 'papers'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" />
-  </template>
 </template>
 
 <script setup>

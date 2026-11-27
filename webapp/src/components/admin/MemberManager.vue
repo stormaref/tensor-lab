@@ -2,7 +2,9 @@
 <section>
     <template v-if="!editing"><div class="people-heading"><h2>Members</h2><AppButton id="add-member" variant="primary" :disabled="busy" @click="edit(null)">Add member</AppButton></div>
       <p v-if="!site.people.length">No members yet.</p>
-      <article v-for="p in site.people" :key="p.id" class="admin-row"><div><strong>{{p.name}}</strong><p>{{p.role}}{{p.current?'':' · Former member'}}</p></div>
+      <article v-for="p in site.people" :key="p.id" class="admin-row">
+        <div class="admin-member"><strong>{{p.name}}</strong><p>{{p.role}}</p></div>
+        <span class="member-status" :class="{ current: p.current }">{{ p.current ? 'Current member' : 'Former member' }}</span>
         <div class="member-actions">
           <AdminActionButton action="edit" :id="'edit-'+p.id" :label="'Edit '+p.name" :disabled="busy" @click="edit(p)" />
           <AdminActionButton action="remove" :id="'remove-'+p.id" :label="'Remove '+p.name" :disabled="busy" @click="confirmRemoval(p)" />
