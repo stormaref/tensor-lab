@@ -51,7 +51,7 @@ npm run dev
 On first startup the API creates `.data/admin-token` and `.data/tensor.sqlite` under the project root. Paste the key into the admin sign-in form. To supply your own key, set `TENSOR_ADMIN_TOKEN` to a random value of at least 32 characters before starting the API. Keep credentials and database files out of version control.
 
 - **People** lets you edit names, roles, research biographies, portraits, and social links. Current members appear on the homepage and in the directory. Former members appear in the directory. Removing a profile preserves its papers.
-- **DBLP import** accepts a DBLP author URL, a PID such as `31/9367`, or an author XML export. Preview the records, select the papers and category, then confirm. The API validates the selection and skips existing publications.
+- **DBLP import** accepts a DBLP author URL, a PID such as `31/9367`, or an author XML export. If the XML endpoint requests browser verification, the API looks up the same PID through DBLP’s public SPARQL service. Preview the records, select the papers and category, then confirm. The API validates the selection and skips existing publications.
 - **Imported papers** lets you select a previously imported paper, change its catalogue category, and save. The public publications page uses the updated category and research area.
 
 ## Test and debug

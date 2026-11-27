@@ -41,13 +41,13 @@ function titleKey(paper) {
   return paper.year + ':' + paper.title.normalize('NFKC').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, '');
 }
 
-function showPreview(xml) {
-  const parsed = parseBibliography(xml);
+function showPreview(parsed) {
   const urls = new Set(props.site.papers.map(p => p.url.toLowerCase()));
+  const dois = new Set(props.site.papers.map(p => p.doi?.toLowerCase()).filter(Boolean));
   const titles = new Set(props.site.papers.map(titleKey));
   for (const record of parsed.records) {
     record.exists = urls.has('https://dblp.org/rec/' + record.key.toLowerCase()) ||
-      urls.has(record.doi.toLowerCase()) || titles.has(titleKey(record));
+      (record.doi && (dois.has(record.doi.toLowerCase()) || urls.has(record.doi.toLowerCase()))) || titles.has(titleKey(record));
   }
   preview.value = parsed;
   page.value = 0;
@@ -56,7 +56,10 @@ function showPreview(xml) {
 
 function lookup() {
   preview.value = null;
-  return props.run(async () => showPreview(await props.api.bibliography(source.value)));
+  return props.run(async () => {
+    const result = await props.api.bibliography(source.value);
+    showPreview(typeof result === 'string' ? parseBibliography(result) : result);
+  });
 }
 
 function upload(event) {
@@ -66,7 +69,7 @@ function upload(event) {
   preview.value = null;
   return props.run(async () => {
     if (file.size > 8 * 1024 * 1024) throw new Error('Choose an XML file smaller than 8 MB.');
-    showPreview(await file.text());
+    showPreview(parseBibliography(await file.text()));
   });
 }
 

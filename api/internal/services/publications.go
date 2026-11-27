@@ -44,7 +44,13 @@ type ImportRecord struct {
 var recordKey = regexp.MustCompile(`^[\w.-]+(/[\w.()+:-]+)+$`)
 var authorPID = regexp.MustCompile(`^[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)+$`)
 
-func FetchBibliography(ctx context.Context, client *http.Client, source string) ([]byte, error) {
+type Bibliography struct {
+	XML     []byte         `json:"-"`
+	Author  string         `json:"author"`
+	Records []ImportRecord `json:"records"`
+}
+
+func FetchBibliography(ctx context.Context, client *http.Client, source string) (*Bibliography, error) {
 	if err := field(&source, "DBLP author profile", 400, true); err != nil {
 		return nil, err
 	}
@@ -70,16 +76,29 @@ func FetchBibliography(ctx context.Context, client *http.Client, source string) 
 	if err != nil {
 		return nil, upstreamError
 	}
+	// The person-export endpoint sometimes returns an HTML browser challenge.
+	if res.StatusCode == http.StatusAccepted || (res.StatusCode == http.StatusOK && strings.HasPrefix(res.Header.Get("Content-Type"), "text/html")) {
+		res.Body.Close()
+		return fetchSPARQLBibliography(ctx, client, pid)
+	}
 	defer res.Body.Close()
 	if res.StatusCode != http.StatusOK {
 		return nil, upstreamError
 	}
-	const maxXML = 8 << 20
-	data, err := io.ReadAll(io.LimitReader(res.Body, maxXML+1))
+	data, err := readBibliography(res.Body)
 	if err != nil {
-		return nil, upstreamError
+		return nil, err
 	}
-	if len(data) > maxXML {
+	return &Bibliography{XML: data}, nil
+}
+
+func readBibliography(body io.Reader) ([]byte, error) {
+	const maxBytes = 8 << 20
+	data, err := io.ReadAll(io.LimitReader(body, maxBytes+1))
+	if err != nil {
+		return nil, failure(Upstream, "Could not read the DBLP response. Retry or upload its XML export.")
+	}
+	if len(data) > maxBytes {
 		return nil, failure(TooLarge, "The DBLP export exceeds 8 MB.")
 	}
 	return data, nil

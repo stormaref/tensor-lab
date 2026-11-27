@@ -182,7 +182,11 @@ func (h handlers) bibliography(c *gin.Context) {
 		respondError(c, err)
 		return
 	}
-	c.Data(200, "application/xml; charset=utf-8", data)
+	if data.XML != nil {
+		c.Data(200, "application/xml; charset=utf-8", data.XML)
+		return
+	}
+	c.JSON(200, data)
 }
 
 func (h handlers) importPublications(c *gin.Context) {

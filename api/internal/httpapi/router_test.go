@@ -225,6 +225,35 @@ func TestDBLPSource(t *testing.T) {
 	f.request("POST", "/api/admin/dblp", map[string]string{"source": "31/9367"}, testKey, 502)
 }
 
+func TestDBLPVerificationFallback(t *testing.T) {
+	for _, status := range []int{202, 200} {
+		f := newFixture(t)
+		requests := 0
+		f.client.Transport = transportFunc(func(r *http.Request) (*http.Response, error) {
+			requests++
+			if requests == 1 {
+				return &http.Response{StatusCode: status, Header: http.Header{"Content-Type": {"text/html; charset=utf-8"}}, Body: io.NopCloser(strings.NewReader("<html>Verification</html>"))}, nil
+			}
+			if r.URL.Host != "sparql.dblp.org" || !strings.Contains(r.URL.Query().Get("query"), "<https://dblp.org/pid/31/9367>") || r.Header.Get("Accept") != "application/sparql-results+json" {
+				t.Fatalf("unexpected fallback request: %s", r.URL)
+			}
+			const result = `{"results":{"bindings":[
+				{"paper":{"value":"https://dblp.org/rec/conf/test/Demo"},"title":{"value":"Demo"},"year":{"value":"2026"},"type":{"value":"http://purl.org/net/nknouf/ns/bibtex#Inproceedings"},"profile":{"value":"Mostafa Shamsi"},"name":{"value":"First Author"},"ordinal":{"value":"1"}},
+				{"paper":{"value":"https://dblp.org/rec/conf/test/Demo"},"name":{"value":"Mostafa Shamsi"},"ordinal":{"value":"2"}}]}}`
+			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(result))}, nil
+		})
+		raw := f.request("POST", "/api/admin/dblp", map[string]string{"source": "https://dblp.org/pid/31/9367.html"}, testKey, 200)
+		var result services.Bibliography
+		if err := json.Unmarshal(raw, &result); err != nil || requests != 2 || result.Author != "Mostafa Shamsi" || len(result.Records) != 1 {
+			t.Fatalf("unexpected preview: %s", raw)
+		}
+		paper := result.Records[0]
+		if paper.Key != "conf/test/Demo" || paper.Authors != "First Author, Mostafa Shamsi" || paper.Kind != "Conference paper" || paper.Year != 2026 {
+			t.Fatalf("unexpected paper: %+v", paper)
+		}
+	}
+}
+
 func TestAdminBoundaryAndLimits(t *testing.T) {
 	f := newFixture(t)
 	for _, tc := range []struct {
