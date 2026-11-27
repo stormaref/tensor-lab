@@ -152,6 +152,10 @@ func readPapers(db *gorm.DB) ([]Paper, error) {
 		if err := json.Unmarshal([]byte(row.Document), &p); err != nil {
 			return nil, err
 		}
+		// Older imports may store the DBLP key only in the primary key column.
+		if recordKey.MatchString(row.Key) {
+			p.Key = row.Key
+		}
 		papers = append(papers, p)
 	}
 	return papers, nil

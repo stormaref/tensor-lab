@@ -39,6 +39,7 @@ func New(store *services.Store, client *http.Client, token, publicOrigin string)
 	admin.DELETE("/people/:id", h.removeMember)
 	admin.POST("/dblp", h.bibliography)
 	admin.POST("/import", h.importPublications)
+	admin.PUT("/papers/category", h.updatePaperCategory)
 
 	// Gin's method and path fallbacks are outside the admin route group.
 	fallback := func(status int) gin.HandlerFunc {
@@ -198,4 +199,19 @@ func (h handlers) importPublications(c *gin.Context) {
 		return
 	}
 	c.JSON(200, result)
+}
+
+func (h handlers) updatePaperCategory(c *gin.Context) {
+	var input struct {
+		Key   string `json:"key"`
+		Group string `json:"group"`
+	}
+	if !readJSON(c, &input, 4096) {
+		return
+	}
+	if err := h.store.UpdatePaperCategory(c.Request.Context(), input.Key, input.Group); err != nil {
+		respondError(c, err)
+		return
+	}
+	c.JSON(200, gin.H{"ok": true})
 }

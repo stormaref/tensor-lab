@@ -173,6 +173,33 @@ func TestImport(t *testing.T) {
 
 type transportFunc func(*http.Request) (*http.Response, error)
 
+func TestUpdatePaperCategory(t *testing.T) {
+	f := newFixture(t)
+	record := services.ImportRecord{Key: "conf/test/A+B:C", Title: "Category test", Year: 2026, Kind: "Conference paper"}
+	f.request("POST", "/api/admin/import", map[string]any{"group": "other", "records": []services.ImportRecord{record}}, testKey, 200)
+	update := func(key, group, token string, status int) {
+		f.request("PUT", "/api/admin/papers/category", map[string]string{"key": key, "group": group}, token, status)
+	}
+	update(record.Key, "learning", "", 401)
+	update(record.Key, "unknown", testKey, 400)
+	update("seed:"+f.site().Papers[0].URL, "learning", testKey, 400)
+	update("conf/test/missing", "learning", testKey, 404)
+	update(record.Key, "learning", testKey, 200)
+	f.store.Close()
+	f.open()
+	papers := f.site().Papers
+	p := papers[len(papers)-1]
+	if p.Group != "learning" || len(p.Areas) != 1 || p.Areas[0] != "AI and machine learning" || p.Key != record.Key || p.Methods[0] != record.Kind {
+		t.Fatalf("unexpected recategorized paper: %+v", p)
+	}
+	update(record.Key, "other", testKey, 200)
+	papers = f.site().Papers
+	p = papers[len(papers)-1]
+	if p.Group != "other" || p.Areas == nil || len(p.Areas) != 0 {
+		t.Fatalf("unexpected other category: %+v", p)
+	}
+}
+
 func (fn transportFunc) RoundTrip(r *http.Request) (*http.Response, error) { return fn(r) }
 
 func TestDBLPSource(t *testing.T) {

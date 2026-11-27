@@ -38,7 +38,7 @@ func TestExistingDatabase(t *testing.T) {
 	if len(data.People) != 1 || data.People[0].Revision != 2 || data.People[0].Name != "Edited" || len(data.People[0].Featured) != 1 {
 		t.Fatal("legacy member lost")
 	}
-	if len(data.Papers) != 23 || data.Papers[22].ID != "legacy-paper" {
+	if len(data.Papers) != 23 || data.Papers[22].ID != "legacy-paper" || data.Papers[22].Key != "conf/test/P" {
 		t.Fatal("legacy paper lost")
 	}
 }

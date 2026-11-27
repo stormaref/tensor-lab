@@ -111,15 +111,41 @@ func (record ImportRecord) publication(group, label string) (Paper, error) {
 	if err := field(&record.Kind, "publication type", 80, true); err != nil {
 		return p, err
 	}
-	areas := []string{}
-	if group != "other" {
-		areas = append(areas, label)
-	}
 	// Keep the existing publication fragment format for imported records.
 	fragment := strings.NewReplacer("/", "~", ":", "%3A", "+", "%2B").Replace(record.Key)
 	return Paper{Key: record.Key, ID: "dblp-" + fragment, Title: record.Title, Year: record.Year,
 		Authors: record.Authors, Venue: record.Venue, DOI: strings.ToLower(record.DOI),
-		URL: "https://dblp.org/rec/" + record.Key, Group: group, Areas: areas, Methods: []string{record.Kind}}, nil
+		URL: "https://dblp.org/rec/" + record.Key, Group: group, Areas: importAreas(group, label), Methods: []string{record.Kind}}, nil
+}
+
+func importAreas(group, label string) []string {
+	if group == "other" {
+		return []string{}
+	}
+	return []string{label}
+}
+
+func (s *Store) UpdatePaperCategory(ctx context.Context, key, group string) error {
+	label, ok := s.groups[group]
+	if !ok {
+		return failure(Invalid, "Choose a publication category.")
+	}
+	if !recordKey.MatchString(key) {
+		return failure(Invalid, "Choose an imported paper.")
+	}
+	areas, err := json.Marshal(importAreas(group, label))
+	if err != nil {
+		return err
+	}
+	update := s.db.WithContext(ctx).Model(&paperRow{}).Where("dblp_key = ?", key).
+		Update("paper", gorm.Expr("json_set(paper, '$.group', ?, '$.areas', json(?))", group, string(areas)))
+	if update.Error != nil {
+		return update.Error
+	}
+	if update.RowsAffected == 0 {
+		return failure(Missing, "Imported paper not found.")
+	}
+	return nil
 }
 
 func titleKey(p Paper) string {
