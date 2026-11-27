@@ -33,9 +33,6 @@ func cleanPaperTags(tags []string) ([]string, error) {
 }
 
 func (s *Store) validateManualPaper(p *Paper) error {
-	if _, ok := s.groups[p.Group]; !ok {
-		return failure(Invalid, "Choose a publication category.")
-	}
 	if p.Year < 1000 || p.Year > 2999 {
 		return failure(Invalid, "Enter a four-digit publication year between 1000 and 2999.")
 	}
@@ -97,8 +94,11 @@ func (s *Store) SaveManualPaper(ctx context.Context, id string, p Paper) (string
 	if err := s.validateManualPaper(&p); err != nil {
 		return "", err
 	}
-	p.Key = ""
+	p.Key, p.Groups = "", nil
 	err := s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if _, err := categoryLabel(tx, p.Group); err != nil {
+			return err
+		}
 		var row paperRow
 		if id == "" {
 			p.ID = "paper-" + rand.Text()

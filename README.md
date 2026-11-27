@@ -52,7 +52,7 @@ On first startup the API creates `.data/admin-token` and `.data/tensor.sqlite` u
 
 - **People** lets you edit names, roles, research biographies, portraits, and social links. Current members appear on the homepage and in the directory. Former members appear in the directory. Removing a profile preserves its papers.
 - **DBLP import** accepts a DBLP author URL, a PID such as `31/9367`, or an author XML export. If the XML endpoint requests browser verification, the API looks up the same PID through DBLP’s public SPARQL service. Preview the records, select the papers and category, then confirm. The API validates the selection and skips existing publications.
-- **Imported papers** lets you select a previously imported paper, change its catalogue category, and save. The public publications page uses the updated category and research area.
+- **Imported papers** lets you assign several categories to a paper and manage the catalogue's categories. A paper appears in every selected section. Removing its last category moves it to Other publications.
 - **Manual papers** manages the curated catalogue, including the original lab publications. Add a paper or edit its citation, category, research areas, methods, and summary. Removal requires confirmation.
 
 ## Test and debug
@@ -99,12 +99,12 @@ Run `npm run test:release` in `webapp/` to run the same checks locally. The suit
 
 ### Move the hosted catalogue to Compose
 
-During cutover, pause admin edits and export the two application tables from D1. Run from `webapp/` and choose a fresh private directory for the export:
+During cutover, pause admin edits and export the application tables from D1. Run from `webapp/` and choose a fresh private directory for the export:
 
 ```sh
 umask 077
 export_dir="$(mktemp -d)"
-npx wrangler d1 export DB --remote --table members --table imported_papers --output "$export_dir/catalogue.sql"
+npx wrangler d1 export DB --remote --table members --table imported_papers --table paper_categories --output "$export_dir/catalogue.sql"
 sqlite3 -bail "$export_dir/tensor.sqlite" < "$export_dir/catalogue.sql"
 sqlite3 -bail "$export_dir/tensor.sqlite" 'PRAGMA user_version = 2; PRAGMA integrity_check;'
 ```

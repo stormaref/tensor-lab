@@ -43,7 +43,8 @@
 		{
 			"type": "Text",
 			"globs": [
-				"**/*.rq"
+				"**/*.rq",
+				"**/remove_category.sql"
 			],
 			"fallthrough": true
 		}

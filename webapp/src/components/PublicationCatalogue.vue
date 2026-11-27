@@ -23,7 +23,7 @@ const matches = computed(() => props.papers.filter(paper => {
     && (!method.value || paper.methods.includes(method.value));
 }));
 const sections = computed(() => Object.entries(props.groups).map(([id, title]) => ({
-  id, title, papers: matches.value.filter(paper => paper.group === id).sort((a, b) => b.year - a.year)
+  id, title, papers: matches.value.filter(paper => (paper.groups ?? [paper.group]).includes(id)).sort((a, b) => b.year - a.year)
 })).filter(section => section.papers.length));
 
 function clearFilters() {
@@ -57,7 +57,7 @@ function clearFilters() {
     <div>
       <section v-for="section in sections" :id="section.id" :key="section.id" class="catalogue-topic">
         <h2>{{ section.title }}</h2>
-        <ol class="papers"><PublicationEntry v-for="paper in section.papers" :key="paper.id" :paper="paper" /></ol>
+        <ol class="papers"><PublicationEntry v-for="paper in section.papers" :key="paper.id" :paper="paper" :secondary="section.id !== paper.group" /></ol>
       </section>
     </div>
   </div>

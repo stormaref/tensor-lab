@@ -44,6 +44,8 @@ func New(store *services.Store, client *http.Client, token, publicOrigin string)
 	admin.PUT("/manual-papers/:id", h.saveManualPaper)
 	admin.DELETE("/manual-papers/:id", h.removeManualPaper)
 	admin.PUT("/papers/category", h.updatePaperCategory)
+	admin.POST("/categories", h.addCategory)
+	admin.DELETE("/categories/:id", h.removeCategory)
 
 	// Gin's method and path fallbacks are outside the admin route group.
 	fallback := func(status int) gin.HandlerFunc {
@@ -222,13 +224,40 @@ func (h handlers) importPublications(c *gin.Context) {
 
 func (h handlers) updatePaperCategory(c *gin.Context) {
 	var input struct {
-		Key   string `json:"key"`
-		Group string `json:"group"`
+		Key    string   `json:"key"`
+		Group  string   `json:"group"`
+		Groups []string `json:"groups"`
 	}
 	if !readJSON(c, &input, 4096) {
 		return
 	}
-	if err := h.store.UpdatePaperCategory(c.Request.Context(), input.Key, input.Group); err != nil {
+	if input.Groups == nil {
+		input.Groups = []string{input.Group}
+	}
+	if err := h.store.UpdatePaperCategories(c.Request.Context(), input.Key, input.Groups); err != nil {
+		respondError(c, err)
+		return
+	}
+	c.JSON(200, gin.H{"ok": true})
+}
+
+func (h handlers) addCategory(c *gin.Context) {
+	var input struct {
+		Label string `json:"label"`
+	}
+	if !readJSON(c, &input, 4096) {
+		return
+	}
+	id, err := h.store.AddCategory(c.Request.Context(), input.Label)
+	if err != nil {
+		respondError(c, err)
+		return
+	}
+	c.JSON(201, gin.H{"id": id})
+}
+
+func (h handlers) removeCategory(c *gin.Context) {
+	if err := h.store.RemoveCategory(c.Request.Context(), c.Param("id")); err != nil {
 		respondError(c, err)
 		return
 	}

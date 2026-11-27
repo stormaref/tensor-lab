@@ -25,19 +25,14 @@ type Catalogue struct {
 }
 
 type Store struct {
-	db     *gorm.DB
-	pool   *sql.DB
-	seed   Catalogue
-	groups map[string]string
+	db   *gorm.DB
+	pool *sql.DB
+	seed Catalogue
 }
 
 func Open(path string) (*Store, error) {
 	var seed Catalogue
 	if err := json.Unmarshal(seedJSON, &seed); err != nil {
-		return nil, err
-	}
-	var groups map[string]string
-	if err := json.Unmarshal(seed.Groups, &groups); err != nil {
 		return nil, err
 	}
 	absolute, err := filepath.Abs(path)
@@ -53,7 +48,7 @@ func Open(path string) (*Store, error) {
 	if err != nil {
 		return nil, err
 	}
-	s := &Store{db: db, pool: pool, seed: seed, groups: groups}
+	s := &Store{db: db, pool: pool, seed: seed}
 	if err := s.initialize(); err != nil {
 		pool.Close()
 		return nil, err
@@ -71,6 +66,9 @@ func (s *Store) initialize() error {
 			return fmt.Errorf("unsupported database version %d", version)
 		}
 		if err := tx.AutoMigrate(&memberRow{}, &paperRow{}); err != nil {
+			return err
+		}
+		if err := initCategories(tx, s.seed.Groups); err != nil {
 			return err
 		}
 		// Original databases contain overrides and tombstones. Seed only absent IDs.
@@ -110,8 +108,13 @@ func encodeMember(p Member) (memberRow, error) {
 }
 
 func (s *Store) Catalogue(ctx context.Context) (Catalogue, error) {
-	result := Catalogue{People: []Member{}, Groups: s.seed.Groups}
+	result := Catalogue{People: []Member{}}
 	db := s.db.WithContext(ctx)
+	var groups string
+	if err := db.Raw("SELECT json_group_object(id,label) FROM (SELECT id,label FROM paper_categories ORDER BY rowid)").Scan(&groups).Error; err != nil {
+		return result, err
+	}
+	result.Groups = json.RawMessage(groups)
 	var rows []memberRow
 	if err := db.Omit("portrait").Where("profile IS NOT NULL").Order("rowid").Find(&rows).Error; err != nil {
 		return result, err

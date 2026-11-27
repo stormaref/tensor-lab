@@ -27,6 +27,7 @@ type Paper struct {
 	DOI      string   `json:"doi,omitempty"`
 	URL      string   `json:"url"`
 	Group    string   `json:"group"`
+	Groups   []string `json:"groups,omitempty"`
 	Areas    []string `json:"areas"`
 	Methods  []string `json:"methods"`
 	Summary  string   `json:"summary"`
@@ -145,29 +146,6 @@ func importAreas(group, label string) []string {
 	return []string{label}
 }
 
-func (s *Store) UpdatePaperCategory(ctx context.Context, key, group string) error {
-	label, ok := s.groups[group]
-	if !ok {
-		return failure(Invalid, "Choose a publication category.")
-	}
-	if !recordKey.MatchString(key) {
-		return failure(Invalid, "Choose an imported paper.")
-	}
-	areas, err := json.Marshal(importAreas(group, label))
-	if err != nil {
-		return err
-	}
-	update := s.db.WithContext(ctx).Model(&paperRow{}).Where("dblp_key = ?", key).
-		Update("paper", gorm.Expr("json_set(paper, '$.group', ?, '$.areas', json(?))", group, string(areas)))
-	if update.Error != nil {
-		return update.Error
-	}
-	if update.RowsAffected == 0 {
-		return failure(Missing, "Imported paper not found.")
-	}
-	return nil
-}
-
 func titleKey(p Paper) string {
 	title := strings.Map(func(r rune) rune {
 		if unicode.IsLetter(r) || unicode.IsNumber(r) {
@@ -184,10 +162,6 @@ type ImportResult struct {
 }
 
 func (s *Store) ImportPublications(ctx context.Context, group string, records []ImportRecord) (ImportResult, error) {
-	label, ok := s.groups[group]
-	if !ok {
-		return ImportResult{}, failure(Invalid, "Choose a publication category.")
-	}
 	if len(records) == 0 || len(records) > 5000 {
 		return ImportResult{}, failure(Invalid, "Select between 1 and 5,000 publications per import.")
 	}
@@ -204,6 +178,10 @@ func (s *Store) ImportPublications(ctx context.Context, group string, records []
 
 	var result ImportResult
 	err := s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		label, err := categoryLabel(tx, group)
+		if err != nil {
+			return err
+		}
 		existing, err := readPapers(tx)
 		if err != nil {
 			return err

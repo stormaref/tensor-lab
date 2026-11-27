@@ -1,4 +1,4 @@
-import { catalogue, changeMember, changePapers } from './catalogue.js';
+import { addCategory, catalogue, changeMember, changePapers, removeCategory } from './catalogue.js';
 import { bibliography } from './dblp.js';
 import { readBody } from './body.js';
 import { ApiError, check } from './validation.js';
@@ -24,6 +24,8 @@ const routes = [
     run: ({ db, method, id, input }) => changePapers(db, method, id, input) },
   { path: /^\/api\/admin\/dblp$/, methods: ['POST'], run: ({ input }) => bibliography(input.source) },
   { path: /^\/api\/admin\/import$/, methods: ['POST'], limit: 8 << 20, run: ({ db, input }) => changePapers(db, 'import', null, input) },
+  { path: /^\/api\/admin\/categories$/, methods: ['POST'], status: 201, limit: 4096, run: ({ db, input }) => addCategory(db, input) },
+  { path: /^\/api\/admin\/categories\/([^/]+)$/, methods: ['DELETE'], body: false, run: ({ db, id }) => removeCategory(db, id) },
   { path: /^\/api\/admin\/papers\/category$/, methods: ['PUT'], limit: 4096, run: ({ db, input }) => changePapers(db, 'category', null, input) }
 ];
 
@@ -51,7 +53,7 @@ async function api(request, env, path) {
   const method = request.method;
   check(route.methods.includes(method), 'Method not allowed.', 405);
   let input;
-  if (!['GET', 'HEAD'].includes(method)) {
+  if (route.body !== false && !['GET', 'HEAD'].includes(method)) {
     check(request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() === 'application/json', 'Send JSON data.', 415);
     const raw = await readBody(request, route.limit || 64000);
     try { input = JSON.parse(raw); } catch { throw new ApiError(400, 'Invalid JSON payload.'); }

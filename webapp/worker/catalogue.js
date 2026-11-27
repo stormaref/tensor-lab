@@ -1,7 +1,9 @@
-import seed from '../../api/internal/services/seed.json';
-import { check, importedPaper, manualPaper, member, portrait, recordKey } from './validation.js';
+import reassignCategory from '../../api/internal/services/remove_category.sql';
+import { check, field, importedPaper, manualPaper, member, portrait, recordKey } from './validation.js';
 
 const selectPapers = "SELECT dblp_key, paper FROM imported_papers ORDER BY CASE WHEN dblp_key LIKE 'seed:%' THEN 0 ELSE 1 END, rowid";
+const selectCategories = 'SELECT id, label FROM paper_categories ORDER BY rowid';
+const categoryMap = rows => Object.fromEntries(rows.results.map(row => [row.id, row.label]));
 const version = 'SELECT revision FROM catalogue_version WHERE id = 1';
 
 function readPaper(row) {
@@ -12,12 +14,12 @@ function readPaper(row) {
 }
 
 export async function catalogue(db) {
-  const [people, papers] = await db.batch([
+  const [people, papers, categories] = await db.batch([
     db.prepare('SELECT id, profile, revision FROM members WHERE profile IS NOT NULL ORDER BY rowid'),
-    db.prepare(selectPapers)
+    db.prepare(selectPapers), db.prepare(selectCategories)
   ]);
   return {
-    groups: seed.groups,
+    groups: categoryMap(categories),
     people: people.results.map(row => ({ ...JSON.parse(row.profile), id: row.id, revision: row.revision })),
     papers: papers.results.map(readPaper)
   };
@@ -50,9 +52,9 @@ export async function changeMember(db, method, id, input) {
   return { ok: true };
 }
 
-function areasFor(group) {
-  check(typeof group === 'string' && Object.hasOwn(seed.groups, group), 'Choose a publication category.');
-  return group === 'other' ? [] : [seed.groups[group]];
+function areasFor(group, categories) {
+  check(typeof group === 'string' && Object.hasOwn(categories, group), 'Choose a publication category.');
+  return group === 'other' ? [] : [categories[group]];
 }
 
 function identities(paper) {
@@ -60,16 +62,20 @@ function identities(paper) {
   return [paper.year + ':' + title, paper.doi?.toLowerCase(), paper.url?.toLowerCase()].filter(Boolean);
 }
 
-function paperChanges(rows, action, id, input) {
+function paperChanges(rows, action, id, input, categories) {
   if (action === 'category') {
-    const areas = areasFor(input.group);
+    const selection = input.groups ?? [input.group];
+    check(Array.isArray(selection), 'Choose publication categories.');
+    const groups = [...new Set(selection)].filter(group => group !== 'other');
+    if (!groups.length) groups.push('other');
+    const areas = groups.flatMap(group => areasFor(group, categories));
     check(typeof input.key === 'string' && recordKey.test(input.key), 'Choose an imported paper.');
     const row = rows.find(r => r.dblp_key === input.key);
     check(row, 'Imported paper not found.', 404);
-    return { save: [[input.key, { ...readPaper(row), group: input.group, areas }]], result: { ok: true } };
+    return { save: [[input.key, { ...readPaper(row), group: groups[0], groups, areas }]], result: { ok: true } };
   }
   if (action === 'import') {
-    const areas = areasFor(input.group);
+    const areas = areasFor(input.group, categories);
     check(Array.isArray(input.records) && input.records.length && input.records.length <= 5000,
       'Select between 1 and 5,000 publications per import.');
     const known = new Set(rows.flatMap(row => identities(readPaper(row))));
@@ -94,7 +100,7 @@ function paperChanges(rows, action, id, input) {
     check(previous.paper.revision === input.revision, 'This paper changed. Reload the catalogue and try again.', 409);
   }
   if (action === 'DELETE') return { remove: previous.key, result: { ok: true } };
-  areasFor(input.group);
+  areasFor(input.group, categories);
   const paper = manualPaper(input);
   paper.id = id || 'paper-' + crypto.randomUUID();
   paper.revision = (previous?.paper.revision || 0) + 1;
@@ -108,9 +114,9 @@ function paperChanges(rows, action, id, input) {
 // snapshot used for duplicate and revision checks is still current.
 export async function changePapers(db, action, id, input) {
   for (let attempt = 0; attempt < 4; attempt++) {
-    const [counter, rows] = await db.batch([db.prepare(version), db.prepare(selectPapers)]);
+    const [counter, rows, categories] = await db.batch([db.prepare(version), db.prepare(selectPapers), db.prepare(selectCategories)]);
     const revision = counter.results[0].revision;
-    const { save = [], remove, result } = paperChanges(rows.results, action, id, input);
+    const { save = [], remove, result } = paperChanges(rows.results, action, id, input, categoryMap(categories));
     if (!save.length && !remove) return result;
     const writes = [];
     if (remove) {
@@ -138,4 +144,26 @@ export async function changePapers(db, action, id, input) {
     if (committed.at(-1).meta.changes === 1) return result;
   }
   check(false, 'The catalogue is busy. Please try again.', 409);
+}
+
+export async function addCategory(db, input) {
+  const label = field(input.label, 'category name', 100, true);
+  const id = 'cat-' + crypto.randomUUID();
+  const [insert] = await db.batch([
+    db.prepare('INSERT INTO paper_categories (id, label) VALUES (?, ?) ON CONFLICT(label) DO NOTHING').bind(id, label),
+    db.prepare('UPDATE catalogue_version SET revision = revision + 1 WHERE id = 1')
+  ]);
+  check(insert.meta.changes === 1, 'A category with this name already exists.', 409);
+  return { id };
+}
+
+export async function removeCategory(db, id) {
+  check(id !== 'other', 'Other publications is the fallback category.');
+  const [removed] = await db.batch([
+    db.prepare('DELETE FROM paper_categories WHERE id = ?').bind(id),
+    db.prepare(reassignCategory).bind(id),
+    db.prepare('UPDATE catalogue_version SET revision = revision + 1 WHERE id = 1')
+  ]);
+  check(removed.meta.changes === 1, 'Category not found.', 404);
+  return { ok: true };
 }

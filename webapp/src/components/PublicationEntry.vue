@@ -1,9 +1,9 @@
 <script setup>
-defineProps({ paper: { type: Object, required: true }, featured: Boolean });
+defineProps({ paper: { type: Object, required: true }, featured: Boolean, secondary: Boolean });
 </script>
 
 <template>
-  <li :id="paper.id">
+  <li :id="secondary ? undefined : paper.id">
     <span class="year">{{ paper.year }}</span>
     <div>
       <p v-if="featured" class="venue">{{ paper.venue }}</p>
