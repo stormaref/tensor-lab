@@ -3,7 +3,10 @@
     <template v-if="!editing"><div class="people-heading"><h2>Members</h2><AppButton id="add-member" variant="primary" :disabled="busy" @click="edit(null)">Add member</AppButton></div>
       <p v-if="!site.people.length">No members yet.</p>
       <article v-for="p in site.people" :key="p.id" class="admin-row"><div><strong>{{p.name}}</strong><p>{{p.role}}{{p.current?'':' · Former member'}}</p></div>
-        <div class="links"><AppButton :id="'edit-'+p.id" :aria-label="'Edit '+p.name" :disabled="busy" @click="edit(p)">Edit</AppButton><AppButton :id="'remove-'+p.id" :aria-label="'Remove '+p.name" :disabled="busy" @click="confirmRemoval(p)">Remove</AppButton></div>
+        <div class="member-actions">
+          <AdminActionButton action="edit" :id="'edit-'+p.id" :label="'Edit '+p.name" :disabled="busy" @click="edit(p)" />
+          <AdminActionButton action="remove" :id="'remove-'+p.id" :label="'Remove '+p.name" :disabled="busy" @click="confirmRemoval(p)" />
+        </div>
         <div v-if="remove?.id===p.id" class="confirm" role="group" aria-labelledby="confirm-question"><p id="confirm-question">Remove {{p.name}} from the lab directory?</p><AppButton class="destructive" :disabled="busy" @click="deletePerson">{{ busy ? 'Removing…' : 'Confirm removal' }}</AppButton> <AppButton id="cancel-removal" :disabled="busy" @click="cancelRemoval">Cancel</AppButton></div>
       </article>
       <AppButton v-if="error" @click="run(refresh)">Reload directory</AppButton>
@@ -15,7 +18,8 @@
       <AppTextField label="Homepage introduction" multiline v-model.trim="editing.intro" maxlength="600" rows="2" />
       <AppTextField label="Profile biography" multiline v-model.trim="editing.bio" maxlength="5000" rows="4" />
       <h3>Social and profile links</h3><div v-for="(link,i) in editing.links" :key="i" class="link-editor">
-        <AppTextField label="Label" v-model.trim="link.label" required maxlength="80" placeholder="LinkedIn" /><AppTextField label="URL" v-model.trim="link.url" type="url" required maxlength="1800" placeholder="https://" /><AppButton type="button" @click="editing.links.splice(i,1)">Remove link</AppButton></div>
+        <AppTextField label="Label" v-model.trim="link.label" required maxlength="80" placeholder="LinkedIn" /><AppTextField label="URL" v-model.trim="link.url" type="url" required maxlength="1800" placeholder="https://" />
+        <AdminActionButton action="remove" :label="'Remove link ' + (i + 1) + (link.label ? ' (' + link.label + ')' : '')" @click="editing.links.splice(i,1)" /></div>
       <AppButton type="button" :disabled="editing.links.length>=20" @click="editing.links.push({label:'',url:''})">Add link</AppButton>
       <div class="links"><AppButton variant="primary" type="submit">{{ busy ? 'Saving…' : 'Save member' }}</AppButton><AppButton type="button" @click="cancelEdit">Cancel</AppButton></div></fieldset>
     </form>
@@ -24,6 +28,7 @@
 
 <script setup>
 import AppButton from '../ui/AppButton.vue';
+import AdminActionButton from './AdminActionButton.vue';
 import AppSelect from '../ui/AppSelect.vue';
 import AppTextField from '../ui/AppTextField.vue';
 import { nextTick, ref } from 'vue';
