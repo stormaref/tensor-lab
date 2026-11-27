@@ -33,7 +33,7 @@ const areas = [
         <h1 id="title">AI and<br><em>optimization.</em></h1>
         <p class="lede">We study how neural networks learn to represent visual information and how optimization shapes what they learn.</p>
         <p class="lab-name"><strong>TENSOR</strong> stands for <strong>T</strong>heoretical <strong>E</strong>xploration of <strong>N</strong>eural <strong>S</strong>ystems, Spatial Vision, <strong>O</strong>ptimization and <strong>R</strong>epresentation Learning.</p>
-        <div class="actions"><AppButton variant="primary" href="#research">Explore research</AppButton><AppTextLink href="publications.html">Browse publications</AppTextLink></div>
+        <div class="actions"><AppButton variant="primary" href="#research">Explore research</AppButton><AppTextLink href="/publications">Browse publications</AppTextLink></div>
       </div>
       <LandscapePlot />
     </div>
@@ -48,13 +48,13 @@ const areas = [
 
   <section id="publications" class="library" aria-labelledby="papers-title"><div class="wrap section">
     <div class="section-heading"><h2 id="papers-title">Selected publications</h2>
-      <AppTextLink href="publications.html">Browse all publications</AppTextLink>
+      <AppTextLink href="/publications">Browse all publications</AppTextLink>
     </div>
     <div id="featured-list"></div>
   </div></section>
 
   <section id="people" class="section wrap" aria-labelledby="people-title">
-    <div class="section-heading people-heading"><h2 id="people-title">Current members</h2><AppTextLink href="people.html">View member profiles <span aria-hidden="true">→</span></AppTextLink></div>
+    <div class="section-heading people-heading"><h2 id="people-title">Current members</h2><AppTextLink href="/people">View member profiles <span aria-hidden="true">→</span></AppTextLink></div>
     <LabView view="home" />
   </section>
 

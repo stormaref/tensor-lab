@@ -5,6 +5,25 @@ import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 
 const pages = ['index', 'people', 'publications', 'admin'];
+const redirects = new Map([['/index', '/']]);
+for (const page of pages) {
+  const path = page === 'index' ? '/' : '/' + page;
+  redirects.set('/' + page + '.html', path);
+  redirects.set('/' + page + '/', path);
+}
+
+function redirectPageAliases(server) {
+  server.middlewares.use((req, res, next) => {
+    const url = req.url || '/';
+    const query = url.indexOf('?');
+    const path = query < 0 ? url : url.slice(0, query);
+    const canonical = redirects.get(path);
+    if (!canonical || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
+    res.writeHead(308, { Location: canonical + (query < 0 ? '' : url.slice(query)) });
+    res.end();
+  });
+}
+
 const apiTarget = 'http://127.0.0.1:8080';
 const apiDir = fileURLToPath(new URL('../api/', import.meta.url));
 
@@ -32,7 +51,11 @@ function localAdminProxy(proxy) {
 }
 
 export default defineConfig(({ command, isPreview }) => ({
-  plugins: [vue()],
+  plugins: [vue(), {
+    name: 'canonical-page-urls',
+    configureServer: redirectPageAliases,
+    configurePreviewServer: redirectPageAliases
+  }],
   appType: 'mpa',
   server: {
     host: '127.0.0.1',

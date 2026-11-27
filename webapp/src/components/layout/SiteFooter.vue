@@ -8,7 +8,7 @@ defineProps({ home: Boolean });
   <footer class="wrap">
     <BrandLink :home="home" />
     <span>Amirkabir University of Technology</span>
-    <AppTextLink href="admin.html">Lab admin</AppTextLink>
+    <AppTextLink href="/admin">Lab admin</AppTextLink>
     <AppTextLink href="#top">Back to top</AppTextLink>
   </footer>
 </template>

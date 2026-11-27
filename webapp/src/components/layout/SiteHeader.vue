@@ -10,10 +10,10 @@ const button = ref(null);
 const open = ref(false);
 const active = ref('');
 const links = computed(() => [
-  { id: 'research', label: 'Research', href: (home.value ? '' : 'index.html') + '#research' },
-  { id: 'publications', label: 'Publications', href: 'publications.html' },
-  { id: 'people', label: 'People', href: 'people.html' },
-  { id: 'contact', label: 'Get in touch', href: (home.value ? '' : 'index.html') + '#contact' }
+  { id: 'research', label: 'Research', href: (home.value ? '' : '/') + '#research' },
+  { id: 'publications', label: 'Publications', href: '/publications' },
+  { id: 'people', label: 'People', href: '/people' },
+  { id: 'contact', label: 'Get in touch', href: (home.value ? '' : '/') + '#contact' }
 ]);
 function close() { open.value = false; }
 function onEscape(event) {
