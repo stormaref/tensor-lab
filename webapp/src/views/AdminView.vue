@@ -1,0 +1,70 @@
+<template>
+<p v-if="error" class="admin-error" role="alert">{{error}}</p><p v-if="notice" class="admin-notice" role="status">{{notice}}</p>
+  <form v-if="!loggedIn" class="admin-form login" @submit.prevent="signIn">
+    <h2>Administrator sign-in</h2><label>Admin access key<input v-model="token" type="password" required autocomplete="current-password"></label>
+    <button class="button dark" :disabled="busy">Sign in</button>
+  </form>
+  <template v-else><div class="admin-tools">
+    <button type="button" :aria-pressed="tab==='people'" :disabled="busy" @click="switchTab('people')">People</button>
+    <button type="button" :aria-pressed="tab==='dblp'" :disabled="busy" @click="switchTab('dblp')">DBLP import</button>
+    <button v-if="token" type="button" class="sign-out" :disabled="busy" @click="signOut()">Sign out</button>
+  </div>
+
+    <MemberManager v-show="tab === 'people'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" :error="error" />
+    <DblpImport v-show="tab === 'dblp'" :site="site" :busy="busy" :api="api" :run="run" :refresh="refresh" />
+  </template>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+import MemberManager from '../components/admin/MemberManager.vue';
+import DblpImport from '../components/admin/DblpImport.vue';
+import { createAdminApi, getSite } from '../services/api.js';
+
+const token = ref('');
+const loggedIn = ref(false);
+const busy = ref(false);
+const tab = ref('people');
+const site = ref({ people: [], papers: [], groups: {} });
+const notice = ref('');
+const error = ref('');
+const api = createAdminApi(() => token.value);
+
+function switchTab(next) {
+  tab.value = next;
+  notice.value = error.value = '';
+}
+
+function signOut() {
+  token.value = '';
+  loggedIn.value = false;
+  switchTab('people');
+}
+
+async function run(action) {
+  if (busy.value) return;
+  busy.value = true;
+  notice.value = error.value = '';
+  try {
+    const message = await action();
+    if (typeof message === 'string') notice.value = message;
+  } catch (e) {
+    if (e.status === 401) signOut();
+    error.value = e.message || 'Could not complete the request.';
+  } finally {
+    busy.value = false;
+  }
+}
+
+async function refresh() {
+  site.value = await getSite();
+}
+
+function signIn() {
+  return run(async () => {
+    await api.session();
+    await refresh();
+    loggedIn.value = true;
+  });
+}
+</script>

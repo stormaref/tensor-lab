@@ -1,0 +1,65 @@
+<template>
+<section>
+    <template v-if="!editing"><div class="people-heading"><h2>Members</h2><button class="button dark" :disabled="busy" @click="edit(null)">Add member</button></div>
+      <p v-if="!site.people.length">No members yet.</p>
+      <article v-for="p in site.people" :key="p.id" class="admin-row"><div><strong>{{p.name}}</strong><p>{{p.role}}{{p.current?'':' · Former member'}}</p></div>
+        <div class="links"><button :aria-label="'Edit '+p.name" :disabled="busy" @click="edit(p)">Edit</button><button :aria-label="'Remove '+p.name" :disabled="busy" @click="remove=p">Remove</button></div>
+        <div v-if="remove?.id===p.id" class="confirm"><p>Remove {{p.name}} from the lab directory?</p><button :disabled="busy" @click="deletePerson">Confirm removal</button> <button :disabled="busy" @click="remove=null">Cancel</button></div>
+      </article>
+      <button v-if="error" @click="run(refresh)">Reload directory</button>
+    </template>
+    <form v-else class="admin-form" @submit.prevent="save"><h2>{{editing.id?'Edit member':'Add member'}}</h2>
+      <fieldset :disabled="busy"><label>Name<input required maxlength="150" v-model.trim="editing.name"></label><label>Role<input required maxlength="120" v-model.trim="editing.role" placeholder="PhD student"></label>
+      <label>Status<select v-model="editing.current"><option :value="true">Current member</option><option :value="false">Former member</option></select></label>
+      <label>Portrait URL<input maxlength="1800" v-model.trim="editing.photo" placeholder="Leave blank for the default avatar"></label>
+      <label>Homepage introduction<textarea v-model.trim="editing.intro" maxlength="600" rows="2"></textarea></label>
+      <label>Profile biography<textarea v-model.trim="editing.bio" maxlength="5000" rows="4"></textarea></label>
+      <h3>Social and profile links</h3><div v-for="(link,i) in editing.links" :key="i" class="link-editor">
+        <label>Label<input v-model.trim="link.label" required maxlength="80" placeholder="LinkedIn"></label><label>URL<input v-model.trim="link.url" type="url" required maxlength="1800" placeholder="https://"></label><button type="button" @click="editing.links.splice(i,1)">Remove link</button></div>
+      <button type="button" :disabled="editing.links.length>=20" @click="editing.links.push({label:'',url:''})">Add link</button>
+      <div class="links"><button class="button dark">Save member</button><button type="button" @click="editing=null;run(refresh)">Cancel</button></div></fieldset>
+    </form>
+  </section>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const props = defineProps({
+  site: { type: Object, required: true },
+  busy: Boolean,
+  api: { type: Object, required: true },
+  run: { type: Function, required: true },
+  refresh: { type: Function, required: true },
+  error: String
+});
+const editing = ref(null);
+const remove = ref(null);
+
+function edit(person) {
+  editing.value = person ? JSON.parse(JSON.stringify(person)) : {
+    name: '', role: '', intro: '', bio: '', photo: '', current: true, links: []
+  };
+  remove.value = null;
+}
+
+function save() {
+  return props.run(async () => {
+    const member = editing.value;
+    await props.api.saveMember(member);
+    editing.value = null;
+    await props.refresh();
+    return member.name + ' saved.';
+  });
+}
+
+function deletePerson() {
+  return props.run(async () => {
+    const member = remove.value;
+    await props.api.removeMember(member);
+    remove.value = null;
+    await props.refresh();
+    return member.name + ' removed.';
+  });
+}
+</script>

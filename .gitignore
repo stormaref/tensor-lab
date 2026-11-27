@@ -1,0 +1,29 @@
+# Local credentials and persistent application data
+/.data/
+/.openai/
+.env
+.env.*
+!.env.example
+
+# Go build, test and debugger artifacts
+/api/api
+/api/api.exe
+/api/bin/
+*.test
+coverage.out
+coverage.html
+__debug_bin*
+
+# Generated frontend files
+node_modules/
+dist/
+coverage/
+*.log
+
+# Local editor and OS files (keep shared VS Code configuration)
+.DS_Store
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/extensions.json

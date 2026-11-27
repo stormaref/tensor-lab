@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Tensor dev stack",
+      "dependsOrder": "parallel",
+      "dependsOn": ["Run Tensor API", "Run Tensor webapp"],
+      "problemMatcher": [],
+      "detail": "Start Go and Vite in separate local terminal panes."
+    },
+    {
+      "label": "Run Tensor API",
+      "type": "process",
+      "command": "go",
+      "args": ["run", "."],
+      "options": { "cwd": "${workspaceFolder}/api" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "tensor-dev", "reveal": "always" }
+    },
+    {
+      "label": "Run Tensor webapp",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/webapp" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "tensor-dev", "reveal": "always" }
+    },
+    {
+      "label": "Test Tensor API",
+      "type": "process",
+      "command": "go",
+      "args": ["test", "./..."],
+      "options": { "cwd": "${workspaceFolder}/api" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

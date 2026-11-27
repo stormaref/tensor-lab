@@ -1,0 +1,268 @@
+package httpapi
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"path/filepath"
+	"strings"
+	"tensorlab/api/internal/services"
+	"testing"
+)
+
+const testKey = "example-key-for-an-isolated-test-only"
+
+type fixture struct {
+	t      *testing.T
+	path   string
+	store  *services.Store
+	client *http.Client
+	router http.Handler
+}
+
+func newFixture(t *testing.T) *fixture {
+	t.Helper()
+	f := &fixture{t: t, path: filepath.Join(t.TempDir(), "tensor.sqlite")}
+	f.open()
+	t.Cleanup(func() { f.store.Close() })
+	return f
+}
+
+func (f *fixture) open() {
+	f.t.Helper()
+	store, err := services.Open(f.path)
+	if err != nil {
+		f.t.Fatal(err)
+	}
+	f.store = store
+	f.client = &http.Client{}
+	f.router, err = New(store, f.client, testKey, "")
+	if err != nil {
+		f.t.Fatal(err)
+	}
+}
+
+func (f *fixture) request(method, path string, body any, key string, status int) []byte {
+	f.t.Helper()
+	raw, err := json.Marshal(body)
+	if err != nil {
+		f.t.Fatal(err)
+	}
+	req := httptest.NewRequest(method, "http://lab.test"+path, bytes.NewReader(raw))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Origin", "http://lab.test")
+	if key != "" {
+		req.Header.Set("Authorization", "Bearer "+key)
+	}
+	response := httptest.NewRecorder()
+	f.router.ServeHTTP(response, req)
+	if response.Code != status {
+		f.t.Fatalf("%s %s: got %d, want %d: %s", method, path, response.Code, status, response.Body)
+	}
+	return response.Body.Bytes()
+}
+
+func (f *fixture) site() services.Catalogue {
+	f.t.Helper()
+	var data services.Catalogue
+	if err := json.Unmarshal(f.request("GET", "/api/site", nil, "", 200), &data); err != nil {
+		f.t.Fatal(err)
+	}
+	return data
+}
+
+func TestDirectory(t *testing.T) {
+	f := newFixture(t)
+	data := f.site()
+	if len(data.People) != 2 || len(data.Papers) != 22 {
+		t.Fatal("incomplete seed data")
+	}
+	p := data.People[0]
+	f.request("POST", "/api/admin/people", p, "", 401)
+	p.Name, p.Links = "Test Student", []services.SocialLink{{Label: "Website", URL: "https://example.org"}}
+	var created struct {
+		ID string `json:"id"`
+	}
+	if err := json.Unmarshal(f.request("POST", "/api/admin/people", p, testKey, 201), &created); err != nil {
+		t.Fatal(err)
+	}
+	p = f.site().People[2]
+	if p.ID != created.ID || p.Links[0].Label != "Website" || p.Featured == nil {
+		t.Fatal("incomplete profile")
+	}
+	path := "/api/admin/people/" + p.ID
+	current := false
+	p.Current = &current
+	f.request("PUT", path, p, testKey, 200)
+	f.request("DELETE", path, p, testKey, 409)
+	f.store.Close()
+	f.open()
+	p = f.site().People[2]
+	if *p.Current || p.Revision != 2 {
+		t.Fatal("update was not persisted")
+	}
+	f.request("DELETE", path, p, testKey, 200)
+	f.request("DELETE", "/api/admin/people/"+data.People[0].ID, data.People[0], testKey, 200)
+	f.store.Close()
+	f.open()
+	data = f.site()
+	if len(data.People) != 1 || data.People[0].ID != "aref-azizian" || len(data.Papers) != 22 {
+		t.Fatal("removed members reappeared")
+	}
+}
+
+func TestProfileValidationAndOrigin(t *testing.T) {
+	f := newFixture(t)
+	p := f.site().People[0]
+	path := "/api/admin/people/" + p.ID
+	p.Links = []services.SocialLink{{Label: "Link", URL: "data:text/plain,hello"}}
+	f.request("PUT", path, p, testKey, 400)
+	p.Links = []services.SocialLink{}
+	f.request("PUT", path, p, testKey, 200)
+	if len(f.site().People[0].Featured) != len(p.Featured) {
+		t.Fatal("featured papers were lost")
+	}
+	r := httptest.NewRequest("POST", "/api/admin/people", nil)
+	r.Header.Set("Origin", "https://unrelated.test")
+	r.Header.Set("Authorization", "Bearer "+testKey)
+	w := httptest.NewRecorder()
+	f.router.ServeHTTP(w, r)
+	if w.Code != 403 {
+		t.Fatalf("cross-origin request returned %d", w.Code)
+	}
+}
+
+func TestImport(t *testing.T) {
+	f := newFixture(t)
+	record := services.ImportRecord{Key: "conf/test/Demo", Title: "Demo paper", Year: 2026, Kind: "Conference paper"}
+	submit := func(records []services.ImportRecord, status int) map[string]int {
+		raw := f.request("POST", "/api/admin/import", map[string]any{"group": "learning", "records": records}, testKey, status)
+		var counts map[string]int
+		if status == 200 {
+			if err := json.Unmarshal(raw, &counts); err != nil {
+				t.Fatal(err)
+			}
+		}
+		return counts
+	}
+	invalid := record
+	invalid.Year = 0
+	submit([]services.ImportRecord{record, invalid}, 400)
+	if len(f.site().Papers) != 22 {
+		t.Fatal("partial import")
+	}
+	duplicate := record
+	seed := f.site().Papers[0]
+	duplicate.Key, duplicate.Title, duplicate.Year = "journals/test/Seed", seed.Title, seed.Year
+	counts := submit([]services.ImportRecord{record, duplicate, record}, 200)
+	if counts["added"] != 1 || counts["skipped"] != 2 {
+		t.Fatal(counts)
+	}
+	f.store.Close()
+	f.open()
+	if counts := submit([]services.ImportRecord{record}, 200); counts["added"] != 0 {
+		t.Fatal("duplicate import")
+	}
+	last := f.site().Papers[22]
+	if last.Group != "learning" || last.Methods[0] != record.Kind || last.URL != "https://dblp.org/rec/conf/test/Demo" {
+		t.Fatal("invalid imported record")
+	}
+}
+
+type transportFunc func(*http.Request) (*http.Response, error)
+
+func (fn transportFunc) RoundTrip(r *http.Request) (*http.Response, error) { return fn(r) }
+
+func TestDBLPSource(t *testing.T) {
+	f := newFixture(t)
+	const xml = "<dblpperson/>"
+	calls := 0
+	f.client.Transport = transportFunc(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.URL.String() != "https://dblp.org/pid/31/9367.xml" {
+			t.Fatalf("unexpected URL: %s", r.URL)
+		}
+		status := 200
+		if calls == 2 {
+			status = 429
+		}
+		return &http.Response{StatusCode: status, Body: io.NopCloser(strings.NewReader(xml)), Header: make(http.Header)}, nil
+	})
+	f.request("POST", "/api/admin/dblp", map[string]string{"source": "https://example.org/pid/31/9367"}, testKey, 400)
+	data := f.request("POST", "/api/admin/dblp", map[string]string{"source": "https://dblp.org/pid/31/9367.html"}, testKey, 200)
+	if string(data) != xml {
+		t.Fatal("expected DBLP XML")
+	}
+	f.request("POST", "/api/admin/dblp", map[string]string{"source": "31/9367"}, testKey, 502)
+}
+
+func TestAdminBoundaryAndLimits(t *testing.T) {
+	f := newFixture(t)
+	for _, tc := range []struct {
+		method, path, key string
+		status            int
+	}{
+		{"GET", "/api/admin/session", "", 401},
+		{"GET", "/api/admin/session", testKey, 200},
+		{"GET", "/api/admin/unknown", "", 401},
+		{"GET", "/api/admin/unknown", testKey, 404},
+		{"GET", "/api/admin/people", "", 401},
+		{"GET", "/api/admin/people", testKey, 405},
+		{"HEAD", "/api/site", "", 200},
+		{"GET", "/healthz", "", 204},
+	} {
+		f.request(tc.method, tc.path, nil, tc.key, tc.status)
+	}
+	f.request("POST", "/api/admin/people", map[string]string{"bio": strings.Repeat("x", 64000)}, testKey, 413)
+	for _, tc := range []struct {
+		origin, fetchSite, media string
+		status                   int
+	}{
+		{"http://lab.test/extra", "", "application/json", 403},
+		{"", "cross-site", "application/json", 403},
+		{"http://lab.test", "", "text/plain", 415},
+	} {
+		r := httptest.NewRequest("POST", "http://lab.test/api/admin/people", strings.NewReader("{}"))
+		r.Header.Set("Authorization", "Bearer "+testKey)
+		r.Header.Set("Origin", tc.origin)
+		r.Header.Set("Sec-Fetch-Site", tc.fetchSite)
+		r.Header.Set("Content-Type", tc.media)
+		w := httptest.NewRecorder()
+		f.router.ServeHTTP(w, r)
+		if w.Code != tc.status || w.Header().Get("Cache-Control") != "no-store" || w.Header().Get("X-Content-Type-Options") != "nosniff" {
+			t.Fatalf("got %d with headers %v", w.Code, w.Header())
+		}
+	}
+}
+
+func TestDeploymentOrigin(t *testing.T) {
+	f := newFixture(t)
+	if _, err := New(f.store, f.client, testKey, "https://tensor.example/admin"); err == nil {
+		t.Fatal("invalid public origin accepted")
+	}
+	h, err := New(f.store, f.client, testKey, "https://tensor.example")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		origin string
+		status int
+	}{
+		{"https://tensor.example", 400}, // Authorized; empty payload fails validation.
+		{"http://tensor.example", 403},
+		{"https://another.example", 403},
+	} {
+		r := httptest.NewRequest("POST", "http://internal/api/admin/people", strings.NewReader("{}"))
+		r.Header.Set("Origin", tc.origin)
+		r.Header.Set("Authorization", "Bearer "+testKey)
+		r.Header.Set("Content-Type", "application/json")
+		r.Header.Set("X-Forwarded-Proto", "https")
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != tc.status {
+			t.Fatalf("origin %q: got %d, want %d", tc.origin, w.Code, tc.status)
+		}
+	}
+}

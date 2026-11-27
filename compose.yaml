@@ -1,0 +1,29 @@
+services:
+  webapp:
+    build: ./webapp
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${PORT:-4173}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build: ./api
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    user: "${TENSOR_UID:-1000}:${TENSOR_GID:-1000}"
+    environment:
+      TENSOR_PUBLIC_ORIGIN: ${TENSOR_PUBLIC_ORIGIN:-}
+      TENSOR_ADMIN_TOKEN: ${TENSOR_ADMIN_TOKEN:-}
+    volumes:
+      - ./.data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 8

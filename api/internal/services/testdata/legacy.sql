@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS members (
+  id TEXT PRIMARY KEY NOT NULL,
+  profile TEXT,
+  revision INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS imported_papers (
+  dblp_key TEXT PRIMARY KEY NOT NULL,
+  paper TEXT NOT NULL
+);
+PRAGMA user_version = 1;

@@ -1,0 +1,450 @@
+{
+  "people": [
+    {
+      "id": "mostafa-shamsi",
+      "name": "Mostafa Shamsi",
+      "role": "Lab head",
+      "photo": "assets/default-avatar.webp",
+      "bio": "Mostafa studies numerical methods for optimal control. His work includes computing optimal trajectories with singular arcs and solving control problems governed by fractional differential equations.",
+      "intro": "Applied mathematician working on optimal control, optimization, and numerical methods for differential equations.",
+      "links": [
+        {
+          "label": "DBLP",
+          "url": "https://dblp.org/pid/31/9367.html"
+        },
+        {
+          "label": "ORCID",
+          "url": "https://orcid.org/0000-0002-3806-9316"
+        },
+        {
+          "label": "Email Mostafa",
+          "url": "mailto:m_shamsi@aut.ac.ir"
+        }
+      ],
+      "featured": [
+        "paper-numerical",
+        "paper-control"
+      ],
+      "current": true,
+      "revision": 0
+    },
+    {
+      "id": "aref-azizian",
+      "name": "Aref Azizian",
+      "role": "PhD student",
+      "photo": "assets/aref-azizian.jpg",
+      "bio": "Aref studies how deep networks learn when examples in their training data are mislabeled. His research uses contrastive learning and ensembles to detect suspect labels and propose corrections.",
+      "intro": "Studies how deep networks learn from noisy labels and how to detect and correct errors in training data.",
+      "links": [
+        {
+          "label": "Personal website",
+          "url": "https://stormaref.github.io/"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/arefazizian"
+        }
+      ],
+      "featured": [
+        "paper-learning"
+      ],
+      "current": true,
+      "revision": 0
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper-learning",
+      "group": "learning",
+      "url": "https://doi.org/10.1016/j.asoc.2026.116836",
+      "title": "Contrastive siamese ensemble for high-fidelity label noise detection & correction: Theory & experiments",
+      "authors": "Aref Azizian, Rouhollah Ahmadian, Mehdi Ghatee, Mostafa Shamsi",
+      "year": 2026,
+      "venue": "Applied Soft Computing",
+      "areas": [
+        "Machine learning"
+      ],
+      "methods": [
+        "Noisy labels",
+        "Contrastive learning"
+      ],
+      "summary": "Several independently trained models compare pairs of examples. When their predictions disagree, the ensemble can flag a suspect label and propose a correction."
+    },
+    {
+      "id": "SafariRAS26",
+      "group": "learning",
+      "url": "https://dblp.org/rec/journals/ijon/SafariRAS26",
+      "title": "HBPP: A transformer-inspired architecture for physics-informed learning of parametric PDEs",
+      "authors": "Mahdi Safari, Zahed Rahmati, Mostafa Abbaszadeh, Mostafa Shamsi",
+      "year": 2026,
+      "venue": "Neurocomputing 702: 134601",
+      "areas": [
+        "Machine learning",
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Physics-informed learning",
+        "Differential equations"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ShiraziSS10",
+      "group": "learning",
+      "url": "https://dblp.org/rec/journals/jmlr/ShiraziSS10",
+      "title": "Learning Translation Invariant Kernels for Classification",
+      "authors": "Sayed Kamaledin Ghiasi Shirazi, Reza Safabakhsh, Mostafa Shamsi",
+      "year": 2010,
+      "venue": "J. Mach. Learn. Res. 11: 1353-1390",
+      "areas": [
+        "Machine learning"
+      ],
+      "methods": [
+        "Kernel methods",
+        "Classification"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "DoghezlouTS26",
+      "group": "optimization",
+      "url": "https://dblp.org/rec/journals/cnsns/DoghezlouTS26",
+      "title": "A fully direct transcription method for solving distributed-order time-fractional diffusion optimal control problems with unilateral constraints",
+      "authors": "Roya Vaziri Doghezlou, Hamid Reza Tabrizidooz, Mostafa Shamsi",
+      "year": 2026,
+      "venue": "Communications in Nonlinear Science and Numerical Simulation 158: 109765",
+      "areas": [
+        "Optimal control",
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Direct transcription",
+        "Fractional calculus"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "paper-numerical",
+      "group": "optimization",
+      "url": "https://doi.org/10.1177/10775463241238578",
+      "title": "A direct transcription method for solving distributed-order fractional optimal control problems",
+      "authors": "Roya Vaziri Doghezlou, Hamid Reza Tabrizidooz, Mostafa Shamsi",
+      "year": 2025,
+      "venue": "Journal of Vibration and Control",
+      "areas": [
+        "Optimal control",
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Direct transcription",
+        "Fractional calculus"
+      ],
+      "summary": "The authors study control problems in which a system’s past influences its present. Direct transcription turns the continuous problem into a finite optimization problem."
+    },
+    {
+      "id": "MalekniaS22",
+      "group": "optimization",
+      "url": "https://dblp.org/rec/journals/oms/MalekniaS22",
+      "title": "A quasi-Newton proximal bundle method using gradient sampling technique for minimizing nonsmooth convex functions",
+      "authors": "Morteza Maleknia, Mostafa Shamsi",
+      "year": 2022,
+      "venue": "Optim. Methods Softw. 37 (4): 1415-1446",
+      "areas": [
+        "Optimization"
+      ],
+      "methods": [
+        "Nonsmooth optimization",
+        "Gradient sampling",
+        "Bundle methods"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "MalekniaS20",
+      "group": "optimization",
+      "url": "https://dblp.org/rec/journals/jota/MalekniaS20",
+      "title": "A Gradient Sampling Method Based on Ideal Direction for Solving Nonsmooth Optimization Problems",
+      "authors": "Morteza Maleknia, Mostafa Shamsi",
+      "year": 2020,
+      "venue": "J. Optim. Theory Appl. 187 (1): 181-204",
+      "areas": [
+        "Optimization"
+      ],
+      "methods": [
+        "Nonsmooth optimization",
+        "Gradient sampling"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "coap-MalekniaS20",
+      "group": "optimization",
+      "url": "https://dblp.org/rec/journals/coap/MalekniaS20",
+      "title": "A new method based on the proximal bundle idea and gradient sampling technique for minimizing nonsmooth convex functions",
+      "authors": "Morteza Maleknia, Mostafa Shamsi",
+      "year": 2020,
+      "venue": "Comput. Optim. Appl. 77 (2): 379-409",
+      "areas": [
+        "Optimization"
+      ],
+      "methods": [
+        "Nonsmooth optimization",
+        "Gradient sampling",
+        "Bundle methods"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "YazdaniyanSFP20",
+      "group": "optimization",
+      "url": "https://dblp.org/rec/journals/jcam/YazdaniyanSFP20",
+      "title": "A numerical method based on the complementarity and optimal control formulations for solving a family of zero-sum pursuit-evasion differential games",
+      "authors": "Z. Yazdaniyan, Mostafa Shamsi, Zahra Foroozandeh, Maria do Rosário de Pinho",
+      "year": 2020,
+      "venue": "J. Comput. Appl. Math. 368",
+      "areas": [
+        "Optimal control"
+      ],
+      "methods": [
+        "Differential games",
+        "Complementarity"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ForoozandehSP19",
+      "group": "optimization",
+      "url": "https://dblp.org/rec/journals/ijcon/ForoozandehSP19",
+      "title": "A mixed-binary non-linear programming approach for the numerical solution of a family of singular optimal control problems",
+      "authors": "Zahra Foroozandeh, Mostafa Shamsi, Maria do Rosário de Pinho",
+      "year": 2019,
+      "venue": "Int. J. Control 92 (7): 1551-1566",
+      "areas": [
+        "Optimal control",
+        "Optimization"
+      ],
+      "methods": [
+        "Mixed-integer programming",
+        "Singular control"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "SalatiST19",
+      "group": "optimization",
+      "url": "https://dblp.org/rec/journals/cnsns/SalatiST19",
+      "title": "Direct transcription methods based on fractional integral approximation formulas for solving nonlinear fractional optimal control problems",
+      "authors": "Abubakar Bello Salati, Mostafa Shamsi, Delfim F. M. Torres",
+      "year": 2019,
+      "venue": "Commun. Nonlinear Sci. Numer. Simul. 67: 334-350",
+      "areas": [
+        "Optimal control",
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Direct transcription",
+        "Fractional calculus"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "OshaghS18",
+      "group": "optimization",
+      "url": "https://dblp.org/rec/journals/cma/OshaghS18",
+      "title": "An adaptive wavelet collocation method for solving optimal control of elliptic variational inequalities of the obstacle type",
+      "authors": "Mahmood Khaksar-e Oshagh, Mostafa Shamsi",
+      "year": 2018,
+      "venue": "Comput. Math. Appl. 75 (2): 470-485",
+      "areas": [
+        "Optimal control",
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Wavelets",
+        "Collocation",
+        "Variational inequalities"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "Mehrali-Varjani18",
+      "group": "optimization",
+      "url": "https://dblp.org/rec/journals/kybernetika/Mehrali-Varjani18",
+      "title": "Solving a class of Hamilton-Jacobi-Bellman equations using pseudospectral methods",
+      "authors": "Mohsen Mehrali-Varjani, Mostafa Shamsi, Alaeddin Malek",
+      "year": 2018,
+      "venue": "Kybernetika 54 (4): 629-647",
+      "areas": [
+        "Optimal control",
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Pseudospectral methods",
+        "Differential equations"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "paper-control",
+      "group": "optimization",
+      "url": "https://doi.org/10.1002/mma.4097",
+      "title": "A modified pseudospectral method for solving trajectory optimization problems with singular arc",
+      "authors": "Zahra Foroozandeh, Mostafa Shamsi, Vadim Azhmyakov, Masoud Shafiee",
+      "year": 2017,
+      "venue": "Mathematical Methods in the Applied Sciences",
+      "areas": [
+        "Optimal control",
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Pseudospectral methods",
+        "Singular control"
+      ],
+      "summary": "The paper studies trajectories with a singular arc, a stretch where the usual first-order condition leaves the control undetermined. It develops a numerical method for computing such trajectories."
+    },
+    {
+      "id": "ErfaniBJS19",
+      "group": "numerics",
+      "url": "https://dblp.org/rec/journals/jcam/ErfaniBJS19",
+      "title": "Stable evaluations of fractional derivative of the Müntz-Legendre polynomials and application to fractional differential equations",
+      "authors": "Shervan Erfani, Esmail Babolian, Shahnam Javadi, Mostafa Shamsi",
+      "year": 2019,
+      "venue": "J. Comput. Appl. Math. 348: 70-88",
+      "areas": [
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Fractional calculus",
+        "Differential equations"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "OshaghSD18",
+      "group": "numerics",
+      "url": "https://dblp.org/rec/journals/ewc/OshaghSD18",
+      "title": "A wavelet-based adaptive mesh refinement method for the obstacle problem",
+      "authors": "Mahmood Khaksar-e Oshagh, Mostafa Shamsi, Mehdi Dehghan",
+      "year": 2018,
+      "venue": "Eng. Comput. 34 (3): 577-589",
+      "areas": [
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Wavelets",
+        "Adaptive meshes"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "MehrpouyaSA14",
+      "group": "numerics",
+      "url": "https://dblp.org/rec/journals/jfi/MehrpouyaSA14",
+      "title": "An efficient solution of hamiltonian boundary value problems by combined gauss pseudospectral method with differential continuation approach",
+      "authors": "M. Mehrpouya, Mostafa Shamsi, Vadim Azhmyakov",
+      "year": 2014,
+      "venue": "J. Frankl. Inst. 351 (10): 4765-4785",
+      "areas": [
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Pseudospectral methods",
+        "Continuation methods"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "EsmaeiliSL11",
+      "group": "numerics",
+      "url": "https://dblp.org/rec/journals/cma/EsmaeiliSL11",
+      "title": "Numerical solution of fractional differential equations with a collocation method based on Müntz polynomials",
+      "authors": "Shahrokh Esmaeili, Mostafa Shamsi, Yury F. Luchko",
+      "year": 2011,
+      "venue": "Comput. Math. Appl. 62 (3): 918-929",
+      "areas": [
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Collocation",
+        "Fractional calculus"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ShamsiR05",
+      "group": "numerics",
+      "url": "https://dblp.org/rec/journals/cphysics/ShamsiR05",
+      "title": "Solution of Hallen's integral equation using multiwavelets",
+      "authors": "Mostafa Shamsi, Mohsen Razzaghi",
+      "year": 2005,
+      "venue": "Comput. Phys. Commun. 168 (3): 187-197",
+      "areas": [
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Wavelets",
+        "Integral equations"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ShamsiRNS04",
+      "group": "numerics",
+      "url": "https://dblp.org/rec/journals/kybernetika/ShamsiRNS04",
+      "title": "Haar wavelets method for solving Pocklington's integral equation",
+      "authors": "Mostafa Shamsi, Mohsen Razzaghi, Jalal Nazarzadeh, Masoud Shafiee",
+      "year": 2004,
+      "venue": "Kybernetika 40 (4): 491-500",
+      "areas": [
+        "Numerical analysis"
+      ],
+      "methods": [
+        "Wavelets",
+        "Integral equations"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "DermanySN17",
+      "group": "networks",
+      "url": "https://dblp.org/rec/journals/adhoc/DermanySN17",
+      "title": "A convex optimization model for topology control in network-coding-based-wireless-sensor networks",
+      "authors": "Mohammad Khalily Dermany, Mostafa Shamsi, Mohammad J. Nadjafi-Arani",
+      "year": 2017,
+      "venue": "Ad Hoc Networks 59: 1-11",
+      "areas": [
+        "Networks",
+        "Optimization"
+      ],
+      "methods": [
+        "Convex optimization",
+        "Topology control"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "DermanySS15",
+      "group": "networks",
+      "url": "https://dblp.org/rec/journals/ijsnet/DermanySS15",
+      "title": "Topology control in network-coding-based-multicast wireless sensor networks",
+      "authors": "Mohammad Khalily Dermany, Masoud Sabaei, Mostafa Shamsi",
+      "year": 2015,
+      "venue": "Int. J. Sens. Networks 17 (2): 93-104",
+      "areas": [
+        "Networks"
+      ],
+      "methods": [
+        "Network coding",
+        "Topology control"
+      ],
+      "summary": ""
+    }
+  ],
+  "groups": {
+    "learning": "AI and machine learning",
+    "optimization": "Optimization and control",
+    "numerics": "Numerical methods",
+    "networks": "Network applications",
+    "other": "Other publications"
+  }
+}

@@ -1,0 +1,31 @@
+async function request(path, { method = 'GET', body, token } = {}) {
+  const headers = {};
+  if (token) headers.Authorization = 'Bearer ' + token;
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const response = await fetch(path, {
+    method, headers, redirect: 'error', credentials: 'same-origin',
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    const error = new Error(data.error || 'The request failed. Please try again.');
+    error.status = response.status;
+    throw error;
+  }
+  return response.headers.get('Content-Type')?.includes('xml') ? response.text() : response.json();
+}
+
+export const getSite = () => request('/api/site');
+
+export function createAdminApi(getToken) {
+  const admin = (path, method, body) => request('/api/admin/' + path, { method, body, token: getToken() });
+  return {
+    session: () => admin('session', 'GET'),
+    saveMember: member => member.id
+      ? admin('people/' + encodeURIComponent(member.id), 'PUT', member)
+      : admin('people', 'POST', member),
+    removeMember: member => admin('people/' + encodeURIComponent(member.id), 'DELETE', { revision: member.revision }),
+    bibliography: source => admin('dblp', 'POST', { source }),
+    importPapers: (records, group) => admin('import', 'POST', { records, group })
+  };
+}
