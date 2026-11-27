@@ -9,14 +9,13 @@
     <div class="admin-toolbar">
       <div class="admin-tabs" role="tablist" aria-label="Administration sections">
         <button v-for="(section, index) in sections" :key="section.id" type="button" role="tab"
-          :id="'tab-' + section.id" :data-tab-id="section.id" :aria-controls="'panel-' + section.id"
+          :id="'tab-' + section.id" :aria-controls="'panel-' + section.id"
           :aria-selected="tab === section.id" :tabindex="tab === section.id ? 0 : -1" :disabled="busy"
           @click="switchTab(section.id)" @keydown="navigateTabs($event, index)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="section.icon" /></svg>
-          <span data-tab-label>{{ section.label }}</span>
+          {{ section.label }}
         </button>
-        <TabIndicator :active="tab" />
       </div>
       <AppButton v-if="token" type="button" class="sign-out" :disabled="busy" @click="signOut()">Sign out</AppButton>
     </div>
@@ -33,7 +32,6 @@
 <script setup>
 import AppButton from '../components/ui/AppButton.vue';
 import AppTextField from '../components/ui/AppTextField.vue';
-import TabIndicator from '../components/ui/TabIndicator.vue';
 import { onMounted, ref } from 'vue';
 import MemberManager from '../components/admin/MemberManager.vue';
 import DblpImport from '../components/admin/DblpImport.vue';
