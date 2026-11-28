@@ -45,8 +45,10 @@ function pageHead(_html, { filename }) {
   return [
     { tag: 'title', children: title },
     { tag: 'link', attrs: { rel: 'canonical', href: url } },
-    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' } },
-    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico?v=2', type: 'image/x-icon', sizes: '16x16 32x32 48x48' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.svg?v=2', type: 'image/svg+xml', sizes: 'any' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon-32.png', type: 'image/png', sizes: '32x32' } },
+    { tag: 'link', attrs: { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#155d4d' } },
     { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' } },
     ...Object.entries(openGraph).map(([property, content]) => ({ tag: 'meta', attrs: { property, content } })),
     ...Object.entries(metadata).map(([name, content]) => ({ tag: 'meta', attrs: { name, content } }))

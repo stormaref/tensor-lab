@@ -25,9 +25,13 @@ test('Cloudflare routes, authentication and concurrent catalogue updates', async
     assert.ok(html.includes(`property="og:url" content="${canonical.href}"`), page);
     assert.ok(html.includes(`property="og:image" content="${canonical.origin}/assets/tensor-lab-preview.jpg"`), page);
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), page);
+    assert.ok(html.includes('rel="icon" href="/favicon-32.png"'), page);
+    assert.ok(html.includes('rel="mask-icon" href="/safari-pinned-tab.svg"'), page);
   }
   assert.match((await server.fetch('/assets/tensor-lab-preview.jpg', { method: 'HEAD' })).headers.get('content-type'), /^image\/jpeg/);
   assert.match((await server.fetch('/favicon.svg', { method: 'HEAD' })).headers.get('content-type'), /^image\/svg\+xml/);
+  assert.match((await server.fetch('/favicon-32.png', { method: 'HEAD' })).headers.get('content-type'), /^image\/png/);
+  assert.match((await server.fetch('/safari-pinned-tab.svg', { method: 'HEAD' })).headers.get('content-type'), /^image\/svg\+xml/);
   for (const [url, target] of [['/index.html?a=1', '/?a=1'], ['/index/', '/'], ['/index', '/'], ['/admin/', '/admin'], ['/people.html', '/people']]) {
     const res = await server.fetch(url, { redirect: 'manual' });
     assert.ok([301, 302, 307, 308].includes(res.status), url);
