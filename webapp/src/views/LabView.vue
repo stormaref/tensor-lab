@@ -8,7 +8,6 @@ import { getSite } from '../services/api.js';
 
 export default {
   components: { AppButton, MemberProfile, PublicationCatalogue, PublicationEntry },
-  emits: ['loaded'],
   props: { view: {type: String, required: true} },
   data: () => ({site: null, error: ''}),
     computed:{
@@ -23,7 +22,6 @@ export default {
       this.error = '';
       try {
         this.site = await getSite();
-        this.$emit('loaded', this.site);
         await nextTick();
         if (location.hash) {
           const hash = location.hash.slice(1);

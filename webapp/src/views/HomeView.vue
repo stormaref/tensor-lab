@@ -1,39 +1,29 @@
 <script setup>
-import { ref } from 'vue';
 import AppButton from '../components/ui/AppButton.vue';
 import AppTextLink from '../components/ui/AppTextLink.vue';
 import LandscapePlot from '../components/LandscapePlot.vue';
 import LabView from './LabView.vue';
 
-const cataloguePapers = ref([]);
 const interests = [
   {
     title: 'Weak supervision',
     illustration: 'learning.webp',
-    question: 'Can disagreement between models reveal mislabeled examples?',
-    paperId: 'paper-learning',
-    href: '#paper-learning'
+    question: 'Can disagreement between models reveal mislabeled examples?'
   },
   {
     title: 'New deep learning approaches',
     illustration: 'deep-learning.svg',
-    question: 'How can differential equations guide neural network design?',
-    paperId: 'SafariRAS26',
-    href: '/publications#SafariRAS26'
+    question: 'How can differential equations guide neural network design?'
   },
   {
     title: 'Optimal control',
     illustration: 'control.webp',
-    question: 'Which controls steer a system along its best feasible trajectory?',
-    paperId: 'paper-control',
-    href: '#paper-control'
+    question: 'Which controls steer a system along its best feasible trajectory?'
   },
   {
     title: 'Numerical methods',
     illustration: 'numerical.webp',
-    question: 'Which features of a solution survive discretization?',
-    paperId: 'paper-numerical',
-    href: '#paper-numerical'
+    question: 'Which features of a solution survive discretization?'
   }
 ];
 </script>
@@ -59,8 +49,6 @@ const interests = [
         <img class="research-figure" :src="'/assets/' + interest.illustration" width="660" height="240" alt="" loading="lazy">
         <h3>{{ interest.title }}</h3>
         <p>{{ interest.question }}</p>
-        <AppTextLink v-if="cataloguePapers.some(p => p.id === interest.paperId)" :href="interest.href"
-          :aria-label="'Related paper on ' + interest.title">Related paper <span aria-hidden="true">→</span></AppTextLink>
       </article>
     </div>
   </section>
@@ -74,7 +62,7 @@ const interests = [
 
   <section id="people" class="section wrap" aria-labelledby="people-title">
     <div class="section-heading people-heading"><h2 id="people-title">Current members</h2><AppTextLink href="/people">All members <span aria-hidden="true">→</span></AppTextLink></div>
-    <LabView view="home" @loaded="cataloguePapers = $event.papers" />
+    <LabView view="home" />
   </section>
 
   <section id="contact" class="contact" aria-labelledby="contact-title"><div class="wrap contact-layout">
