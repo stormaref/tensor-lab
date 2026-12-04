@@ -4,6 +4,7 @@ defineProps({ home: Boolean });
 
 <template>
   <a class="brand" :href="home ? '#top' : '/'" aria-label="Tensor Lab home">
-    <img src="/assets/tensor-lab-logo.svg" width="215" height="48" alt="Tensor Lab">
+    <img src="/assets/tensor-lab-logo.svg?v=4" width="32" height="32" alt="">
+    <span>Tensor <i>Lab</i></span>
   </a>
 </template>
