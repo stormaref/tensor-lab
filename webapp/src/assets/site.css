@@ -21,24 +21,25 @@
 }
 :root[data-scheme="dark"] {
   color-scheme: dark;
-  --paper: #10192b;
-  --white: #19253b;
-  --ink: #f0f4ff;
-  --muted: #b8c6db;
+  --paper: #111111;
+  --white: #242424;
+  --ink: #f2f2f2;
+  --muted: #bdbdbd;
   --accent: #a9beff;
-  --tint: #283957;
-  --rule: #42536d;
+  --section-surface: #191919;
+  --tint: #303030;
+  --rule: #494949;
   & .brand img { filter: brightness(1.65) saturate(.8); }
   & .skip { background-color: var(--paper); }
   & .dark { color: var(--paper); }
   & .dark:hover { background: #c5cdff; }
   & .contact-nav:hover, & .contact-nav[aria-current], & .plot-replay:hover { color: var(--paper); }
-  & .contact { background: #0b1222; color: var(--ink); }
+  & .contact { background: #0b0b0b; color: var(--ink); }
   & .light { background: var(--ink); color: var(--paper); }
   & .light:hover { background: #d2d8ff; }
-  & .research-figure { background: #dbe3ef; }
+  & .research-figure { background: #dedede; }
   & .area-tag { color: #d5dcff; }
-  & .method-tag { color: #f2d0b7; background: #423129; }
+  & .method-tag { color: #f2d0b7; background: var(--tint); }
   & .papers li:target, & .admin-tabs { background: var(--tint); }
   & .confirm, & .admin-error, & #admin-app button.remove-action:is(:hover,:focus-visible):enabled { background: #492d2d; color: #ffdad1; }
 }
