@@ -2,7 +2,8 @@
   color-scheme: light;
   --paper: #f5f8ff;
   --white: #fff;
-  --ink: #14243e;
+  --contact-primary: #14243e;
+  --ink: var(--contact-primary);
   --muted: #47576e;
   --secondary: var(--muted);
   --section-surface: color-mix(in srgb, var(--ink) 5%, var(--paper));
@@ -34,7 +35,14 @@
   & .dark { color: var(--paper); }
   & .dark:hover { background: #c5cdff; }
   & .contact-nav:hover, & .contact-nav[aria-current], & .plot-replay:hover { color: var(--paper); }
-  & .contact { background: #0b0b0b; color: var(--ink); }
+  & .contact { background: var(--contact-primary); color: var(--ink); }
+  & .masthead .contact-nav {
+    background: var(--contact-primary); color: #fffefa;
+    border-color: color-mix(in srgb, var(--contact-primary) 65%, white);
+  }
+  & .masthead .contact-nav:is(:hover,[aria-current]) {
+    background: color-mix(in srgb, var(--contact-primary) 84%, white); color: #fffefa;
+  }
   & .light { background: var(--ink); color: var(--paper); }
   & .light:hover { background: #d2d8ff; }
   & .research-figure { background: #dedede; }

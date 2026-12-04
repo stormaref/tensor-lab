@@ -1,4 +1,5 @@
 html[data-preview] {
+  --contact-primary: var(--header);
   --art: #e6ebe1;
   --paper: #fbfaf6; --white: #fffefa; --section-surface: #f1f2eb;
   --ink: #173b30; --accent: #155642; --muted: #52625a;
@@ -41,7 +42,6 @@ html[data-preview][data-scheme=dark] .brand img {
 [data-preview] .hero .affiliation { color: var(--muted); }
 [data-preview] .contact { background: var(--header); color: #fffefa; }
 [data-preview] .contact p:not(.role) { color: #e9ece9; }
-[data-preview][data-scheme=dark] .contact { background: #0b0b0b; }
 [data-preview][data-scheme=dark] .dark:hover, [data-preview][data-scheme=dark] .light:hover { background: color-mix(in srgb, var(--accent) 65%, white); }
 [data-preview][data-scheme=dark] .method-tag { color: var(--method-ink); background: var(--method-paper); }
 [data-preview][data-scheme=dark] .area-tag { color: var(--accent); }
