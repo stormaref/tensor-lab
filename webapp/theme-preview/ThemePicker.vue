@@ -5,7 +5,7 @@ import foldedT from './folded-t.svg?raw';
 const palettes = [
   { id: 'forest', name: 'Forest', primary: '#173b30', secondary: '#bd592c', darkSecondary: '#ee9861' },
   { id: 'aubergine', name: 'Aubergine', primary: '#341539', secondary: '#ed9e59', darkSecondary: '#e9bcb9' },
-  { id: 'sunset', name: 'Sunset', primary: '#913518', secondary: '#ed7205', darkSecondary: '#fbbc07' }
+  { id: 'navy', name: 'Navy', primary: '#172f50', secondary: '#b57c32', darkSecondary: '#e8ba72' }
 ];
 const active = ref(palettes[0]);
 const key = 'tensor-lab-preview-palette';
@@ -40,7 +40,8 @@ function select(id) {
   url.searchParams.set('palette', palette.id);
   history.replaceState(history.state, '', url);
 }
-select(new URLSearchParams(location.search).get('palette') || sessionStorage.getItem(key));
+const initialPalette = new URLSearchParams(location.search).get('palette') || sessionStorage.getItem(key);
+select(initialPalette === 'sunset' ? 'navy' : initialPalette);
 </script>
 
 <template>

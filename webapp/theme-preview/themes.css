@@ -18,10 +18,6 @@ html[data-preview=aubergine] {
   --art: #efe9ec; --tint: #f2e9ee; --contact-label: var(--curve);
   --ink: #1b1931; --accent: #662249; --method-ink: #a34054;
 }
-html[data-preview=sunset] {
-  --ink: #523423; --contact-label: var(--dark-curve);
-  --art: color-mix(in srgb, #c45513 11%, #fffdf7);
-}
 html[data-preview][data-scheme=dark] {
   --accent: color-mix(in srgb, var(--header) 25%, white);
   --secondary: var(--dark-curve); --method-ink: var(--dark-curve); --method-paper: var(--tint);
@@ -86,6 +82,9 @@ html[data-preview][data-scheme=dark] .brand img {
 [data-preview] .research-list .research-figure { border-radius: .4rem; margin-bottom: .6rem; }
 [data-preview] .research-list h3 { font-size: clamp(1.3rem, 2.3vw, 2rem); line-height: 1.12; }
 [data-preview] .research-list p { max-width: 48ch; }
+@media (min-width: 100em) {
+  [data-preview] .research-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 @media (max-width: 42.5em) {
   [data-preview] .research-list { grid-template-columns: 1fr; }
 }

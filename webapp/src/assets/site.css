@@ -53,7 +53,7 @@ body, h1, h2, h3, p, figure, ol { margin: 0; }
 a { color: inherit; text-underline-offset: .25em; }
 button { color: inherit; font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.wrap { width: min(76rem, calc(100% - clamp(2rem, 8vw, 8rem))); margin-inline: auto; }
+.wrap { margin-inline: clamp(1rem, 3vw, 4.5rem); }
 .skip { position: fixed; z-index: 10; top: -5rem; left: 1rem; padding: .65rem 1rem; background: white; }
 .skip:focus { top: 1rem; }
 .masthead { position: sticky; top: 0; z-index: 5; background: var(--white); }
@@ -104,7 +104,7 @@ h1 { font-size: clamp(3rem,6vw,5.75rem); line-height: 1; letter-spacing: -.062em
 .text-link, summary { font-size: .94rem; font-weight: 550; }
 .text-link { display: inline-flex; align-items: center; gap: .4rem; min-height: var(--button-height); color: var(--accent); text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--accent) 52%, var(--paper)); }
 .text-link:hover, .papers a:hover, summary:hover { color: var(--accent); text-decoration-color: var(--accent); }
-.plot { min-width: 0; }
+.plot { min-width: 0; width: min(100%, 50rem); justify-self: center; }
 .plot-palette { position: absolute; pointer-events: none; }
 .plot-shadow { flood-color: color-mix(in srgb, var(--secondary) 45%, black); }
 .plot-highlight { flood-color: color-mix(in srgb, var(--secondary) 76%, white); }
@@ -130,7 +130,7 @@ h2 { font: 400 clamp(2rem,3.7vw,3.5rem)/1.02 var(--serif); letter-spacing: -.045
 .research-list h3 { font: 550 clamp(1.1rem,1.6vw,1.4rem)/1.2 var(--sans); letter-spacing: -.035em; }
 .research-list p, .members article > p:not(.role), .authors, details p { color: var(--muted); }
 .library { background: var(--section-surface); }
-.publication-topic + .publication-topic { margin-top: 1.4rem; }
+#featured-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1.4rem clamp(1.5rem, 3vw, 3.5rem); }
 .publication-topic > h3 { margin-bottom: .6rem; font: 600 .88rem/1.4 var(--sans); color: var(--accent); }
 .library .section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .catalogue-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: .5rem 1rem; padding-bottom: 1.4rem; }
@@ -147,7 +147,10 @@ h2 { font: 400 clamp(2rem,3.7vw,3.5rem)/1.02 var(--serif); letter-spacing: -.045
 .paper-tags span { border-radius: .3rem; padding: .18rem .52rem; font-size: .875rem; }
 .area-tag { color: var(--accent); background: var(--tint); }
 .method-tag { color: var(--method-ink, #774609); background: var(--method-paper, #fff0cf); }
-.catalogue-layout { display: grid; grid-template-columns: minmax(12rem,1fr) minmax(0,3.3fr); gap: clamp(1.5rem,4vw,4rem); margin-top: 2.25rem; }
+.catalogue-layout { display: grid; grid-template-columns: clamp(12rem, 22%, 20rem) minmax(0, 1fr); gap: clamp(1.5rem,4vw,4rem); margin-top: 2.25rem; }
+@media (min-width: 100em) {
+  .catalogue-topic .papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+}
 .topic-index { position: sticky; top: 5rem; align-self: start; flex-direction: column; align-items: stretch; gap: 0; }
 .topic-count { color: var(--muted); font: .75rem var(--mono); }
 .topic-index a { justify-content: space-between; gap: .5rem; padding: .6rem .15rem; border-bottom: 1px solid var(--rule); }
@@ -229,7 +232,7 @@ footer { justify-content: space-between; flex-wrap: wrap; gap: 1rem 1.5rem; padd
   html:root .hero-layout {
     display: grid; grid-template-columns: minmax(0,1.28fr) minmax(0,1fr);
     grid-template-areas: "affiliation affiliation" "title plot" "lede lede" "actions actions";
-    gap: .65rem .4rem; width: min(76rem,calc(100% - 2rem)); padding-block: 1.75rem;
+    gap: .65rem .4rem; padding-block: 1.75rem;
   }
   html:root .intro { display: contents; }
   html:root .intro h1 { grid-area: title; text-align: left; margin: 0; font-size: clamp(1.7rem,7.6vw,3.2rem); }
