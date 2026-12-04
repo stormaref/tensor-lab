@@ -9,24 +9,28 @@ const cataloguePapers = ref([]);
 const interests = [
   {
     title: 'Weak supervision',
+    illustration: 'learning.webp',
     question: 'What can a model learn from imperfect labels? We study how disagreement between models can reveal annotation errors and help correct them.',
     paperId: 'paper-learning',
     href: '#paper-learning'
   },
   {
     title: 'New deep learning approaches',
+    illustration: 'deep-learning.svg',
     question: 'How can a network incorporate what we know about a physical system? We explore architectures that bring differential equations into the learning process.',
     paperId: 'SafariRAS26',
     href: '/publications#SafariRAS26'
   },
   {
     title: 'Optimal control',
+    illustration: 'control.webp',
     question: 'How should a control change over time to guide a dynamical system along its best feasible trajectory?',
     paperId: 'paper-control',
     href: '#paper-control'
   },
   {
     title: 'Numerical methods',
+    illustration: 'numerical.webp',
     question: 'How can we turn a differential equation into a finite computation that preserves the features of its solution?',
     paperId: 'paper-numerical',
     href: '#paper-numerical'
@@ -52,6 +56,7 @@ const interests = [
     <h2 id="research-title">Research interests</h2>
     <div class="research-list">
       <article v-for="interest in interests" :key="interest.title">
+        <img class="research-figure" :src="'/assets/' + interest.illustration" width="660" height="240" alt="" loading="lazy">
         <h3>{{ interest.title }}</h3>
         <p>{{ interest.question }}</p>
         <AppTextLink v-if="cataloguePapers.some(p => p.id === interest.paperId)" :href="interest.href"
