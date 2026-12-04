@@ -30,7 +30,7 @@ function syncStorage(event) { if (event.key === key || event.key === null) readP
 readPreference();
 watchEffect(() => {
   document.documentElement.dataset.scheme = scheme.value;
-  document.querySelector('meta[name="theme-color"]').content = scheme.value === 'dark' ? '#181a24' : '#273daf';
+  document.querySelector('meta[name="theme-color"]').content = scheme.value === 'dark' ? '#10192b' : '#294bd0';
 });
 onMounted(() => {
   system.addEventListener('change', syncSystem);
