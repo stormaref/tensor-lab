@@ -130,12 +130,11 @@ h2 { font: 400 clamp(2rem,3.7vw,3.5rem)/1.02 var(--serif); letter-spacing: -.045
 .research-list h3 { font: 550 clamp(1.1rem,1.6vw,1.4rem)/1.2 var(--sans); letter-spacing: -.035em; }
 .research-list p, .members article > p:not(.role), .authors, details p { color: var(--muted); }
 .library { background: var(--section-surface); }
-#featured-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1.4rem clamp(1.5rem, 3vw, 3.5rem); }
-.publication-topic > h3 { margin-bottom: .6rem; font: 600 .88rem/1.4 var(--sans); color: var(--accent); }
+.recent-papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1.4rem clamp(1.5rem, 3vw, 3.5rem); }
 .library .section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .catalogue-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: .5rem 1rem; padding-bottom: 1.4rem; }
 .catalogue-heading h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem,5vw,4.2rem); margin: 0; }
-.paper-filters { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: .55rem 1rem; padding: 1rem; border: 1px solid var(--rule); border-radius: .5rem; background: var(--white); }
+.paper-filters { display: grid; grid-template-columns: minmax(0,1fr); gap: .55rem 1rem; padding: 1rem; border: 1px solid var(--rule); border-radius: .5rem; background: var(--white); }
 .paper-filters label { display: grid; min-width: 0; gap: .35rem; font-size: .9rem; font-weight: 600; }
 .paper-filters :is(input,select) { width: 100%; min-width: 0; height: var(--field-height); padding: 0 .75rem; border: 1px solid #8f8d88; border-radius: .25rem; color: var(--ink); background: var(--white); font: 1rem/1.4 var(--sans); }
 .paper-filters select { appearance: none; grid-area: 2 / 1; padding-right: 2.25rem; cursor: pointer; }
@@ -160,11 +159,12 @@ h2 { font: 400 clamp(2rem,3.7vw,3.5rem)/1.02 var(--serif); letter-spacing: -.045
 .catalogue-topic .venue { margin-top: .3rem; }
 .papers { list-style: none; padding: 0; }
 .papers li { display: grid; grid-template-columns: 4rem minmax(0,1fr); padding: 1.2rem 0; }
+.catalogue-topic .papers li { display: block; }
 .papers li > div, .member-heading > div, .catalogue-heading { min-width: 0; overflow-wrap: anywhere; }
 .papers li:target { box-shadow: inset 3px 0 var(--accent); padding-left: 1.1rem; background: #ffffff80; }
 .year { color: var(--accent); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .venue { color: var(--muted); font-size: .875rem; }
-.papers h4 { font: 550 clamp(1.15rem,1.7vw,1.6rem)/1.3 var(--sans); letter-spacing: -.025em; margin: .35rem 0; max-width: 54rem; text-wrap: balance; }
+.recent-papers h3 { font: 550 clamp(1.15rem,1.7vw,1.6rem)/1.3 var(--sans); letter-spacing: -.025em; margin: .35rem 0; max-width: 54rem; text-wrap: balance; }
 .papers :is(h3,h4) a { text-decoration: none; }
 .papers :is(h3,h4) a:hover { text-decoration: underline; }
 summary { cursor: pointer; width: fit-content; min-height: var(--button-height); padding-block: .25rem; }

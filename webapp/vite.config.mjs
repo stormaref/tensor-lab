@@ -15,7 +15,7 @@ const pageMetadata = {
   },
   publications: {
     title: 'Publications · Tensor Lab',
-    description: 'Browse Tensor Lab papers on machine learning, optimization, and numerical methods by research area, topic, and method.'
+    description: 'Browse Tensor Lab papers on machine learning, optimization, and numerical methods by publication year.'
   },
   admin: {
     title: 'Lab administration · Tensor Lab',
@@ -100,6 +100,7 @@ function localAdminProxy(proxy) {
 }
 
 export default defineConfig(({ command, isPreview }) => ({
+  resolve: { alias: { '@hero-figure': fileURLToPath(new URL('./src/components/LandscapePlot.vue', import.meta.url)) } },
   plugins: [vue(), { name: 'page-metadata', transformIndexHtml: pageHead }, {
     name: 'canonical-page-urls',
     configureServer: redirectPageAliases,

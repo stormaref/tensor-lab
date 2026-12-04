@@ -11,8 +11,8 @@ export default {
   props: { view: {type: String, required: true} },
   data: () => ({site: null, error: ''}),
     computed:{
-      featuredGroups(){
-        return Object.entries(this.site.groups).map(([id,title])=>({id,title,papers:this.site.papers.filter(p=>p.group===id && ['paper-learning','paper-numerical','paper-control'].includes(p.id))})).filter(group=>group.papers.length);
+      chronologicalPapers() {
+        return [...this.site.papers].sort((a, b) => (b.year || 0) - (a.year || 0));
       },
       current(){return this.site.people.filter(p=>p.current);},
       former(){return this.site.people.filter(p=>!p.current);}
@@ -50,12 +50,13 @@ export default {
 </Teleport>
 <div v-if="error" role="alert">{{error}} <AppButton class="text-link plain" @click="load">Try again</AppButton></div>
       <p v-else-if="!site" role="status">{{ view === 'publications' ? 'Loading publications…' : 'Loading members…' }}</p>
-      <PublicationCatalogue v-else-if="view==='publications'" :papers="site.papers" :groups="site.groups"></PublicationCatalogue>
+      <PublicationCatalogue v-else-if="view==='publications'" :papers="chronologicalPapers"></PublicationCatalogue>
       <template v-else>
         <teleport v-if="view==='home'" to="#featured-list">
-          <section class="publication-topic" v-for="group in featuredGroups" :key="group.id"><h3>{{group.title}}</h3>
-            <ol class="papers"><PublicationEntry v-for="p in group.papers" :key="p.id" :paper="p" featured /></ol>
-          </section>
+          <ol v-if="chronologicalPapers.length" class="papers recent-papers">
+            <PublicationEntry v-for="paper in chronologicalPapers.slice(0, 3)" :key="paper.id" :paper="paper" featured />
+          </ol>
+          <p v-else>No publications yet.</p>
         </teleport>
         <div :class="view === 'home' ? 'members' : 'directory'"><MemberProfile v-for="p in current" :key="p.id" :person="p" :papers="site.papers" :compact="view==='home'"></MemberProfile></div>
         <p v-if="!current.length">No current members listed.</p>

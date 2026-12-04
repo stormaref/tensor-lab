@@ -1,7 +1,7 @@
 <script setup>
 import AppButton from '../components/ui/AppButton.vue';
 import AppTextLink from '../components/ui/AppTextLink.vue';
-import LandscapePlot from '../components/LandscapePlot.vue';
+import HeroFigure from '@hero-figure';
 import LabView from './LabView.vue';
 
 const interests = [
@@ -38,7 +38,7 @@ const interests = [
         <p class="lede">We study how optimization shapes what neural networks see and learn.</p>
         <div class="actions"><AppButton variant="primary" href="#research">Explore research <span aria-hidden="true">↓</span></AppButton><AppTextLink href="/publications">Browse publications <span aria-hidden="true">→</span></AppTextLink></div>
       </div>
-      <LandscapePlot />
+      <HeroFigure />
     </div>
   </section>
 
@@ -54,7 +54,7 @@ const interests = [
   </section>
 
   <section id="publications" class="library" aria-labelledby="papers-title"><div class="wrap section">
-    <div class="section-heading"><h2 id="papers-title">Selected publications</h2>
+    <div class="section-heading"><h2 id="papers-title">Recent publications</h2>
       <AppTextLink href="/publications">All publications</AppTextLink>
     </div>
     <div id="featured-list"></div>
