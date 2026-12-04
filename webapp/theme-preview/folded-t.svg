@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="var(--tile, none)"/>
+  <path fill="var(--face)" d="M2 10 8 4h22v6l-6 6v6l-6 6h-8V16H2Z"/>
+  <path fill="var(--top)" d="m2 10 6-6h22l-6 6Z"/>
+  <path fill="var(--edge)" d="m24 10 6-6v6l-6 6Zm-6 6h6v6l-6 6Z"/>
+</svg>

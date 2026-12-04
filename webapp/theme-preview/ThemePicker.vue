@@ -1,15 +1,22 @@
 <script setup>
 import { ref } from 'vue';
+import foldedT from './folded-t.svg?raw';
 
 const palettes = [
   { id: 'forest', name: 'Forest', primary: '#173b30', secondary: '#bd592c', darkSecondary: '#ee9861' },
   { id: 'moss', name: 'Moss', primary: '#454e29', secondary: '#ac742e', darkSecondary: '#e8b865' },
   { id: 'spruce', name: 'Spruce', primary: '#124b4a', secondary: '#547bb1', darkSecondary: '#9ebfe8' },
-  { id: 'aubergine', name: 'Aubergine', primary: '#422341', secondary: '#b77141', darkSecondary: '#f0b785' },
+  { id: 'aubergine', name: 'Aubergine', primary: '#341539', secondary: '#b77141', darkSecondary: '#f0b785' },
   { id: 'oxblood', name: 'Oxblood', primary: '#601f2c', secondary: '#9c792c', darkSecondary: '#e1bf72' }
 ];
 const active = ref(palettes[0]);
 const key = 'tensor-lab-preview-palette';
+function iconUrl(face, top, edge, tile = 'none') {
+  const colors = `--face:${face};--top:${top};--edge:${edge};--tile:${tile}`;
+  const svg = foldedT.replace('<svg ', `<svg style="${colors}" `);
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
 function select(id) {
   const palette = palettes.find(item => item.id === id) || palettes[0];
   active.value = palette;
@@ -17,6 +24,15 @@ function select(id) {
   root.style.setProperty('--header', palette.primary);
   root.style.setProperty('--curve', palette.secondary);
   root.style.setProperty('--dark-curve', palette.darkSecondary);
+  const { primary, secondary, darkSecondary } = palette;
+  const logo = iconUrl(primary, darkSecondary, secondary);
+  const lightLogo = iconUrl(`color-mix(in srgb, ${primary} 18%, white)`, darkSecondary, secondary);
+  root.style.setProperty('--logo', `url("${logo}")`);
+  root.style.setProperty('--light-logo', `url("${lightLogo}")`);
+  const favicon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  favicon.href = iconUrl(primary, darkSecondary, secondary, '#faf8f3');
+  document.head.append(favicon);
+  document.querySelector('link[rel="mask-icon"]').setAttribute('color', primary);
   root.dataset.preview = palette.id;
   sessionStorage.setItem(key, palette.id);
   const url = new URL(location.href);

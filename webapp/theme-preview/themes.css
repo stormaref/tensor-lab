@@ -28,13 +28,15 @@ html[data-preview][data-scheme=dark]:not([data-preview=forest]) {
   --method-ink: var(--dark-curve); --method-paper: color-mix(in srgb, var(--curve) 20%, #211e1b);
 }
 html[data-preview] body { padding-bottom: 5rem; }
-[data-preview] .brand img { content: url('./classic-green-logo.svg'); }
+[data-preview] .brand img { content: var(--logo); }
 [data-preview] .masthead {
   --ink: #fffaf1; --paper: var(--header); --accent: var(--contact-label);
   --rule: color-mix(in srgb, var(--header) 58%, white); --tint: color-mix(in srgb, var(--header) 86%, white);
   color: var(--ink); background: var(--paper);
 }
-[data-preview] .masthead .brand img { filter: brightness(0) invert(.95); }
+[data-preview] .masthead .brand img, html[data-preview][data-scheme=dark] .brand img {
+  content: var(--light-logo); filter: none;
+}
 [data-preview] .masthead .contact-nav:is(:hover,[aria-current]) { color: var(--paper); }
 [data-preview] .masthead .tab-indicator { background: var(--contact-label); }
 [data-preview] .research-figure { background: var(--art); }
