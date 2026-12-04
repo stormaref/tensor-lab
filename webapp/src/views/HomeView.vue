@@ -11,7 +11,7 @@ const interests = [
     question: 'Can disagreement between models reveal mislabeled examples?'
   },
   {
-    title: 'New deep learning approaches',
+    title: 'Deep learning',
     illustration: 'deep-learning.svg',
     question: 'How can differential equations guide neural network design?'
   },

@@ -7,7 +7,7 @@ import { defineConfig } from 'vite';
 const pageMetadata = {
   index: {
     title: 'Tensor Lab — AI and Optimization',
-    description: 'Tensor Lab at Amirkabir University of Technology studies weak supervision, new deep learning approaches, optimal control, and numerical methods. Explore our research, people, and publications.'
+    description: 'Tensor Lab at Amirkabir University of Technology studies weak supervision, deep learning, optimal control, and numerical methods. Explore our research, people, and publications.'
   },
   people: {
     title: 'People · Tensor Lab',
