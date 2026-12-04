@@ -5,9 +5,7 @@ import foldedT from './folded-t.svg?raw';
 const palettes = [
   { id: 'forest', name: 'Forest', primary: '#173b30', secondary: '#bd592c', darkSecondary: '#ee9861' },
   { id: 'aubergine', name: 'Aubergine', primary: '#341539', secondary: '#ed9e59', darkSecondary: '#e9bcb9' },
-  { id: 'midnight', name: 'Midnight', primary: '#1b1931', secondary: '#a34054', darkSecondary: '#e9bcb9' },
-  { id: 'mulberry', name: 'Mulberry', primary: '#662249', secondary: '#e9bcb9', darkSecondary: '#ed9e59' },
-  { id: 'garnet', name: 'Garnet', primary: '#a34054', secondary: '#44174e', darkSecondary: '#ed9e59' }
+  { id: 'sunset', name: 'Sunset', primary: '#913518', secondary: '#ed7205', darkSecondary: '#fbbc07' }
 ];
 const active = ref(palettes[0]);
 const key = 'tensor-lab-preview-palette';

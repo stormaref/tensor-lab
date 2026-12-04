@@ -18,6 +18,10 @@ html[data-preview=aubergine] {
   --art: #efe9ec; --tint: #f2e9ee; --contact-label: var(--curve);
   --ink: #1b1931; --accent: #662249; --method-ink: #a34054;
 }
+html[data-preview=sunset] {
+  --ink: #523423; --contact-label: var(--dark-curve);
+  --art: color-mix(in srgb, #c45513 11%, #fffdf7);
+}
 html[data-preview][data-scheme=dark] {
   --accent: color-mix(in srgb, var(--header) 25%, white);
   --secondary: var(--dark-curve); --method-ink: var(--dark-curve); --method-paper: var(--tint);
