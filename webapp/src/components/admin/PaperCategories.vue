@@ -48,7 +48,7 @@ function remove() {
 <template>
   <section>
     <h2>Imported papers</h2>
-    <p v-if="!papers.length">No imported papers yet. Use DBLP import to add publications.</p>
+    <p v-if="!papers.length">Add your first papers through DBLP import.</p>
     <form v-else class="admin-form paper-category-form" @submit.prevent="save">
       <AppSelect label="Imported paper" v-model="key" :disabled="busy" required>
         <option disabled value="">Choose a paper</option>
@@ -62,12 +62,12 @@ function remove() {
             <input type="checkbox" :value="id" v-model="groups"> {{ name }}
           </label>
         </fieldset>
-        <p v-if="!groups.length">This paper will appear in Other publications.</p>
+        <p v-if="!groups.length">Default category: Other publications.</p>
         <AppButton type="submit" variant="primary" :disabled="busy || !changed">Save categories</AppButton>
       </template>
     </form>
 
-    <h3>Manage categories</h3>
+    <h3>Categories</h3>
     <form class="admin-form" @submit.prevent="add">
       <AppTextField label="New category name" maxlength="100" v-model.trim="label" required :disabled="busy" />
       <AppButton type="submit" :disabled="busy || !label">Add category</AppButton>

@@ -50,6 +50,6 @@ async function choose(event) {
       <AppButton v-if="photo" @click="photo = ''">Remove photo</AppButton>
     </div>
     <AppTextField label="Portrait URL" v-model="url" maxlength="1800" placeholder="https://…" />
-    <p v-if="failed" role="status">This photo could not be displayed. Check the image URL or upload a file.</p>
+    <p v-if="failed" role="status">Photo unavailable. Check the URL or upload an image.</p>
   </div>
 </template>

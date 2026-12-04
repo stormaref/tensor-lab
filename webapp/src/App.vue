@@ -10,9 +10,9 @@ defineProps({ page: { type: String, required: true } });
 const HomeView = defineAsyncComponent(() => import('./views/HomeView.vue'));
 const AdminView = defineAsyncComponent(() => import('./views/AdminView.vue'));
 const headings = {
-  people: {title: 'People', description: 'Researchers at Tensor Lab at Amirkabir University of Technology.'},
-  publications: {title: 'Publications', description: 'Browse lab publications by research area, topic, and method.'},
-  admin: {title: 'Lab administration'}
+  people: 'People',
+  publications: 'Publications',
+  admin: 'Lab administration'
 };
 </script>
 
@@ -21,7 +21,7 @@ const headings = {
   <SiteHeader :page="page" />
   <HomeView v-if="page === 'home'" />
   <main v-else id="main" class="wrap section">
-    <PageHeading v-bind="headings[page]">
+    <PageHeading :title="headings[page]">
       <AppTextLink v-if="page === 'publications'" href="https://dblp.org/pid/31/9367.html">Mostafa Shamsi on DBLP</AppTextLink>
     </PageHeading>
     <div v-if="page === 'admin'" id="admin-app"><AdminView /></div>

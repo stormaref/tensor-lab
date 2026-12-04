@@ -62,6 +62,6 @@ function clearFilters() {
     </div>
   </div>
   <p v-else class="catalogue-empty">
-    {{ filtered ? 'No matching publications. Try another title, author, or year, or clear the filters.' : 'No publications are listed yet.' }}
+    {{ filtered ? 'No matches. Try a different search or filter.' : 'No publications yet.' }}
   </p>
 </template>
