@@ -220,7 +220,7 @@ export function enableSurface(canvas, poster, replay) {
     const position = { x: from.x + t * (to.x - from.x), y: from.y + t * (to.y - from.y) };
     const marker = view.project(position);
 
-    // White underlay keeps the green trail legible against the copper mesh.
+    // White underlay keeps the blue trail legible against the copper mesh.
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -239,19 +239,19 @@ export function enableSurface(canvas, poster, replay) {
     ctx.strokeStyle = 'rgba(255,254,245,.88)';
     ctx.stroke();
     ctx.lineWidth = 3.5;
-    ctx.strokeStyle = '#305b48';
+    ctx.strokeStyle = '#273daf';
     ctx.stroke();
     for (let i = 0; i <= step; i++) {
       if (!projected[i].visible) continue;
       ctx.beginPath();
       ctx.arc(projected[i].x, projected[i].y, 3.6, 0, Math.PI * 2);
-      ctx.fillStyle = '#305b48';
+      ctx.fillStyle = '#273daf';
       ctx.fill();
     }
     if (!marker.visible) return;
     ctx.beginPath();
     ctx.arc(marker.x, marker.y, 8, 0, Math.PI * 2);
-    ctx.fillStyle = '#214a39';
+    ctx.fillStyle = '#172676';
     ctx.fill();
     ctx.lineWidth = 3;
     ctx.strokeStyle = '#fffdf2';

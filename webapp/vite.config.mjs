@@ -7,7 +7,7 @@ import { defineConfig } from 'vite';
 const pageMetadata = {
   index: {
     title: 'Tensor Lab — AI and Optimization',
-    description: 'Tensor Lab at Amirkabir University of Technology studies machine learning, optimal control, and numerical methods. Explore our research, people, and publications.'
+    description: 'Tensor Lab at Amirkabir University of Technology studies weak supervision, new deep learning approaches, optimal control, and numerical methods. Explore our research, people, and publications.'
   },
   people: {
     title: 'People · Tensor Lab',
@@ -30,7 +30,7 @@ function pageHead(_html, { filename }) {
   if (!Object.hasOwn(pageMetadata, page)) return;
   const { title, description } = pageMetadata[page];
   const url = new URL(page === 'index' ? '/' : '/' + page, siteOrigin).href;
-  const image = new URL('/assets/tensor-lab-preview.jpg?v=4', siteOrigin).href;
+  const image = new URL('/assets/tensor-lab-preview.jpg?v=5', siteOrigin).href;
   const imageAlt = 'Tensor Lab at Amirkabir University of Technology. AI and optimization beside a plotted optimization landscape.';
   const openGraph = {
     'og:type': 'website', 'og:site_name': 'Tensor Lab', 'og:locale': 'en_US',
@@ -38,18 +38,18 @@ function pageHead(_html, { filename }) {
     'og:image': image, 'og:image:type': 'image/jpeg', 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': imageAlt
   };
   const metadata = {
-    description, 'theme-color': '#104c41',
+    description, 'theme-color': '#273daf',
     'twitter:card': 'summary_large_image', 'twitter:title': title, 'twitter:description': description,
     'twitter:image': image, 'twitter:image:alt': imageAlt
   };
   return [
     { tag: 'title', children: title },
     { tag: 'link', attrs: { rel: 'canonical', href: url } },
-    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico?v=4', type: 'image/x-icon', sizes: '16x16 32x32 48x48' } },
-    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.svg?v=4', type: 'image/svg+xml', sizes: 'any' } },
-    { tag: 'link', attrs: { rel: 'icon', href: '/favicon-32.png?v=4', type: 'image/png', sizes: '32x32' } },
-    { tag: 'link', attrs: { rel: 'mask-icon', href: '/safari-pinned-tab.svg?v=4', color: '#104c41' } },
-    { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=4', sizes: '180x180' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico?v=5', type: 'image/x-icon', sizes: '16x16 32x32 48x48' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.svg?v=5', type: 'image/svg+xml', sizes: 'any' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon-32.png?v=5', type: 'image/png', sizes: '32x32' } },
+    { tag: 'link', attrs: { rel: 'mask-icon', href: '/safari-pinned-tab.svg?v=5', color: '#273daf' } },
+    { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=5', sizes: '180x180' } },
     ...Object.entries(openGraph).map(([property, content]) => ({ tag: 'meta', attrs: { property, content } })),
     ...Object.entries(metadata).map(([name, content]) => ({ tag: 'meta', attrs: { name, content } }))
   ].map(tag => ({ ...tag, injectTo: 'head' }));

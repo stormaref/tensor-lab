@@ -1,29 +1,35 @@
 <script setup>
 import { ref } from 'vue';
-import '@fontsource/stix-two-text/latin-400.css';
-import '@fontsource/stix-two-text/latin-400-italic.css';
 import AppButton from '../components/ui/AppButton.vue';
 import AppTextLink from '../components/ui/AppTextLink.vue';
 import LandscapePlot from '../components/LandscapePlot.vue';
-import ResearchCard from '../components/ResearchCard.vue';
 import LabView from './LabView.vue';
 
 const cataloguePapers = ref([]);
-const areas = [
+const interests = [
   {
-    "id": "learning",
-    "title": "Reliable machine learning",
-    "question": "When training labels contain errors, can disagreement between models help us identify and correct them?"
+    title: 'Weak supervision',
+    question: 'What can a model learn from imperfect labels? We study how disagreement between models can reveal annotation errors and help correct them.',
+    paperId: 'paper-learning',
+    href: '#paper-learning'
   },
   {
-    "id": "control",
-    "title": "Optimal control",
-    "question": "How should a control change over time to guide a dynamical system along its best feasible trajectory?"
+    title: 'New deep learning approaches',
+    question: 'How can a network incorporate what we know about a physical system? We explore architectures that bring differential equations into the learning process.',
+    paperId: 'SafariRAS26',
+    href: '/publications#SafariRAS26'
   },
   {
-    "id": "numerical",
-    "title": "Numerical methods",
-    "question": "How can we turn a differential equation into a finite computation that preserves the features of its solution?"
+    title: 'Optimal control',
+    question: 'How should a control change over time to guide a dynamical system along its best feasible trajectory?',
+    paperId: 'paper-control',
+    href: '#paper-control'
+  },
+  {
+    title: 'Numerical methods',
+    question: 'How can we turn a differential equation into a finite computation that preserves the features of its solution?',
+    paperId: 'paper-numerical',
+    href: '#paper-numerical'
   }
 ];
 </script>
@@ -42,10 +48,15 @@ const areas = [
     </div>
   </section>
 
-  <section id="research" class="section wrap" aria-labelledby="research-title">
-    <div class="section-heading"><h2 id="research-title">Research areas</h2></div>
-    <div class="cards">
-      <ResearchCard v-for="area in areas" :key="area.id" :area="area" :has-paper="cataloguePapers.some(p => p.id === 'paper-' + area.id)" />
+  <section id="research" class="section wrap research" aria-labelledby="research-title">
+    <h2 id="research-title">Research interests</h2>
+    <div class="research-list">
+      <article v-for="interest in interests" :key="interest.title">
+        <h3>{{ interest.title }}</h3>
+        <p>{{ interest.question }}</p>
+        <AppTextLink v-if="cataloguePapers.some(p => p.id === interest.paperId)" :href="interest.href"
+          :aria-label="'Related paper on ' + interest.title">Related paper <span aria-hidden="true">→</span></AppTextLink>
+      </article>
     </div>
   </section>
 
