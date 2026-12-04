@@ -12,7 +12,7 @@ const interests = [
   },
   {
     title: 'Deep learning',
-    illustration: 'deep-learning.svg',
+    illustration: 'deep-learning.webp',
     question: 'How can differential equations guide neural network design?'
   },
   {
