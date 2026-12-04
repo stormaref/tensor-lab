@@ -229,13 +229,20 @@ footer { justify-content: space-between; flex-wrap: wrap; gap: 1rem 1.5rem; padd
   .with-menu nav.is-open { display: flex; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; gap: 0; max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; }
   .with-menu nav.is-open a { flex-shrink: 0; }
   .with-menu nav a { padding: .4rem .6rem; border-top: 1px solid var(--rule); border-radius: 0; }
-  .hero-layout { grid-template-columns: minmax(0,1fr); gap: 2rem; padding: 2.8rem 0 1.3rem; }
-  .intro h1 { font-size: clamp(2.35rem,14vw,5.4rem); }
+  html:root .hero-layout {
+    display: grid; grid-template-columns: minmax(0,1.28fr) minmax(0,1fr);
+    grid-template-areas: "affiliation affiliation" "title plot" "lede lede" "actions actions";
+    gap: .65rem .4rem; width: min(76rem,calc(100% - 2rem)); padding-block: 1.75rem;
+  }
+  html:root .intro { display: contents; }
+  html:root .intro h1 { grid-area: title; text-align: left; margin: 0; font-size: clamp(1.7rem,7.6vw,3.2rem); }
+  html:root .affiliation { grid-area: affiliation; }
+  html:root .lede { grid-area: lede; margin: 0; text-align: left; }
+  html:root .actions { grid-area: actions; margin-top: .35rem; justify-content: start; }
+  html:root .plot { grid-area: plot; width: 100%; padding: 0; border: 0; overflow: visible; }
+  html:root .plot figcaption { padding: .18rem 0; justify-content: center; text-align: center; font-size: .7rem; }
+  html:root .plot-replay { width: 1.6rem; height: 1.6rem; right: 0; bottom: 0; }
   .affiliation { font-size: .76rem; }
-  .actions { margin-top: 1.2rem; }
-  .plot { width: 100%; max-width: 34rem; justify-self: center; border: 1px solid var(--rule); border-radius: .55rem; overflow: hidden; }
-  .plot-stage { background-color: var(--paper); background-image: linear-gradient(#77758c14 1px,transparent 1px), linear-gradient(90deg,#77758c14 1px,transparent 1px); background-size: 2rem 2rem; }
-  .plot figcaption { justify-content: space-between; padding: .6rem .9rem; border-top: 1px solid var(--rule); background: var(--white); }
   .members { gap: 1.4rem; }
   .research-list { grid-template-columns: 1fr; }
   .papers li { grid-template-columns: minmax(0,1fr); gap: .5rem; }
