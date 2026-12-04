@@ -19,7 +19,7 @@
   color: var(--ink);
   font: 100%/1.55 var(--sans);
 }
-:root[data-scheme="dark"]:where(:not([data-preview]), [data-preview="current"]) {
+:root[data-scheme="dark"] {
   color-scheme: dark;
   --paper: #10192b;
   --white: #19253b;
@@ -128,7 +128,6 @@ h2 { font: 400 clamp(2rem,3.7vw,3.5rem)/1.02 var(--serif); letter-spacing: -.045
 .research-figure { display: block; width: 100%; height: auto; background: var(--white); }
 .research-list h3 { font: 550 clamp(1.1rem,1.6vw,1.4rem)/1.2 var(--sans); letter-spacing: -.035em; }
 .research-list p, .members article > p:not(.role), .authors, details p { color: var(--muted); }
-.research-list a { margin-top: auto; }
 .library { background: var(--section-surface); }
 .publication-topic + .publication-topic { margin-top: 1.4rem; }
 .publication-topic > h3 { margin-bottom: .6rem; font: 600 .88rem/1.4 var(--sans); color: var(--accent); }
