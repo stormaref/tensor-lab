@@ -101,6 +101,11 @@ h1 { font-size: clamp(3rem,6vw,5.75rem); line-height: 1; letter-spacing: -.062em
 .text-link { display: inline-flex; align-items: center; gap: .4rem; min-height: var(--button-height); color: var(--accent); text-decoration-thickness: 1px; text-decoration-color: #8992cb; }
 .text-link:hover, .papers a:hover, summary:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .plot { min-width: 0; }
+.plot-palette { position: absolute; pointer-events: none; }
+.plot-shadow { flood-color: var(--plot-shadow, #101a66); }
+.plot-highlight { flood-color: var(--plot-highlight, #eaecff); }
+.plot-stage > :is(img,canvas) { filter: url(#landscape-palette); }
+:root[data-scheme="dark"]:where(:not([data-preview]), [data-preview="current"]) { --plot-shadow: #352765; --plot-highlight: #bfcfff; }
 .plot-stage { position: relative; }
 .plot figcaption { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem 1rem; font: .76rem/1.45 var(--mono); }
 .plot-hint { color: var(--muted); }
