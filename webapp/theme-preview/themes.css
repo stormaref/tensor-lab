@@ -1,3 +1,4 @@
+html[data-preview] { --secondary: var(--hunt-2); --paper: #fafafa; --white: #fff; }
 html[data-preview] body { padding-bottom: 5.5rem; }
 html[data-preview]:not([data-preview=current]) :is(.appearance,#device-appearance) { display: none; }
 .theme-picker {
@@ -23,41 +24,36 @@ html[data-preview]:not([data-preview=current]) :is(.appearance,#device-appearanc
 }
 
 html[data-preview=current]:not([data-scheme=dark]) {
-  --paper: var(--hunt-4); --ink: var(--hunt-1); --accent: var(--hunt-2);
+  --ink: var(--hunt-1); --accent: var(--hunt-2);
   --tint: color-mix(in srgb,var(--hunt-3) 38%,white);
   --rule: color-mix(in srgb,var(--hunt-3) 72%,var(--hunt-4));
 }
 html[data-preview=current][data-scheme=dark] {
   --paper: color-mix(in srgb,var(--hunt-1) 48%,#10121b); --ink: var(--hunt-4);
-  --accent: var(--hunt-3); --white: color-mix(in srgb,var(--hunt-2) 25%,#131621);
+  --accent: var(--hunt-4); --white: color-mix(in srgb,var(--hunt-2) 25%,#131621);
 }
 
-/* Carbon pairs a steel engraving with an apricot title panel. */
+/* Carbon places the landscape to the left of its title panel. */
 html[data-preview=carbon] {
-  --paper: var(--hunt-1); --white: #fff; --ink: var(--hunt-3); --muted: #4b5861;
-  --accent: #8c3b17; --rule: #c7ced3; --tint: color-mix(in srgb,var(--hunt-4) 17%,white);
+  --ink: var(--hunt-1); --muted: #4b5861;
+  --accent: color-mix(in srgb, var(--hunt-3) 60%, var(--hunt-1)); --rule: #c7ced3; --tint: color-mix(in srgb,var(--hunt-4) 17%,white);
   --method-ink: #405465; --method-paper: #e4edf2; --contact-label: #ffc9a2;
-  --plot-shadow: #0a4953; --plot-highlight: #a5f4e5; --plot-path: #452577; --plot-wire: #8fd8cc;
 }
 [data-preview=carbon] .brand img { filter: grayscale(1); }
 [data-preview=carbon] .brand i { font: inherit; }
-[data-preview=carbon] .hero { background: var(--hunt-3); }
 [data-preview=carbon] .hero-layout { width: min(86rem,100%); gap: 0; padding: 0; }
-[data-preview=carbon] .intro { --ink: #182028; color: var(--ink); align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem,4.5vw,5rem); background: var(--hunt-4); }
+[data-preview=carbon] .intro { --ink: #182028; color: var(--ink); align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem,4.5vw,5rem); background: var(--paper); }
 [data-preview=carbon] .intro h1 { font: 650 clamp(2.5rem,15.8cqi,6.4rem)/.99 var(--sans); letter-spacing: -.075em; }
 [data-preview=carbon] .intro h1 em { font-family: var(--serif); color: var(--ink); font-weight: 400; }
-[data-preview=carbon] .intro .affiliation, [data-preview=carbon] .intro .lede { color: #30221c; }
-[data-preview=carbon] .intro .text-link { color: #30221c; }
+[data-preview=carbon] .intro .affiliation, [data-preview=carbon] .intro .lede { color: var(--muted); }
+[data-preview=carbon] .intro .text-link { color: var(--accent); }
 [data-preview=carbon] .intro .dark { background: var(--ink); }
 [data-preview=carbon] .intro .dark:hover { background: #3c474f; }
 [data-preview=carbon] .plot { padding: clamp(1rem,2.6vw,3rem); border: 0; border-radius: 0; }
 [data-preview=carbon] .plot-stage, [data-preview=carbon] .plot figcaption { background: transparent; }
-[data-preview=carbon] .plot figcaption, [data-preview=carbon] .plot-hint { color: #e0eef2; }
-[data-preview=carbon] .plot figcaption { border-color: #708390; }
 [data-preview=carbon] .research { display: block; }
 [data-preview=carbon] .research > h2 { font-family: var(--sans); font-weight: 650; margin-bottom: 1.75rem; }
 [data-preview=carbon] .research-list { gap: 1.5rem; }
-[data-preview=carbon] .research-list article { border-top: 3px solid var(--ink); padding-top: .75rem; }
 [data-preview=carbon] .research-figure { background: color-mix(in srgb,var(--hunt-2) 34%,white); border: none; }
 [data-preview=carbon] .research-list h3 { font-weight: 700; }
 @media(min-width: 48em) {
@@ -71,13 +67,11 @@ html[data-preview=carbon] {
 
 /* Studio pairs the title and landscape above its alternating research gallery. */
 html[data-preview=studio] {
-  --paper: color-mix(in srgb,var(--hunt-4) 20%,white); --white: #fff; --ink: var(--hunt-1); --muted: #465866;
+  --ink: var(--hunt-1); --muted: #465866;
   --method-ink: #32495c; --method-paper: var(--hunt-4); --contact-label: #c7d8e4;
   --accent: var(--hunt-2); --tint: var(--hunt-4); --rule: #b7c7d2;
 }
-[data-preview=studio] .masthead { background: var(--hunt-4); border-color: var(--hunt-3); }
 [data-preview=studio] .brand img { filter: grayscale(.8) hue-rotate(-22deg); }
-[data-preview=studio] .hero { background: radial-gradient(ellipse at 50% 68%, #f8fafb 0%, var(--hunt-4) 72%); }
 [data-preview=studio] .hero-layout { gap: clamp(1rem,4vw,4rem); }
 [data-preview=studio] .intro { width: 100%; text-align: center; }
 [data-preview=studio] .affiliation { font-family: var(--sans); letter-spacing: .04em; }
@@ -88,7 +82,6 @@ html[data-preview=studio] {
 [data-preview=studio] .actions { justify-content: center; margin-top: 1rem; }
 [data-preview=studio] .plot { width: min(100%,34rem); border: 0; }
 [data-preview=studio] .plot-stage, [data-preview=studio] .plot figcaption { background: transparent; border: 0; }
-[data-preview=studio] { --plot-shadow: #783a17; --plot-highlight: #ffdb9e; --plot-path: #303475; }
 [data-preview=studio] .research { display: block; max-width: 68rem; }
 [data-preview=studio] .research > h2 { margin-bottom: clamp(1.5rem,4vw,3rem); }
 [data-preview=studio] .research-list { display: grid; grid-template-columns: 1fr; gap: clamp(1.8rem,4vw,3.5rem); }
@@ -107,12 +100,10 @@ html[data-preview=studio] {
 
 /* Sea-glass accents and the typography of the original green site. */
 html[data-preview=classic] {
-  --paper: var(--hunt-4); --white: #fff; --ink: color-mix(in srgb,var(--hunt-1) 43%,#10241c); --muted: #47645b;
-  --accent: color-mix(in srgb,var(--hunt-1) 76%,#132719); --tint: var(--hunt-3); --rule: var(--hunt-2);
-  --method-ink: #725122; --method-paper: var(--hunt-3);
-  --plot-shadow: #343477; --plot-highlight: #d5dcff; --plot-path: #8a3d0c;
+  --ink: color-mix(in srgb,var(--hunt-4) 68%,#10241c); --muted: #47645b;
+  --accent: var(--hunt-4); --tint: var(--hunt-1); --rule: var(--hunt-2);
+  --method-ink: var(--hunt-4); --method-paper: var(--hunt-1);
 }
-[data-preview=classic] :is(.masthead,.hero) { background: var(--white); border-color: var(--rule); }
 [data-preview=classic] .brand img { content: url('./classic-green-logo.svg'); }
 [data-preview=classic] .brand i { color: #105640; }
 [data-preview=classic] .affiliation { display: flex; align-items: center; gap: .65rem; text-transform: uppercase; letter-spacing: .085em; }
@@ -123,11 +114,11 @@ html[data-preview=classic] {
 [data-preview=classic] .research { display: block; }
 [data-preview=classic] .research > h2 { margin-bottom: 1.4rem; }
 [data-preview=classic] .research-list { grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: clamp(.75rem,1.7vw,1.5rem); }
-[data-preview=classic] .research-list article, [data-preview=classic] :is(.members article,.profile) { background: white; border: 1px solid var(--rule); border-radius: .5rem; }
+[data-preview=classic] .research-list article, [data-preview=classic] :is(.members article,.profile) { background: white; border-radius: .5rem; }
 [data-preview=classic] .members article { padding: 1.4rem; }
 [data-preview=classic] .research-list article { overflow: hidden; padding-bottom: 1rem; }
-[data-preview=classic] .research-figure { background: color-mix(in srgb,var(--hunt-1) 20%,var(--hunt-4)); border-top: 0; }
-[data-preview=classic] .research-list img[src$="control.webp"] { background: var(--hunt-3); }
+[data-preview=classic] .research-figure { background: color-mix(in srgb,var(--hunt-2) 20%,white); }
+[data-preview=classic] .research-list img[src$="control.webp"] { background: var(--hunt-1); }
 [data-preview=classic] .research-list img[src$="numerical.webp"] { background: #deedf0; }
 [data-preview=classic] .research-list img[src$="deep-learning.svg"] { background: #ece8f5; }
 [data-preview=classic] .research-list article > :not(img) { margin-inline: 1rem; }
@@ -137,22 +128,11 @@ html[data-preview=classic] {
 [data-preview=classic] .contact .role { color: #b2ebd2; }
 [data-preview]:not([data-preview=current]) .text-link { text-decoration-color: currentColor; }
 
-/* Dune uses the illustrated Current layout with sand, brass and deep teal. */
+/* Dune keeps its warm neutrals on the artwork and type. */
 html[data-preview=dune] {
-  --paper: var(--hunt-4); --white: #fffaf3; --ink: var(--hunt-1);
-  --muted: #57544d; --accent: var(--hunt-1); --tint: var(--hunt-3); --rule: var(--hunt-2);
-  --plot-shadow: #373b72; --plot-highlight: #d5dbff; --plot-path: #81421d;
+  --ink: color-mix(in srgb, var(--hunt-1) 42%, #171614); --muted: #57544d;
+  --accent: color-mix(in srgb, var(--hunt-1) 68%, #241c16); --tint: var(--hunt-4); --rule: var(--hunt-3);
+  --contact-label: var(--hunt-4);
 }
-[data-preview=dune] .masthead { background: var(--hunt-1); color: var(--hunt-4); }
-[data-preview=dune] .masthead .brand i { color: inherit; }
-[data-preview=dune] .masthead .brand img { filter: grayscale(1) brightness(2.5); }
-[data-preview=dune] #main-nav a:not(.contact-nav):is(:hover,[aria-current]) { color: var(--hunt-3); }
-[data-preview=dune] .tab-indicator { background: var(--hunt-3); }
-[data-preview=dune] .research-figure { background: color-mix(in srgb,var(--hunt-3) 42%,white); }
-[data-preview=dune] .intro h1 em { color: #82471f; }
-
-@media(max-width: 42.5em) {
-  [data-preview=carbon] .hero { background: var(--hunt-4); }
-  [data-preview=carbon] .plot-stage { background: var(--hunt-3); }
-  [data-preview=carbon] .plot figcaption, [data-preview=carbon] .plot-hint { color: var(--ink); }
-}
+[data-preview=dune] .brand img { filter: grayscale(1); }
+[data-preview=dune] .research-figure { background: color-mix(in srgb,var(--hunt-3) 28%,white); }

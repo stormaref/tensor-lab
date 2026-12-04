@@ -2,11 +2,11 @@
 import { ref } from 'vue';
 
 const themes = [
-  { id: 'current', name: 'Current', code: '00105b6061b6c9b5e0fcf9ec' },
-  { id: 'carbon', name: 'Carbon', code: 'efe8dd76abae303841ff5722' },
-  { id: 'studio', name: 'Studio', code: '131b2b2f4a635b91a3cfeae0' },
-  { id: 'classic', name: 'Classic Green', code: '5d866cc2a68ce6d8c3f5f5f0' },
-  { id: 'dune', name: 'Dune', code: '1a4c59c18652e9c5a2ffeed9' }
+  { id: 'current', name: 'Current', code: '1b262c0f4c753282b8bbe1fa' },
+  { id: 'carbon', name: 'Carbon', code: '2c36393f4e4fa27b5cdcd7c9' },
+  { id: 'studio', name: 'Studio', code: '27374d526d829db2bfdde6ed' },
+  { id: 'classic', name: 'Classic Green', code: 'edf1d69dc08b60996640513b' },
+  { id: 'dune', name: 'Dune', code: '8d7b68a4907cc8b6a6f1dec9' }
 ].map(theme => ({ ...theme, colors: theme.code.match(/.{6}/g).map(hex => '#' + hex) }));
 const active = ref(themes[0]);
 const key = 'tensor-lab-preview-theme';
