@@ -8,7 +8,7 @@ export default defineConfig(env => {
   const catalogue = readFileSync(new URL('../../api/internal/services/seed.json', import.meta.url));
   return {
     ...site,
-    resolve: { alias: { '@hero-figure': fileURLToPath(new URL('./ModelAgreement.vue', import.meta.url)) } },
+    resolve: { alias: { '@hero-figure': fileURLToPath(new URL('./HeroDemos.vue', import.meta.url)) } },
     server: { host: '127.0.0.1', port: 4178, strictPort: true },
     plugins: [...site.plugins, {
       name: 'local-theme-preview',

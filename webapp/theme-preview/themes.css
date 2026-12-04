@@ -1,4 +1,5 @@
 html[data-preview] {
+  --demo-face: var(--logo-face); --demo-top: var(--logo-top); --demo-edge: var(--logo-edge);
   --contact-primary: var(--header);
   --art: #e6ebe1;
   --paper: #fbfaf6; --white: #fffefa; --section-surface: #f1f2eb;
@@ -15,16 +16,14 @@ html[data-preview]:where(:not([data-preview=forest])) {
   --method-ink: color-mix(in srgb, var(--curve) 63%, #28211a); --method-paper: color-mix(in srgb, var(--curve) 14%, white);
   --contact-label: color-mix(in srgb, var(--dark-curve) 68%, white);
 }
-html[data-preview=aubergine] {
-  --art: #efe9ec; --tint: #f2e9ee; --contact-label: var(--curve);
-  --ink: #1b1931; --accent: #662249; --method-ink: #a34054;
-}
 html[data-preview][data-scheme=dark] {
+  --demo-face: color-mix(in srgb, var(--logo-face) 58%, white);
+  --demo-top: color-mix(in srgb, var(--logo-top) 36%, white);
+  --demo-edge: color-mix(in srgb, var(--logo-edge) 50%, white);
   --accent: color-mix(in srgb, var(--header) 25%, white);
   --secondary: var(--dark-curve); --method-ink: var(--dark-curve); --method-paper: var(--tint);
 }
 html[data-preview=forest][data-scheme=dark] { --accent: #a4d2b3; }
-html[data-preview=aubergine][data-scheme=dark] { --accent: var(--dark-curve); --secondary: var(--curve); }
 html[data-preview] body { padding-bottom: 5rem; }
 [data-preview] .brand img { content: var(--logo); }
 html[data-preview]:where(:not([data-scheme=dark])) .masthead {

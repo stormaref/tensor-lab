@@ -4,7 +4,6 @@ import foldedT from './folded-t.svg?raw';
 
 const palettes = [
   { id: 'forest', name: 'Forest', primary: '#173b30', secondary: '#bd592c', darkSecondary: '#ee9861' },
-  { id: 'aubergine', name: 'Aubergine', primary: '#341539', secondary: '#ed9e59', darkSecondary: '#e9bcb9' },
   { id: 'navy', name: 'Navy', primary: '#172f50', secondary: '#b57c32', darkSecondary: '#e8ba72' }
 ];
 const active = ref(palettes[0]);
@@ -25,6 +24,9 @@ function select(id) {
   const face = palette.id === 'forest' ? '#104c41' : palette.primary;
   const top = palette.id === 'forest' ? '#3d987a' : `color-mix(in srgb, ${face} 58%, white)`;
   const edge = palette.id === 'forest' ? '#217158' : `color-mix(in srgb, ${face} 80%, white)`;
+  root.style.setProperty('--logo-face', face);
+  root.style.setProperty('--logo-top', top);
+  root.style.setProperty('--logo-edge', edge);
   const logo = iconUrl(face, top, edge);
   const lightLogo = iconUrl(`color-mix(in srgb, ${face} 58%, white)`, `color-mix(in srgb, ${top} 36%, white)`, `color-mix(in srgb, ${edge} 50%, white)`);
   root.style.setProperty('--logo', `url("${logo}")`);
