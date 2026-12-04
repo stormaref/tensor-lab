@@ -4,10 +4,10 @@ import foldedT from './folded-t.svg?raw';
 
 const palettes = [
   { id: 'forest', name: 'Forest', primary: '#173b30', secondary: '#bd592c', darkSecondary: '#ee9861' },
-  { id: 'moss', name: 'Moss', primary: '#454e29', secondary: '#ac742e', darkSecondary: '#e8b865' },
-  { id: 'spruce', name: 'Spruce', primary: '#124b4a', secondary: '#547bb1', darkSecondary: '#9ebfe8' },
-  { id: 'aubergine', name: 'Aubergine', primary: '#341539', secondary: '#b77141', darkSecondary: '#f0b785' },
-  { id: 'oxblood', name: 'Oxblood', primary: '#601f2c', secondary: '#9c792c', darkSecondary: '#e1bf72' }
+  { id: 'aubergine', name: 'Aubergine', primary: '#341539', secondary: '#ed9e59', darkSecondary: '#e9bcb9' },
+  { id: 'midnight', name: 'Midnight', primary: '#1b1931', secondary: '#a34054', darkSecondary: '#e9bcb9' },
+  { id: 'mulberry', name: 'Mulberry', primary: '#662249', secondary: '#e9bcb9', darkSecondary: '#ed9e59' },
+  { id: 'garnet', name: 'Garnet', primary: '#a34054', secondary: '#44174e', darkSecondary: '#ed9e59' }
 ];
 const active = ref(palettes[0]);
 const key = 'tensor-lab-preview-palette';

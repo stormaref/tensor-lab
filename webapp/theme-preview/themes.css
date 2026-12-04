@@ -11,7 +11,7 @@ html[data-preview][data-scheme=dark] {
   --secondary: var(--dark-curve); --tint: #293d30; --rule: #415648;
   --method-ink: #f1bb93; --method-paper: #3c2f24;
 }
-html[data-preview]:not([data-preview=forest]) {
+html[data-preview]:where(:not([data-preview=forest])) {
   --art: color-mix(in srgb, var(--header) 11%, #fbfaf7);
   --paper: #fbfaf8; --white: #fffefd; --section-surface: color-mix(in srgb, var(--header) 5%, var(--paper));
   --ink: color-mix(in srgb, var(--header) 72%, #201e1d); --accent: var(--header);
@@ -20,12 +20,21 @@ html[data-preview]:not([data-preview=forest]) {
   --method-ink: color-mix(in srgb, var(--curve) 63%, #28211a); --method-paper: color-mix(in srgb, var(--curve) 14%, white);
   --contact-label: color-mix(in srgb, var(--dark-curve) 68%, white);
 }
-html[data-preview][data-scheme=dark]:not([data-preview=forest]) {
+html[data-preview][data-scheme=dark]:where(:not([data-preview=forest])) {
   --paper: color-mix(in srgb, var(--header) 24%, #101013);
   --white: color-mix(in srgb, var(--header) 40%, #202023); --section-surface: color-mix(in srgb, var(--header) 35%, #18181b);
   --ink: #f3f1ec; --accent: color-mix(in srgb, var(--header) 25%, white); --muted: #c1bfbb;
   --rule: color-mix(in srgb, var(--header) 60%, #7d7a77); --tint: color-mix(in srgb, var(--header) 58%, #323234);
   --method-ink: var(--dark-curve); --method-paper: color-mix(in srgb, var(--curve) 20%, #211e1b);
+}
+html[data-preview=aubergine] {
+  --art: #efe9ec; --tint: #f2e9ee; --contact-label: var(--curve);
+  --ink: #1b1931; --accent: #662249; --method-ink: #a34054;
+}
+html[data-preview=aubergine][data-scheme=dark] {
+  --paper: #1b1931; --white: #292337; --section-surface: #211d32;
+  --ink: #faf4ef; --accent: var(--dark-curve); --tint: #44174e;
+  --secondary: var(--curve); --method-ink: var(--dark-curve);
 }
 html[data-preview] body { padding-bottom: 5rem; }
 [data-preview] .brand img { content: var(--logo); }
