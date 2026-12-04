@@ -3,8 +3,8 @@ import { ref } from 'vue';
 
 const themes = [
   { id: 'current', name: 'Current', swatch: '#3449bb' },
-  { id: 'letterpress', name: 'Letterpress', swatch: '#862941' },
-  { id: 'signal', name: 'Signal', swatch: '#d44525' },
+  { id: 'atlas', name: 'Atlas', swatch: '#956125' },
+  { id: 'studio', name: 'Studio', swatch: '#7963af' },
   { id: 'observatory', name: 'Observatory', swatch: '#1e344d' }
 ];
 const active = ref('');
