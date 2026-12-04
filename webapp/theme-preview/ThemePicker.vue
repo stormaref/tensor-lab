@@ -3,9 +3,9 @@ import { ref } from 'vue';
 
 const themes = [
   { id: 'current', name: 'Current', swatch: '#3449bb' },
-  { id: 'atlas', name: 'Atlas', swatch: '#956125' },
+  { id: 'carbon', name: 'Carbon', swatch: '#363538' },
   { id: 'studio', name: 'Studio', swatch: '#7963af' },
-  { id: 'observatory', name: 'Observatory', swatch: '#1e344d' }
+  { id: 'classic', name: 'Classic Green', swatch: '#156351' }
 ];
 const active = ref('');
 const key = 'tensor-lab-preview-theme';
