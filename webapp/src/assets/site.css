@@ -77,9 +77,10 @@ nav a { display: inline-flex; align-items: center; min-height: var(--button-heig
 #main-nav { position: relative; }
 #main-nav a:not(.contact-nav):is(:hover, [aria-current]) { color: var(--accent); }
 .tab-indicator { pointer-events: none; position: absolute; z-index: 1; top: 0; left: 0; width: 0; height: 2px; border-radius: 2px; background: var(--accent); opacity: 0; transition: transform 220ms ease-out, width 220ms ease-out, opacity 120ms ease-out; }
-.contact-nav { padding: var(--button-padding); border: 1px solid #99958b; border-radius: 2px; }
+.contact-nav, .menu-button { border-radius: 2rem; }
+.contact-nav { padding: var(--button-padding); border: 1px solid var(--rule); }
 .contact-nav:hover, .contact-nav[aria-current] { background: var(--ink); color: white; }
-.menu-button { display: none; border: 1px solid var(--rule); border-radius: 2rem; background: transparent; min-height: var(--button-height); padding: var(--button-padding); }
+.menu-button { display: none; border: 1px solid var(--rule); background: transparent; min-height: var(--button-height); padding: var(--button-padding); }
 .menu-button span { margin-left: .35rem; }
 .hero { background: var(--paper); border-bottom: 1px solid var(--rule); }
 .hero-layout { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); align-items: center; gap: clamp(2rem,5vw,5rem); padding-block: clamp(2.75rem,5.4vw,5.5rem); }

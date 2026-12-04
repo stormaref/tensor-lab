@@ -102,7 +102,6 @@ html[data-preview=classic] {
 [data-preview=classic] :is(.masthead,.hero) { background: var(--white); border-color: var(--rule); }
 [data-preview=classic] .brand img { content: url('./classic-green-logo.svg'); }
 [data-preview=classic] .brand i { color: #105640; }
-[data-preview=classic] .contact-nav { border-radius: 2rem; }
 [data-preview=classic] .affiliation { display: flex; align-items: center; gap: .65rem; text-transform: uppercase; letter-spacing: .085em; }
 [data-preview=classic] .affiliation::before { content: ''; width: 1.35rem; height: 2px; background: currentColor; }
 [data-preview=classic] .intro h1 { font-size: clamp(2.4rem,15.6cqi,6.2rem); line-height: .99; }
