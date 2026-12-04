@@ -30,7 +30,7 @@ function pageHead(_html, { filename }) {
   if (!Object.hasOwn(pageMetadata, page)) return;
   const { title, description } = pageMetadata[page];
   const url = new URL(page === 'index' ? '/' : '/' + page, siteOrigin).href;
-  const image = new URL('/assets/tensor-lab-preview.jpg?v=6', siteOrigin).href;
+  const image = new URL('/assets/tensor-lab-preview.jpg?v=7', siteOrigin).href;
   const imageAlt = 'Tensor Lab at Amirkabir University of Technology. AI and optimization beside a plotted optimization landscape.';
   const openGraph = {
     'og:type': 'website', 'og:site_name': 'Tensor Lab', 'og:locale': 'en_US',

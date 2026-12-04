@@ -103,10 +103,12 @@ h1 { font-size: clamp(3rem,6vw,5.75rem); line-height: 1; letter-spacing: -.062em
 .text-link:hover, .papers a:hover, summary:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .plot { min-width: 0; }
 .plot-palette { position: absolute; pointer-events: none; }
-.plot-shadow { flood-color: var(--plot-shadow, #102964); }
-.plot-highlight { flood-color: var(--plot-highlight, #dfecff); }
-.plot-stage > :is(img,canvas) { filter: url(#landscape-palette); }
-:root[data-scheme="dark"]:where(:not([data-preview]), [data-preview="current"]) { --plot-shadow: #263e76; --plot-highlight: #c5daff; }
+.plot-shadow { flood-color: var(--plot-shadow, #69341a); }
+.plot-highlight { flood-color: var(--plot-highlight, #ffe2ae); }
+.plot-stage > :is(img,.plot-mesh) { filter: url(#landscape-palette); }
+.plot #surface { color: var(--plot-path, #00584f); }
+.plot-mesh { color: var(--plot-wire, var(--plot-shadow, #69341a)); }
+:root[data-scheme="dark"]:where(:not([data-preview]), [data-preview="current"]) { --plot-shadow: #744422; --plot-highlight: #ffdd98; --plot-path: #004c46; --plot-wire: #edb974; }
 .plot-stage { position: relative; }
 .plot figcaption { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem 1rem; font: .76rem/1.45 var(--mono); }
 .plot-hint { color: var(--muted); }

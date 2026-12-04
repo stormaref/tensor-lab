@@ -24,7 +24,7 @@ html[data-preview=carbon] {
   --paper: #f5f6f7; --white: #fff; --ink: #20262c; --muted: #4b5861;
   --accent: #8c3b17; --rule: #c7ced3; --tint: #ffe8d6;
   --method-ink: #405465; --method-paper: #e4edf2; --contact-label: #ffc9a2;
-  --plot-shadow: #192c38; --plot-highlight: #e0eef2;
+  --plot-shadow: #0a4953; --plot-highlight: #a5f4e5; --plot-path: #452577; --plot-wire: #8fd8cc;
 }
 [data-preview=carbon] .brand img { filter: grayscale(1); }
 [data-preview=carbon] .brand i { font: inherit; }
@@ -75,7 +75,7 @@ html[data-preview=studio] {
 [data-preview=studio] .actions { justify-content: center; margin-top: 1rem; }
 [data-preview=studio] .plot { width: min(100%,34rem); border: 0; }
 [data-preview=studio] .plot-stage, [data-preview=studio] .plot figcaption { background: transparent; border: 0; }
-[data-preview=studio] { --plot-shadow: #27374d; --plot-highlight: #dde6ed; }
+[data-preview=studio] { --plot-shadow: #783a17; --plot-highlight: #ffdb9e; --plot-path: #303475; }
 [data-preview=studio] .research { display: block; max-width: 68rem; }
 [data-preview=studio] .research > h2 { margin-bottom: clamp(1.5rem,4vw,3rem); }
 [data-preview=studio] .research-list { display: grid; grid-template-columns: 1fr; gap: clamp(1.8rem,4vw,3.5rem); }
@@ -97,7 +97,7 @@ html[data-preview=classic] {
   --paper: #f2f9f5; --white: #fff; --ink: #11392f; --muted: #47645b;
   --accent: #087254; --tint: #dbf3e8; --rule: #c2dcd1;
   --method-ink: #725122; --method-paper: #fff0d7;
-  --plot-shadow: #124b3d; --plot-highlight: #c5f6de;
+  --plot-shadow: #343477; --plot-highlight: #d5dcff; --plot-path: #8a3d0c;
 }
 [data-preview=classic] :is(.masthead,.hero) { background: var(--white); border-color: var(--rule); }
 [data-preview=classic] .brand img { content: url('./classic-green-logo.svg'); }

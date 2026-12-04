@@ -24,7 +24,7 @@ function traceDescent(start) {
 }
 
 // Cache the geometry and material colors. Only the camera changes during a drag.
-function createLandscapeView() {
+function createLandscapeView(paint) {
   const grid = [];
   const faces = [];
   for (let j = 0; j <= 78; j++) {
@@ -44,10 +44,6 @@ function createLandscapeView() {
         fill: color([221,185,160],[255,228,196]), ink: color([86,58,47],[187,78,38]) });
     }
   }
-  const image = document.createElement('canvas');
-  image.width = 960;
-  image.height = 680;
-  const paint = image.getContext('2d');
   // Slice the mesh for the opening line drawing. Each point's projected position
   // is updated in place so the line drawing and shaded surface use the same camera.
   const curves = grid.filter((row, i) => i % 3 === 0);
@@ -109,11 +105,11 @@ function createLandscapeView() {
     }
   }
   rotate(0);
-  return { image, curves, project, rotate };
+  return { curves, project, rotate };
 }
 
-function drawCurves(ctx, curves, progress) {
-  ctx.strokeStyle = '#a55d3d';
+function drawCurves(ctx, curves, progress, ink) {
+  ctx.strokeStyle = ink;
   ctx.lineWidth = 1.7;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
@@ -148,14 +144,17 @@ function sampleTrail(path) {
   return samples;
 }
 
-export function enableSurface(canvas, poster, replay) {
+export function enableSurface(canvas, mesh, poster, replay) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const paint = mesh.getContext('2d');
+  if (!ctx || !paint) return;
 
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const view = createLandscapeView();
+  const view = createLandscapeView(paint);
+  let pathColor = getComputedStyle(canvas).color;
+  let wireColor = getComputedStyle(mesh).color;
   let rotation = 0;
   let renderedRotation = 0;
   const traceTime = 1900;
@@ -199,16 +198,12 @@ export function enableSurface(canvas, poster, replay) {
       renderedRotation = rotation;
     }
     poster.style.opacity = rotation === 0 ? String(shading) : '0';
-    if (rotation !== 0 && shading > 0) {
-      ctx.save();
-      ctx.globalAlpha = shading;
-      ctx.drawImage(view.image, 0, 0);
-      ctx.restore();
-    }
+    mesh.hidden = rotation === 0 || shading === 0;
+    mesh.style.opacity = String(shading);
     if (elapsed < descentStart) {
       ctx.save();
       ctx.globalAlpha = 1 - shading;
-      drawCurves(ctx, view.curves, Math.min(1, elapsed / traceTime));
+      drawCurves(ctx, view.curves, Math.min(1, elapsed / traceTime), wireColor);
       ctx.restore();
       return;
     }
@@ -220,7 +215,7 @@ export function enableSurface(canvas, poster, replay) {
     const position = { x: from.x + t * (to.x - from.x), y: from.y + t * (to.y - from.y) };
     const marker = view.project(position);
 
-    // White underlay keeps the blue trail legible against the copper mesh.
+    // The pale underlay separates the trajectory from intersecting mesh lines.
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -239,19 +234,19 @@ export function enableSurface(canvas, poster, replay) {
     ctx.strokeStyle = 'rgba(255,254,245,.88)';
     ctx.stroke();
     ctx.lineWidth = 3.5;
-    ctx.strokeStyle = '#273daf';
+    ctx.strokeStyle = pathColor;
     ctx.stroke();
     for (let i = 0; i <= step; i++) {
       if (!projected[i].visible) continue;
       ctx.beginPath();
       ctx.arc(projected[i].x, projected[i].y, 3.6, 0, Math.PI * 2);
-      ctx.fillStyle = '#273daf';
+      ctx.fillStyle = pathColor;
       ctx.fill();
     }
     if (!marker.visible) return;
     ctx.beginPath();
     ctx.arc(marker.x, marker.y, 8, 0, Math.PI * 2);
-    ctx.fillStyle = '#172676';
+    ctx.fillStyle = pathColor;
     ctx.fill();
     ctx.lineWidth = 3;
     ctx.strokeStyle = '#fffdf2';
@@ -327,6 +322,12 @@ export function enableSurface(canvas, poster, replay) {
   updatePlayback();
   const size = new ResizeObserver(render);
   size.observe(canvas.parentElement);
+  const palette = new MutationObserver(() => {
+    pathColor = getComputedStyle(canvas).color;
+    wireColor = getComputedStyle(mesh).color;
+    render();
+  });
+  palette.observe(document.documentElement, { attributes: true, attributeFilter: ['data-scheme','data-preview'] });
   const intersection = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     updatePlayback();
@@ -335,6 +336,7 @@ export function enableSurface(canvas, poster, replay) {
   return () => {
     listeners.abort();
     size.disconnect();
+    palette.disconnect();
     intersection.disconnect();
     if (frame !== null) cancelAnimationFrame(frame);
   };
