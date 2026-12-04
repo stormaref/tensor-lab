@@ -1,0 +1,93 @@
+html[data-preview] body { padding-bottom: 5.5rem; }
+.theme-picker {
+  position: fixed; bottom: max(.85rem, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  z-index: 20; display: flex; align-items: center; gap: .6rem; padding: .32rem;
+  color: #28282d; background: #fff; border: 1px solid #c9c9cf; border-radius: .65rem;
+  box-shadow: 0 3px 18px #10101826; font: 500 .85rem/1.3 "Helvetica Neue", Arial, sans-serif;
+}
+.picker-label { padding-left: .55rem; color: #56565f; }
+.picker-options { display: flex; }
+.theme-picker button, .theme-picker select { color: #28282d; background: white; border: 1px solid transparent; border-radius: .38rem; padding: .48rem .65rem; font: inherit; }
+.theme-picker button { display: flex; align-items: center; gap: .36rem; }
+.theme-picker button:hover { background: #f3f3f5; }
+.theme-picker button[aria-pressed=true] { background: #ececf0; border-color: #c9c9cf; }
+.swatch { width: .68rem; height: .68rem; border-radius: 50%; }
+.theme-picker select { display: none; }
+@media(max-width: 38em) {
+  .picker-options { display: none; }
+  .theme-picker select { display: block; border-color: #d3d3d9; padding-right: .5rem; }
+}
+
+/* Letterpress: an academic journal, with a frontispiece and two-column articles. */
+html[data-preview=letterpress] {
+  --paper: #fcf5eb; --white: #fffaf2; --ink: #3b2528; --muted: #675357;
+  --accent: #862941; --rule: #d5bfb5; --tint: #f2e0de;
+}
+[data-preview=letterpress] .masthead { border-block: 4px double var(--accent); }
+[data-preview=letterpress] .brand { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; }
+[data-preview=letterpress] .brand img { filter: hue-rotate(100deg) saturate(.8); }
+[data-preview=letterpress] .intro h1 { font-size: clamp(2.7rem,16.5cqi,7rem); line-height: .98; }
+[data-preview=letterpress] .intro h1 em { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+[data-preview=letterpress] .affiliation { font: italic 400 1.06rem var(--serif); }
+[data-preview=letterpress] .plot { filter: sepia(.38); }
+[data-preview=letterpress] .research { display: block; }
+[data-preview=letterpress] .research > h2 { text-align: center; border-block: 3px double var(--accent); padding: .6rem 0; margin-bottom: 1.75rem; }
+[data-preview=letterpress] .research-list { column-gap: clamp(1rem,4vw,4rem); }
+[data-preview=letterpress] .research-list h3 { font: 400 clamp(1.6rem,2.4vw,2.4rem)/1.05 var(--serif); }
+[data-preview=letterpress] .research-figure { background: #f5eadd; }
+@media(min-width: 50em) {
+  [data-preview=letterpress] .hero-layout { grid-template-columns: 1.05fr 1fr; }
+  [data-preview=letterpress] .plot { grid-area: 1 / 1; }
+  [data-preview=letterpress] .intro { grid-area: 1 / 2; }
+}
+
+/* Signal: geometric sans typography, tight alignment and a vermilion rule. */
+html[data-preview=signal] {
+  --paper: #fff; --white: #f4f4f1; --ink: #191918; --muted: #555450;
+  --accent: #b6341a; --rule: #c4c3bb; --tint: #fbe5d8;
+}
+[data-preview=signal] .masthead { border-block: 5px solid var(--ink); border-bottom-width: 1px; }
+[data-preview=signal] .brand img { filter: grayscale(1) brightness(.55); }
+[data-preview=signal] .brand i { font: inherit; }
+[data-preview=signal] :is(h2,.catalogue-heading h1) { font-family: var(--sans); font-weight: 700; letter-spacing: -.065em; }
+[data-preview=signal] .intro h1 { font: 750 clamp(2.35rem,15cqi,6.4rem)/.9 var(--sans); letter-spacing: -.075em; }
+[data-preview=signal] .intro h1 em { font-style: normal; color: var(--ink); }
+[data-preview=signal] .affiliation { border-left: .7rem solid #e14a2c; padding-left: .6rem; color: var(--ink); }
+[data-preview=signal] .button { border-radius: 0; }
+[data-preview=signal] .hero { border-bottom: .6rem solid #e14a2c; }
+[data-preview=signal] .research { display: block; }
+[data-preview=signal] .research > h2 { margin-bottom: 1.8rem; }
+[data-preview=signal] .research-figure { border: 0; background: #efefeb; }
+@media(min-width: 64em) {
+  [data-preview=signal] .research-list { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.25rem; }
+}
+
+/* Observatory: a low-light plotting surface with copper and amber accents. */
+html[data-preview=observatory] {
+  color-scheme: dark; --paper: #101722; --white: #192330; --ink: #f6efe3; --muted: #b5c0cd;
+  --accent: #f1b76a; --rule: #405065; --tint: #2e3947;
+}
+[data-preview=observatory] .masthead { border-color: var(--rule); }
+[data-preview=observatory] .brand img { filter: grayscale(1) brightness(2.8); }
+[data-preview=observatory] .hero {
+  background-color: #131e2c;
+  background-image: linear-gradient(#889ab80b 1px,transparent 1px),linear-gradient(90deg,#889ab80b 1px,transparent 1px);
+  background-size: 3rem 3rem;
+}
+[data-preview=observatory] .intro h1 { font: 400 clamp(2.45rem,16.5cqi,6.8rem)/.98 var(--sans); }
+[data-preview=observatory] .intro h1 em { font-family: var(--serif); }
+[data-preview=observatory] .affiliation { color: var(--muted); }
+[data-preview=observatory] .dark, [data-preview=observatory] .light { background: var(--accent); color: #241c15; }
+[data-preview=observatory] .dark:hover, [data-preview=observatory] .light:hover { background: #ffd191; }
+[data-preview=observatory] .contact { background: #0b121b; color: var(--ink); }
+[data-preview=observatory] .contact .role { color: var(--accent); }
+[data-preview=observatory] .contact-nav:hover { color: var(--paper); }
+[data-preview=observatory] .plot-stage { background: transparent; }
+[data-preview=observatory] .plot figcaption { color: var(--muted); }
+[data-preview=observatory] .research-figure { background: #ede8df; border: 0; }
+[data-preview=observatory] .research-list article { background: var(--white); padding: 1rem; }
+[data-preview=observatory] .area-tag { color: #e1e9f4; }
+[data-preview=observatory] .papers li:target { background: var(--white); }
+[data-preview=observatory] .theme-picker { color-scheme: light; }
+
+[data-preview]:not([data-preview=current]) .text-link { text-decoration-color: currentColor; }

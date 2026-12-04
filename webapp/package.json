@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "vite",
+    "themes": "vite --config theme-preview/vite.config.mjs",
     "build": "vite build",
     "cf:dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev",
     "cf:deploy": "npm run test:release && wrangler d1 migrations apply DB --remote && wrangler deploy",
