@@ -56,46 +56,85 @@ for (let row=0; row<32; row++) {
   }
 }
 
-export function swarm(ctx,t,colors) {
-  function position(p,time) {
-    const u=Math.max(0,time-.04-p.seed*.09);
-    const residual=Math.exp(-u*7.8)*Math.cos(u*12);
-    const curl=1-smooth(u/.54) + smooth((time-.72)/.27);
-    const angle=p.seed*31+time*6;
-    return [p.x+residual*(180+p.seed*120)+curl*86*Math.cos(angle),
-      p.y+curl*(60+60*p.seed)*Math.sin(angle*1.38)];
-  }
-  for (const p of particles) {
-    const [x,y]=position(p,t);
-    const [oldX,oldY]=position(p,Math.max(0,t-.02));
-    ctx.strokeStyle=ctx.fillStyle=colors.faces[p.face];
-    ctx.lineWidth=1.1;
-    ctx.beginPath(); ctx.moveTo(oldX,oldY); ctx.lineTo(x,y); ctx.stroke();
-    ctx.beginPath(); ctx.arc(x,y,1.6+.85*p.seed,0,Math.PI*2); ctx.fill();
-  }
+// Match the point targets and cross-sections to the exact same logo outline.
+function paintSolidLogo(ctx, colors, opacity) {
+  if (opacity <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= opacity;
+  ctx.scale(8, 8);
+  ctx.translate(-16, -16);
+  surfaces.forEach((points, index) => {
+    outline(ctx, points);
+    ctx.fillStyle = colors.faces[facet[index]];
+    ctx.fill();
+  });
+  ctx.restore();
 }
 
-export function slices(ctx,t,colors) {
-  const count=45, scan=smooth((t-.06)/.59)*(count+2);
-  // A cross-section through the bar is shallow; through the stem it is taller.
-  for(let i=0;i<count;i++){
-    const x=-106+i*4.8, distance=scan-(count-1-i);
-    if(distance<0) continue;
-    const depth=46, top=-65, bottom=Math.abs(x)<39 ? 94 : -18;
-    const spread=1+ .40*(1-smooth((t-.34)/.28))+.30*smooth((t-.72)/.23);
+function particlePosition(p, time) {
+  const age = Math.max(0, time - .04 - p.seed * .09);
+  const loose = 1 - smooth(age / .54);
+  const drift = Math.exp(-age * 7.8) * Math.cos(age * 12);
+  const angle = p.seed * 31 + time * 6;
+  return [
+    p.x + drift * (180 + p.seed * 120) + loose * 86 * Math.cos(angle),
+    p.y + loose * (60 + 60 * p.seed) * Math.sin(angle * 1.38)
+  ];
+}
+
+export function swarm(ctx, t, colors) {
+  const solid = smooth((t - .42) / .30);
+  paintSolidLogo(ctx, colors, solid);
+  if (solid === 1) return;
+  ctx.save();
+  ctx.globalAlpha *= 1 - solid;
+  for (const p of particles) {
+    const [x, y] = particlePosition(p, t);
+    const [oldX, oldY] = particlePosition(p, Math.max(0, t - .02));
+    ctx.strokeStyle = ctx.fillStyle = colors.faces[p.face];
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(oldX, oldY);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, 1.6 + .85 * p.seed + solid, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+export function slices(ctx, t, colors) {
+  const count = 45;
+  const scan = smooth((t - .05) / .45) * (count + 2);
+  const solid = smooth((t - .44) / .28);
+  paintSolidLogo(ctx, colors, solid);
+  if (solid === 1) return;
+
+  ctx.save();
+  ctx.globalAlpha *= 1 - solid;
+  ctx.scale(8, 8);
+  // Extrude the logo's front face six units up and to the right.
+  for (let i = 0; i < count; i++) {
+    const distance = scan - i;
+    if (distance < 0) break;
+    const x = 24 - 22 * i / (count - 1);
+    const bottom = x >= 10 && x <= 18 ? 28 : 16;
+    const spread = 1 + .46 * (1 - smooth((t - .19) / .4));
+    const plane = [[0, 10], [6, 4], [6, bottom - 6], [0, bottom]];
+    const cutting = distance < 2.7;
     ctx.save();
-    ctx.translate(x*spread-18,0);
-    outline(ctx,[[0,top],[depth*.79,top-depth*.72],[depth*.79,bottom-depth*.72],[0,bottom]]);
-    const cutting=distance<2.7;
-    ctx.fillStyle=cutting ? colors.secondary : colors.faces[0];
-    ctx.globalAlpha*=cutting ? .62 : .18;
+    ctx.translate((x - 16) * spread, -16);
+    outline(ctx, plane);
+    ctx.fillStyle = cutting ? colors.secondary : colors.faces[0];
+    ctx.save();
+    ctx.globalAlpha *= cutting ? .62 : .16;
     ctx.fill();
     ctx.restore();
-    ctx.save();
-    ctx.translate(x*spread-18,0);
-    outline(ctx,[[0,top],[depth*.79,top-depth*.72],[depth*.79,bottom-depth*.72],[0,bottom]]);
-    ctx.strokeStyle=cutting ? colors.secondary : colors.faces[1];
-    ctx.lineWidth=cutting ? 2.4 : 1.3; ctx.stroke();
+    ctx.strokeStyle = cutting ? colors.secondary : colors.faces[1];
+    ctx.lineWidth = cutting ? .29 : .14;
+    ctx.stroke();
     ctx.restore();
   }
+  ctx.restore();
 }

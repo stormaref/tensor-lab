@@ -6,16 +6,16 @@ import { shortest } from './animations/path.js';
 
 const demos = [
   {id:'impossible-t', name:'Impossible T', draw:impossible, still:.53, description:'Three separate planes rotate into the folded Tensor Lab mark.'},
-  {id:'swarm', name:'A swarm learns the logo', draw:swarm, still:.61, description:'Particles spiral toward the shape of the lab logo and scatter again.'},
+  {id:'swarm', name:'A swarm learns the logo', draw:swarm, duration:10000, exitAt:.85, still:.75, description:'Particles spiral toward the shape of the lab logo and settle into its three solid faces.'},
   {id:'boundary', name:'Untwist the boundary', draw:boundary, still:.38, description:'Two spiraling classes of points unfold into two linearly separable groups.'},
   {id:'shortest-path', name:'Light finds the shortest path', draw:shortest, still:.77, description:'A pulse explores a maze from right to left and lights one shortest route.'},
-  {id:'slices', name:'Through the slices', draw:slices, still:.65, description:'A moving cross-section traces the depth and silhouette of a three-dimensional T.'}
+  {id:'slices', name:'Through the slices', draw:slices, duration:10000, exitAt:.85, still:.75, description:'A scan passes through a three-dimensional T. Its cross-sections close into the solid lab logo.'}
 ];
 const initial = new URLSearchParams(location.search).get('animation');
 const active = ref(demos.find(demo=>demo.id===initial) || demos[0]);
 const paused = ref(false);
 const canvas = ref(null);
-const period = 6800;
+const duration = () => active.value.duration ?? 6800;
 let ctx, colors, elapsed, frame, previous, size, theme, visibility, motion;
 let onScreen = true;
 
@@ -27,10 +27,13 @@ function draw() {
   if(!width || !height) return;
   if(el.width!==width || el.height!==height){ el.width=width; el.height=height; }
   ctx.setTransform(width/640,0,0,height/330,0,0); ctx.clearRect(0,0,640,330);
+  const period = duration();
   const t=elapsed%period/period;
+  const exitAt = active.value.exitAt ?? .72;
+  const exit = smooth((t - exitAt) / (1 - exitAt));
   ctx.save();
-  ctx.translate(320+90*(1-smooth(t/.24))-134*smooth((t-.72)/.28),165);
-  ctx.globalAlpha=smooth(t/.09)*(1-smooth((t-.78)/.22));
+  ctx.translate(320 + 90 * (1 - smooth(t / .24)) - 134 * exit, 165);
+  ctx.globalAlpha = smooth(t / .09) * (1 - exit);
   active.value.draw(ctx,t,colors,Math.floor(elapsed/period));
   ctx.restore();
 }
@@ -51,14 +54,14 @@ function sync() {
 }
 function preference() {
   paused.value=motion.matches;
-  elapsed=period*(paused.value?active.value.still:.09);
+  elapsed=duration()*(paused.value?active.value.still:.09);
   draw(); sync();
 }
 function choose(event) {
   active.value=demos.find(demo=>demo.id===event.target.value);
   const url=new URL(location.href);
   url.searchParams.set('animation',active.value.id); history.replaceState(history.state,'',url);
-  elapsed=period*(paused.value?active.value.still:.09);
+  elapsed=duration()*(paused.value?active.value.still:.09);
   draw(); sync();
 }
 function toggle() { paused.value=!paused.value; sync(); }
