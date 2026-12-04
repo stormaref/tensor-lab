@@ -38,7 +38,7 @@ function pageHead(_html, { filename }) {
     'og:image': image, 'og:image:type': 'image/jpeg', 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': imageAlt
   };
   const metadata = {
-    description, 'theme-color': '#273daf',
+    description, 'color-scheme': 'light dark', 'theme-color': '#273daf',
     'twitter:card': 'summary_large_image', 'twitter:title': title, 'twitter:description': description,
     'twitter:image': image, 'twitter:image:alt': imageAlt
   };

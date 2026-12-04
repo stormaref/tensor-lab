@@ -10,7 +10,7 @@ const themes = [
 const active = ref('');
 const key = 'tensor-lab-preview-theme';
 function select(id) {
-  active.value = themes.some(theme => theme.id === id) ? id : 'letterpress';
+  active.value = themes.some(theme => theme.id === id) ? id : 'current';
   document.documentElement.dataset.preview = active.value;
   sessionStorage.setItem(key, active.value);
   const url = new URL(location.href);
