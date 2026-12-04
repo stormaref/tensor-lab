@@ -39,15 +39,17 @@ html[data-preview=aubergine][data-scheme=dark] {
 html[data-preview] body { padding-bottom: 5rem; }
 [data-preview] .brand img { content: var(--logo); }
 [data-preview] .masthead {
-  --ink: #fffaf1; --paper: var(--header); --accent: var(--contact-label);
-  --rule: color-mix(in srgb, var(--header) 58%, white); --tint: color-mix(in srgb, var(--header) 86%, white);
+  --ink: var(--header); --paper: color-mix(in srgb, var(--header) 6%, #fffdf7); --accent: var(--header);
+  --rule: color-mix(in srgb, var(--header) 28%, white); --tint: color-mix(in srgb, var(--header) 13%, white);
   color: var(--ink); background: var(--paper);
 }
-[data-preview] .masthead .brand img, html[data-preview][data-scheme=dark] .brand img {
+html[data-preview][data-scheme=dark] .masthead { --paper: color-mix(in srgb, var(--header) 16%, #eeeae2); }
+html[data-preview][data-scheme=dark] footer .brand img {
   content: var(--light-logo); filter: none;
 }
+[data-preview] .masthead .brand img { filter: none; }
 [data-preview] .masthead .contact-nav:is(:hover,[aria-current]) { color: var(--paper); }
-[data-preview] .masthead .tab-indicator { background: var(--contact-label); }
+[data-preview] .masthead .tab-indicator { background: var(--ink); }
 [data-preview] .research-figure { background: var(--art); }
 [data-preview] .hero .affiliation { color: var(--muted); }
 [data-preview] .contact { background: var(--header); color: #fffefa; }
