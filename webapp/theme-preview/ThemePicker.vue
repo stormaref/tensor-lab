@@ -1,34 +1,35 @@
 <script setup>
 import { ref } from 'vue';
 
-const layouts = [
-  { id: 'current', name: 'Editorial' },
-  { id: 'studio', name: 'Studio' },
-  { id: 'classic', name: 'Gallery' }
+const palettes = [
+  { id: 'forest', name: 'Forest & ember' },
+  { id: 'navy', name: 'Navy & ochre' },
+  { id: 'graphite', name: 'Graphite & teal' }
 ];
-const active = ref(layouts[0]);
-const key = 'tensor-lab-preview-layout';
+const active = ref(palettes[0]);
+const key = 'tensor-lab-preview-palette';
 function select(id) {
-  const layout = layouts.find(item => item.id === id) || layouts[0];
-  active.value = layout;
-  document.documentElement.dataset.preview = layout.id;
-  sessionStorage.setItem(key, layout.id);
+  const palette = palettes.find(item => item.id === id) || palettes[0];
+  active.value = palette;
+  document.documentElement.dataset.preview = palette.id;
+  sessionStorage.setItem(key, palette.id);
   const url = new URL(location.href);
-  url.searchParams.set('theme', layout.id);
+  url.searchParams.delete('theme');
+  url.searchParams.set('palette', palette.id);
   history.replaceState(history.state, '', url);
 }
-select(new URLSearchParams(location.search).get('theme') || sessionStorage.getItem(key));
+select(new URLSearchParams(location.search).get('palette') || sessionStorage.getItem(key));
 </script>
 
 <template>
-  <span class="picker-label" id="preview-label">Layout</span>
+  <span class="picker-label" id="preview-label">Palette</span>
   <div role="group" aria-labelledby="preview-label" class="picker-options">
-    <button v-for="layout in layouts" :key="layout.id" type="button"
-      :aria-pressed="active.id === layout.id" @click="select(layout.id)">
-      {{ layout.name }}
+    <button v-for="palette in palettes" :key="palette.id" type="button"
+      :aria-pressed="active.id === palette.id" @click="select(palette.id)">
+      {{ palette.name }}
     </button>
   </div>
   <select aria-labelledby="preview-label" :value="active.id" @change="select($event.target.value)">
-    <option v-for="layout in layouts" :key="layout.id" :value="layout.id">{{ layout.name }}</option>
+    <option v-for="palette in palettes" :key="palette.id" :value="palette.id">{{ palette.name }}</option>
   </select>
 </template>
