@@ -4,7 +4,7 @@ import { ref } from 'vue';
 const themes = [
   { id: 'current', name: 'Current', swatch: '#294bd0' },
   { id: 'carbon', name: 'Carbon', swatch: '#b55020' },
-  { id: 'studio', name: 'Studio', swatch: '#973364' },
+  { id: 'studio', name: 'Studio', swatch: '#526d82' },
   { id: 'classic', name: 'Classic Green', swatch: '#087254' }
 ];
 const active = ref('');
