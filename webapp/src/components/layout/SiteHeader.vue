@@ -3,7 +3,7 @@ import AppButton from '../ui/AppButton.vue';
 import TabIndicator from '../ui/TabIndicator.vue';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import BrandLink from './BrandLink.vue';
-import AppearanceSelect from './AppearanceSelect.vue';
+import AppearanceToggle from './AppearanceToggle.vue';
 
 const props = defineProps({ page: { type: String, required: true } });
 const home = computed(() => props.page === 'home');
@@ -73,7 +73,7 @@ onUnmounted(() => {
           @click="close"><span data-tab-label>{{ link.label }}</span></a>
         <TabIndicator :active="home ? active : page" follow-links />
       </nav>
-      <AppearanceSelect />
+      <AppearanceToggle />
     </div>
   </header>
 </template>

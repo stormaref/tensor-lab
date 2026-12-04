@@ -12,6 +12,7 @@ defineProps({ home: Boolean });
       <p>Amirkabir University of Technology</p>
     </div>
     <div class="footer-links">
+    <div id="device-appearance"></div>
     <AppTextLink href="/admin">Lab admin</AppTextLink>
     <AppTextLink href="#top">Back to top <span aria-hidden="true">↑</span></AppTextLink>
     </div>
