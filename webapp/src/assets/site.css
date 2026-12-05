@@ -266,8 +266,7 @@ h2 { font-size: clamp(1.75rem,3vw,2.8rem); }
   html:root .affiliation { grid-area: affiliation; }
   html:root .lede { grid-area: lede; margin: 0; text-align: left; }
   html:root .actions { grid-area: actions; margin-top: .35rem; justify-content: start; }
-  html:root .plot { grid-area: plot; width: 100%; padding: 0; border: 0; overflow: visible; }
-  html:root .plot figcaption { padding: .18rem 0; justify-content: center; text-align: center; font-size: .7rem; }
+  html:root .plot { grid-area: plot; }
   .affiliation { font-size: .76rem; }
   .members { gap: 1.4rem; }
   .research-list { grid-template-columns: 1fr; }

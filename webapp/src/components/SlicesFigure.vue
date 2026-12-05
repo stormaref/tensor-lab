@@ -104,4 +104,9 @@ button {
   color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 50%;
 }
 button svg { width: 100%; fill: currentColor; }
+@media (max-width: 42.5em), (pointer: coarse) and (orientation: landscape) and (max-height: 30em) {
+  .slices { overflow: hidden; }
+  canvas { width: 125%; margin-inline: -12.5%; }
+  .slices figcaption { display: none; }
+}
 </style>
