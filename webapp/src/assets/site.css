@@ -116,7 +116,6 @@ h1 { font-size: clamp(3rem,6vw,5.75rem); line-height: 1; letter-spacing: -.062em
 .text-link { display: inline-flex; align-items: center; gap: .4rem; min-height: var(--button-height); color: var(--accent); text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--accent) 52%, var(--paper)); }
 .text-link:hover, .papers a:hover, summary:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .plot { min-width: 0; width: min(100%, 50rem); justify-self: center; }
-.plot figcaption { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem 1rem; font: .76rem/1.45 var(--mono); }
 .section { padding-block: clamp(2.75rem,4.5vw,4.75rem); }
 h2 { font: 400 clamp(2rem,3.7vw,3.5rem)/1.02 var(--serif); letter-spacing: -.045em; }
 .section-heading { margin-bottom: clamp(1.25rem,2vw,2rem); }
@@ -282,7 +281,7 @@ h2 { font-size: clamp(1.75rem,3vw,2.8rem); }
   .hero-layout { padding-block: 2rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root, .masthead, .hero, .library, .contact, .profile, .paper-filters, .paper-tags span, .papers li, .plot figcaption,
+  :root, .masthead, .hero, .library, .contact, .profile, .paper-filters, .paper-tags span, .papers li,
   .admin-panel, .admin-tabs, .admin-form, .research-figure, .appearance, .button, .brand i, .intro h1 em, .lede, .text-link,
   .research-list p, .authors, .venue, .role, .year, .affiliation, input, textarea, select {
     transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;

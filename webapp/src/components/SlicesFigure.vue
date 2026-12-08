@@ -3,7 +3,6 @@ import { onMounted, onUnmounted, ref } from 'vue';
 import { drawSlices, smooth } from '../features/slices.js';
 
 const canvas = ref(null);
-const paused = ref(false);
 const duration = 10000;
 let elapsed = 0;
 let frame, previous, resize, visibility, preference, ctx, colors;
@@ -41,18 +40,12 @@ function tick(now) {
 function sync() {
   cancelAnimationFrame(frame);
   previous = undefined;
-  if (!paused.value && onScreen && !document.hidden) frame = requestAnimationFrame(tick);
+  if (!preference.matches && onScreen && !document.hidden) frame = requestAnimationFrame(tick);
 }
 
 function setMotion() {
-  paused.value = preference.matches;
-  elapsed = duration * (paused.value ? .75 : .09);
+  elapsed = duration * (preference.matches ? .75 : .09);
   draw();
-  sync();
-}
-
-function toggle() {
-  paused.value = !paused.value;
   sync();
 }
 
@@ -86,27 +79,14 @@ onUnmounted(() => {
 <template>
   <figure class="plot slices">
     <canvas ref="canvas" width="640" height="330" role="img" aria-label="Cross-sections converge into the folded Tensor Lab logo."></canvas>
-    <figcaption>
-      <button type="button" @click="toggle" :aria-label="paused ? 'Play animation' : 'Pause animation'">
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path v-if="paused" d="M5 3l8 5-8 5z" /><path v-else d="M4 3h3v10H4zM9 3h3v10H9z" />
-        </svg>
-      </button>
-    </figcaption>
   </figure>
 </template>
 
 <style scoped>
 .slices { max-width: 46rem; }
 canvas { display: block; width: 100%; height: auto; aspect-ratio: 640 / 330; }
-button {
-  display: grid; place-items: center; width: 1.9rem; height: 1.9rem; padding: .4rem;
-  color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 50%;
-}
-button svg { width: 100%; fill: currentColor; }
 @media (max-width: 42.5em), (pointer: coarse) and (orientation: landscape) and (max-height: 30em) {
   .slices { overflow: hidden; }
   canvas { width: 125%; margin-inline: -12.5%; }
-  .slices figcaption { display: none; }
 }
 </style>
