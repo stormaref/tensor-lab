@@ -4,8 +4,10 @@ import { onMounted, onUnmounted, ref } from 'vue';
 import mark from '../../public/assets/tensor-lab-logo.svg?raw';
 
 const artwork = ref(null);
-const animations = [];
+const entrance = [];
+const gusts = [];
 let motion;
+const glide = 'cubic-bezier(.42, 0, .32, 1)';
 
 function assemble(cube, layer, arrival) {
   const pose = cube.transform.baseVal.consolidate().matrix;
@@ -18,27 +20,40 @@ function assemble(cube, layer, arrival) {
   carrier.append(cube);
   const start = `translate(${travel}px, ${-lift}px)`;
   const seated = 'translate(0px, 0px)';
-  const exit = 'translate(-110px, 18px)';
-  const glide = 'cubic-bezier(.42, 0, .32, 1)';
   return carrier.animate([
-    { offset: 0, opacity: 0, transform: start },
-    { offset: arrival, opacity: 0, transform: start, easing: glide },
-    { offset: arrival + .14, opacity: 1, transform: seated },
-    { offset: .79 + arrival * .06, opacity: 1, transform: seated, easing: glide },
-    { offset: .96 + arrival * .06, opacity: 0, transform: exit },
-    { offset: 1, opacity: 0, transform: exit }
-  ], { duration: 12000, iterations: Infinity });
+    { opacity: 0, transform: start },
+    { opacity: 1, transform: seated }
+  ], { delay: arrival * 12000, duration: 1680, easing: glide, fill: 'backwards' });
+}
+
+function startGusts(rest) {
+  const planes = artwork.value.querySelectorAll('g[id^="Layer-"]');
+  for (const [order, plane] of planes.entries()) {
+    const distance = 23 - order * 4;
+    const seated = 'translate(0px, 0px)';
+    gusts.push(plane.animate([
+      { offset: 0, transform: seated, easing: glide },
+      { offset: .13, transform: `translate(${-distance}px, ${-distance / 4}px)`, easing: glide },
+      { offset: .34, transform: seated },
+      { offset: 1, transform: seated }
+    ], { delay: rest + order * 450, duration: 6400, iterations: Infinity }));
+  }
+}
+
+function stopMotion() {
+  for (const animation of [...entrance, ...gusts]) animation.cancel();
+  entrance.length = gusts.length = 0;
 }
 
 function syncMotion() {
-  for (const animation of animations) {
-    if (motion.matches) animation.cancel();
-    else animation.play();
-  }
+  stopMotion();
+  if (!motion.matches) startGusts(1200);
 }
 
 onMounted(() => {
   motion = matchMedia('(prefers-reduced-motion: reduce)');
+  motion.addEventListener('change', syncMotion);
+  if (motion.matches) return;
   // SVG painter order runs from the farthest plane to the front of the T.
   const planes = artwork.value.querySelectorAll('g[id^="Layer-"]');
   for (const [order, plane] of planes.entries()) {
@@ -47,15 +62,15 @@ onMounted(() => {
     for (const [index, cube] of cubes.entries()) {
       const stagger = .04 * index / Math.max(1, cubes.length - 1);
       const arrival = .01 + order * .19 + stagger;
-      animations.push(assemble(cube, depth, arrival));
+      entrance.push(assemble(cube, depth, arrival));
     }
   }
-  syncMotion();
-  motion.addEventListener('change', syncMotion);
+  // The final front cube lands at 9.12 seconds. Hold the mark before the first breeze.
+  startGusts(10400);
 });
 onUnmounted(() => {
   motion.removeEventListener('change', syncMotion);
-  animations.forEach(animation => animation.cancel());
+  stopMotion();
 });
 </script>
 
