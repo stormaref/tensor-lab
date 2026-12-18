@@ -36,7 +36,7 @@ const interests = [
         <p class="affiliation">Amirkabir University of Technology</p>
         <h1 id="title">AI and<br><em>optimization.</em></h1>
         <p class="lede">We study how optimization shapes what neural networks see and learn.</p>
-        <div class="actions"><AppButton variant="primary" href="#research">Explore research <span aria-hidden="true">↓</span></AppButton><AppTextLink href="/publications">Browse publications <span aria-hidden="true">→</span></AppTextLink></div>
+        <div class="actions"><AppButton variant="primary" href="#research">Explore research <span aria-hidden="true">↓</span></AppButton><AppTextLink href="/publications" arrow="right">Browse publications</AppTextLink></div>
       </div>
       <CubeFigure />
     </div>
@@ -56,13 +56,13 @@ const interests = [
 
   <section id="publications" class="library" aria-labelledby="papers-title"><div class="wrap section">
     <div class="section-heading"><h2 id="papers-title">Recent publications</h2>
-      <AppTextLink href="/publications">All publications</AppTextLink>
+      <AppTextLink href="/publications" arrow="right">All publications</AppTextLink>
     </div>
     <div id="featured-list"></div>
   </div></section>
 
   <section id="people" class="section wrap" aria-labelledby="people-title">
-    <div class="section-heading people-heading"><h2 id="people-title">Current members</h2><AppTextLink href="/people">All members <span aria-hidden="true">→</span></AppTextLink></div>
+    <div class="section-heading people-heading"><h2 id="people-title">Current members</h2><AppTextLink href="/people" arrow="right">All members</AppTextLink></div>
     <LabView view="home" />
   </section>
 
