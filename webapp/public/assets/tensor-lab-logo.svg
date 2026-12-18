@@ -1,5 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32">
-  <path fill="#172f50" d="M2 10 8 4h22v6l-6 6v6l-6 6h-8V16H2Z"/>
-  <path fill="#78869a" d="m2 10 6-6h22l-6 6Z"/>
-  <path fill="#455973" d="m24 10 6-6v6l-6 6Zm-6 6h6v6l-6 6Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-80 -152 632 632">
+<defs>
+<g id="sd5e3ee"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#d5e3ee"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#e3edf4"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#cad9e4"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#d5e3ee"/></g>
+<g id="sadc6d9"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#adc6d9"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#c9d9e6"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#9cb5c8"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#adc6d9"/></g>
+<g id="s789bb8"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#789bb8"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#a6bdd0"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#6486a2"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#789bb8"/></g>
+<g id="s0d2d4d"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#0d2d4d"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#506c85"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#0a2847"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#0d2d4d"/></g>
+<g id="saec7d9"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#aec7d9"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#cadae6"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#9db6c9"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#aec7d9"/></g>
+</defs>
+<g id="Layer-3">
+<use xlink:href="#sd5e3ee" transform="translate(501.408 -22.455) scale(0.18000)"/>
+<use xlink:href="#sd5e3ee" transform="translate(416.603 -47.459) scale(0.18000)"/>
+<use xlink:href="#sd5e3ee" transform="translate(331.799 -72.463) scale(0.18000)"/>
+<use xlink:href="#sd5e3ee" transform="translate(246.994 -97.468) scale(0.18000)"/>
+<use xlink:href="#sd5e3ee" transform="translate(162.189 -122.472) scale(0.18000)"/>
+<use xlink:href="#sd5e3ee" transform="translate(501.408 65.713) scale(0.12240)"/>
+<use xlink:href="#sd5e3ee" transform="translate(501.408 153.881) scale(0.12240)"/>
+<use xlink:href="#sd5e3ee" transform="translate(501.408 242.049) scale(0.12240)"/>
+<use xlink:href="#sd5e3ee" transform="translate(501.408 330.216) scale(0.12240)"/>
+</g>
+<g id="Layer-2">
+<use xlink:href="#sadc6d9" transform="translate(468.970 2.040) scale(0.29000)"/>
+<use xlink:href="#sadc6d9" transform="translate(384.166 -22.965) scale(0.29000)"/>
+<use xlink:href="#sadc6d9" transform="translate(299.361 -47.969) scale(0.29000)"/>
+<use xlink:href="#sadc6d9" transform="translate(214.556 -72.973) scale(0.29000)"/>
+<use xlink:href="#sadc6d9" transform="translate(129.751 -97.978) scale(0.29000)"/>
+<use xlink:href="#sadc6d9" transform="translate(468.970 90.207) scale(0.19720)"/>
+<use xlink:href="#sadc6d9" transform="translate(468.970 178.375) scale(0.19720)"/>
+<use xlink:href="#sadc6d9" transform="translate(468.970 266.543) scale(0.19720)"/>
+<use xlink:href="#sadc6d9" transform="translate(468.970 354.711) scale(0.19720)"/>
+</g>
+<g id="Layer-1">
+<use xlink:href="#s789bb8" transform="translate(417.070 41.231) scale(0.41000)"/>
+<use xlink:href="#s789bb8" transform="translate(332.265 16.226) scale(0.41000)"/>
+<use xlink:href="#s789bb8" transform="translate(247.460 -8.778) scale(0.41000)"/>
+<use xlink:href="#s789bb8" transform="translate(162.656 -33.782) scale(0.41000)"/>
+<use xlink:href="#s789bb8" transform="translate(77.851 -58.787) scale(0.41000)"/>
+<use xlink:href="#s789bb8" transform="translate(417.070 129.398) scale(0.27880)"/>
+<use xlink:href="#s789bb8" transform="translate(417.070 217.566) scale(0.27880)"/>
+<use xlink:href="#s789bb8" transform="translate(417.070 305.734) scale(0.27880)"/>
+<use xlink:href="#s789bb8" transform="translate(417.070 393.902) scale(0.27880)"/>
+</g>
+<g id="Layer-0">
+<use xlink:href="#s0d2d4d" transform="translate(339.219 100.017) scale(0.60000)"/>
+<use xlink:href="#s0d2d4d" transform="translate(254.414 75.013) scale(0.60000)"/>
+<use xlink:href="#s0d2d4d" transform="translate(169.610 50.009) scale(0.60000)"/>
+<use xlink:href="#s0d2d4d" transform="translate(84.805 25.004) scale(0.60000)"/>
+<use xlink:href="#s0d2d4d" transform="translate(0.000 0.000) scale(0.60000)"/>
+<use xlink:href="#saec7d9" transform="translate(339.219 188.185) scale(0.26000)"/>
+<use xlink:href="#saec7d9" transform="translate(254.414 163.181) scale(0.26000)"/>
+<use xlink:href="#s0d2d4d" transform="translate(169.610 138.176) scale(0.60000)"/>
+<use xlink:href="#saec7d9" transform="translate(84.805 113.172) scale(0.26000)"/>
+<use xlink:href="#saec7d9" transform="translate(0.000 88.168) scale(0.26000)"/>
+<use xlink:href="#saec7d9" transform="translate(339.219 276.353) scale(0.24000)"/>
+<use xlink:href="#saec7d9" transform="translate(254.414 251.349) scale(0.24000)"/>
+<use xlink:href="#s0d2d4d" transform="translate(169.610 226.344) scale(0.60000)"/>
+<use xlink:href="#saec7d9" transform="translate(84.805 201.340) scale(0.24000)"/>
+<use xlink:href="#saec7d9" transform="translate(0.000 176.336) scale(0.24000)"/>
+<use xlink:href="#saec7d9" transform="translate(339.219 364.521) scale(0.22000)"/>
+<use xlink:href="#saec7d9" transform="translate(254.414 339.516) scale(0.22000)"/>
+<use xlink:href="#s0d2d4d" transform="translate(169.610 314.512) scale(0.60000)"/>
+<use xlink:href="#saec7d9" transform="translate(84.805 289.508) scale(0.22000)"/>
+<use xlink:href="#saec7d9" transform="translate(0.000 264.504) scale(0.22000)"/>
+<use xlink:href="#saec7d9" transform="translate(339.219 452.688) scale(0.20000)"/>
+<use xlink:href="#saec7d9" transform="translate(254.414 427.684) scale(0.20000)"/>
+<use xlink:href="#s0d2d4d" transform="translate(169.610 402.680) scale(0.60000)"/>
+<use xlink:href="#saec7d9" transform="translate(84.805 377.676) scale(0.20000)"/>
+<use xlink:href="#saec7d9" transform="translate(0.000 352.671) scale(0.20000)"/>
+</g>
 </svg>

@@ -1,7 +1,7 @@
 <script setup>
 import AppButton from '../components/ui/AppButton.vue';
 import AppTextLink from '../components/ui/AppTextLink.vue';
-import SlicesFigure from '../components/SlicesFigure.vue';
+import CubeFigure from '../components/CubeFigure.vue';
 import LabView from './LabView.vue';
 
 const interests = [
@@ -38,7 +38,7 @@ const interests = [
         <p class="lede">We study how optimization shapes what neural networks see and learn.</p>
         <div class="actions"><AppButton variant="primary" href="#research">Explore research <span aria-hidden="true">↓</span></AppButton><AppTextLink href="/publications">Browse publications <span aria-hidden="true">→</span></AppTextLink></div>
       </div>
-      <SlicesFigure />
+      <CubeFigure />
     </div>
   </section>
 

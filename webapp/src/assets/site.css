@@ -1,8 +1,6 @@
 :root {
   color-scheme: light;
   --logo-face: #172f50;
-  --logo-top: #78869a;
-  --logo-edge: #455973;
   --slice-highlight: #b57c32;
   --art: #e2e4e5;
   --paper: #fbfaf8;
@@ -83,7 +81,7 @@ button { color: inherit; font: inherit; cursor: pointer; }
 [data-scheme="dark"] .appearance .sun { opacity: 1; transform: none; }
 .brand { width: fit-content; gap: .45rem; font: 700 1.35rem/1 var(--sans); letter-spacing: -.045em; text-decoration: none; white-space: nowrap; }
 .brand img { display: block; width: 2rem; height: 2rem; }
-.brand i { color: var(--ink); font: italic 400 1.04em/1 var(--serif); letter-spacing: -.025em; }
+.brand .wordmark { width: 6.4rem; aspect-ratio: 760 / 121; background: currentColor; mask: url(/assets/tensor-lab-wordmark.svg) center / contain no-repeat; }
 nav { gap: clamp(1rem, 3vw, 2.75rem); }
 nav a, .menu-button { font-size: .94rem; font-weight: 550; text-decoration: none; }
 nav a { display: inline-flex; align-items: center; min-height: var(--button-height); }
@@ -282,7 +280,7 @@ h2 { font-size: clamp(1.75rem,3vw,2.8rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root, .masthead, .hero, .library, .contact, .profile, .paper-filters, .paper-tags span, .papers li,
-  .admin-panel, .admin-tabs, .admin-form, .research-figure, .appearance, .button, .brand i, .intro h1 em, .lede, .text-link,
+  .admin-panel, .admin-tabs, .admin-form, .research-figure, .appearance, .button, .intro h1 em, .lede, .text-link,
   .research-list p, .authors, .venue, .role, .year, .affiliation, input, textarea, select {
     transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;
   }

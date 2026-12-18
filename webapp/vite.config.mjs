@@ -30,8 +30,8 @@ function pageHead(_html, { filename }) {
   if (!Object.hasOwn(pageMetadata, page)) return;
   const { title, description } = pageMetadata[page];
   const url = new URL(page === 'index' ? '/' : '/' + page, siteOrigin).href;
-  const image = new URL('/assets/tensor-lab-preview.jpg?v=8', siteOrigin).href;
-  const imageAlt = 'Tensor Lab at Amirkabir University of Technology. AI and optimization beside the folded T logo.';
+  const image = new URL('/assets/tensor-lab-preview.jpg?v=9', siteOrigin).href;
+  const imageAlt = 'Tensor Lab at Amirkabir University of Technology. AI and optimization beside the cube-built T logo.';
   const openGraph = {
     'og:type': 'website', 'og:site_name': 'Tensor Lab', 'og:locale': 'en_US',
     'og:url': url, 'og:title': title, 'og:description': description,
@@ -45,11 +45,11 @@ function pageHead(_html, { filename }) {
   return [
     { tag: 'title', children: title },
     { tag: 'link', attrs: { rel: 'canonical', href: url } },
-    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico?v=7', type: 'image/x-icon', sizes: '16x16 32x32 48x48' } },
-    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.svg?v=7', type: 'image/svg+xml', sizes: 'any' } },
-    { tag: 'link', attrs: { rel: 'icon', href: '/favicon-32.png?v=7', type: 'image/png', sizes: '32x32' } },
-    { tag: 'link', attrs: { rel: 'mask-icon', href: '/safari-pinned-tab.svg?v=7', color: '#172f50' } },
-    { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=7', sizes: '180x180' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico?v=8', type: 'image/x-icon', sizes: '16x16 32x32 48x48' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.svg?v=8', type: 'image/svg+xml', sizes: 'any' } },
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon-32.png?v=8', type: 'image/png', sizes: '32x32' } },
+    { tag: 'link', attrs: { rel: 'mask-icon', href: '/safari-pinned-tab.svg?v=8', color: '#172f50' } },
+    { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=8', sizes: '180x180' } },
     ...Object.entries(openGraph).map(([property, content]) => ({ tag: 'meta', attrs: { property, content } })),
     ...Object.entries(metadata).map(([name, content]) => ({ tag: 'meta', attrs: { name, content } }))
   ].map(tag => ({ ...tag, injectTo: 'head' }));
