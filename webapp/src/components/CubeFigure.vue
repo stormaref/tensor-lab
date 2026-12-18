@@ -9,8 +9,8 @@ let motion;
 
 function assemble(cube, layer, arrival) {
   const pose = cube.transform.baseVal.consolidate().matrix;
-  const travel = 160 + layer * 32 + (505 - pose.e) * .17;
-  const lift = 75 + pose.a * 105 + layer * 9;
+  const travel = 120 + layer * 24 + (505 - pose.e) * .13;
+  const lift = 56 + pose.a * 78 + layer * 7;
   // Move a parent group so the SVG's original position, scale and shading
   // remain the source of truth for each brick's final pose.
   const carrier = document.createElementNS(cube.namespaceURI, 'g');
@@ -18,15 +18,16 @@ function assemble(cube, layer, arrival) {
   carrier.append(cube);
   const start = `translate(${travel}px, ${-lift}px)`;
   const seated = 'translate(0px, 0px)';
+  const exit = 'translate(-110px, 18px)';
+  const glide = 'cubic-bezier(.42, 0, .32, 1)';
   return carrier.animate([
     { offset: 0, opacity: 0, transform: start },
-    { offset: arrival, opacity: 0, transform: start, easing: 'ease-out' },
-    { offset: arrival + .09, opacity: 1, transform: 'translate(0px, -24px)', easing: 'ease-in' },
+    { offset: arrival, opacity: 0, transform: start, easing: glide },
     { offset: arrival + .14, opacity: 1, transform: seated },
-    { offset: .76 + arrival * .18, opacity: 1, transform: seated, easing: 'ease-in' },
-    { offset: .88 + arrival * .18, opacity: 0, transform: 'translate(-155px, 24px)' },
-    { offset: 1, opacity: 0, transform: 'translate(-155px, 24px)' }
-  ], { duration: 10000, iterations: Infinity });
+    { offset: .79 + arrival * .06, opacity: 1, transform: seated, easing: glide },
+    { offset: .96 + arrival * .06, opacity: 0, transform: exit },
+    { offset: 1, opacity: 0, transform: exit }
+  ], { duration: 12000, iterations: Infinity });
 }
 
 function syncMotion() {
