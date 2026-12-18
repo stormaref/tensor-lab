@@ -7,15 +7,8 @@ const artwork = ref(null);
 const animations = [];
 let motion;
 
-function assemble(cube) {
-  const layer = Number(cube.parentElement.id.slice(-1));
+function assemble(cube, layer, arrival) {
   const pose = cube.transform.baseVal.consolidate().matrix;
-  const isNavy = pose.a > .5;
-  // Stack the navy stem from its foot, then build the crossbar outward.
-  // The smaller cubes follow in a wave through the three depth planes.
-  const arrival = isNavy
-    ? .035 + (403 - pose.f) / 2200 + Math.abs(pose.e - 170) / 2350
-    : .28 + layer * .046 + (505 - pose.e) / 4750 + (pose.f + 130) / 8700;
   const travel = 160 + layer * 32 + (505 - pose.e) * .17;
   const lift = 75 + pose.a * 105 + layer * 9;
   // Move a parent group so the SVG's original position, scale and shading
@@ -45,8 +38,16 @@ function syncMotion() {
 
 onMounted(() => {
   motion = matchMedia('(prefers-reduced-motion: reduce)');
-  for (const cube of artwork.value.querySelectorAll('g[id^="Layer-"] > use')) {
-    animations.push(assemble(cube));
+  // SVG painter order runs from the farthest plane to the front of the T.
+  const planes = artwork.value.querySelectorAll('g[id^="Layer-"]');
+  for (const [order, plane] of planes.entries()) {
+    const cubes = plane.querySelectorAll('use');
+    const depth = planes.length - 1 - order;
+    for (const [index, cube] of cubes.entries()) {
+      const stagger = .04 * index / Math.max(1, cubes.length - 1);
+      const arrival = .01 + order * .19 + stagger;
+      animations.push(assemble(cube, depth, arrival));
+    }
   }
   syncMotion();
   motion.addEventListener('change', syncMotion);
@@ -58,7 +59,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <figure class="plot cubes" role="img" aria-label="Navy cubes stack into a T as smaller blue cubes settle behind them.">
+  <figure class="plot cubes" role="img" aria-label="Pale blue cubes assemble from back to front, followed by the navy Tensor Lab T.">
     <div ref="artwork" class="mark" aria-hidden="true" v-html="mark"></div>
   </figure>
 </template>
