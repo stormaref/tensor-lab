@@ -1,11 +1,65 @@
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue';
 // This project-owned SVG also supplies the static header and footer mark.
 import mark from '../../public/assets/tensor-lab-logo.svg?raw';
+
+const artwork = ref(null);
+const animations = [];
+let motion;
+
+function assemble(cube) {
+  const layer = Number(cube.parentElement.id.slice(-1));
+  const pose = cube.transform.baseVal.consolidate().matrix;
+  const isNavy = pose.a > .5;
+  // Stack the navy stem from its foot, then build the crossbar outward.
+  // The smaller cubes follow in a wave through the three depth planes.
+  const arrival = isNavy
+    ? .035 + (403 - pose.f) / 2200 + Math.abs(pose.e - 170) / 2350
+    : .28 + layer * .046 + (505 - pose.e) / 4750 + (pose.f + 130) / 8700;
+  const travel = 160 + layer * 32 + (505 - pose.e) * .17;
+  const lift = 75 + pose.a * 105 + layer * 9;
+  // Move a parent group so the SVG's original position, scale and shading
+  // remain the source of truth for each brick's final pose.
+  const carrier = document.createElementNS(cube.namespaceURI, 'g');
+  cube.before(carrier);
+  carrier.append(cube);
+  const start = `translate(${travel}px, ${-lift}px)`;
+  const seated = 'translate(0px, 0px)';
+  return carrier.animate([
+    { offset: 0, opacity: 0, transform: start },
+    { offset: arrival, opacity: 0, transform: start, easing: 'ease-out' },
+    { offset: arrival + .09, opacity: 1, transform: 'translate(0px, -24px)', easing: 'ease-in' },
+    { offset: arrival + .14, opacity: 1, transform: seated },
+    { offset: .76 + arrival * .18, opacity: 1, transform: seated, easing: 'ease-in' },
+    { offset: .88 + arrival * .18, opacity: 0, transform: 'translate(-155px, 24px)' },
+    { offset: 1, opacity: 0, transform: 'translate(-155px, 24px)' }
+  ], { duration: 10000, iterations: Infinity });
+}
+
+function syncMotion() {
+  for (const animation of animations) {
+    if (motion.matches) animation.cancel();
+    else animation.play();
+  }
+}
+
+onMounted(() => {
+  motion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const cube of artwork.value.querySelectorAll('g[id^="Layer-"] > use')) {
+    animations.push(assemble(cube));
+  }
+  syncMotion();
+  motion.addEventListener('change', syncMotion);
+});
+onUnmounted(() => {
+  motion.removeEventListener('change', syncMotion);
+  animations.forEach(animation => animation.cancel());
+});
 </script>
 
 <template>
-  <figure class="plot cubes" role="img" aria-label="Four layers of cubes assemble into the Tensor Lab T.">
-    <div class="mark" aria-hidden="true" v-html="mark"></div>
+  <figure class="plot cubes" role="img" aria-label="Navy cubes stack into a T as smaller blue cubes settle behind them.">
+    <div ref="artwork" class="mark" aria-hidden="true" v-html="mark"></div>
   </figure>
 </template>
 
@@ -15,18 +69,5 @@ import mark from '../../public/assets/tensor-lab-logo.svg?raw';
 .mark :deep(svg) { display: block; width: 100%; overflow: visible; }
 @media (max-width: 42.5em), (pointer: coarse) and (orientation: landscape) and (max-height: 30em) {
   .mark { width: 50%; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .mark :deep(g[id^="Layer-"]) { animation: assemble 10s cubic-bezier(.35,0,.2,1) infinite both; }
-  .mark :deep(#Layer-3) { --entry-x: 210px; --entry-y: -95px; }
-  .mark :deep(#Layer-2) { --entry-x: 310px; --entry-y: -66px; animation-delay: .22s; }
-  .mark :deep(#Layer-1) { --entry-x: 410px; --entry-y: -32px; animation-delay: .44s; }
-  .mark :deep(#Layer-0) { --entry-x: 515px; --entry-y: 18px; animation-delay: .66s; }
-}
-@keyframes assemble {
-  0% { opacity: 0; transform: translate(var(--entry-x), var(--entry-y)); }
-  25% { opacity: 1; }
-  60%, 79% { opacity: 1; transform: translate(0, 0); }
-  98%, 100% { opacity: 0; transform: translate(-155px, 0); }
 }
 </style>
