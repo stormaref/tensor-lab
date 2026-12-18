@@ -60,6 +60,8 @@
 * { box-sizing: border-box; }
 html { scroll-padding-top: 6.5rem; scroll-behavior: smooth; }
 body, h1, h2, h3, p, figure, ol { margin: 0; }
+#app { display: flex; flex-direction: column; min-height: 100svh; }
+#app > footer { margin-top: auto; }
 [hidden] { display: none !important; }
 a { color: inherit; text-underline-offset: .25em; }
 button { color: inherit; font: inherit; cursor: pointer; }

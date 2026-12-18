@@ -43,6 +43,7 @@ function pageHead(_html, { filename }) {
     'twitter:image': image, 'twitter:image:alt': imageAlt
   };
   return [
+    { tag: 'script', attrs: { src: '/appearance.js' } },
     { tag: 'title', children: title },
     { tag: 'link', attrs: { rel: 'canonical', href: url } },
     { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico?v=8', type: 'image/x-icon', sizes: '16x16 32x32 48x48' } },
