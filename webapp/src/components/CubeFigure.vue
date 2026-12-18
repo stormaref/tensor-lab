@@ -29,14 +29,20 @@ function assemble(cube, layer, arrival) {
 function startGusts(rest) {
   const planes = artwork.value.querySelectorAll('g[id^="Layer-"]');
   for (const [order, plane] of planes.entries()) {
-    const distance = 23 - order * 4;
-    const seated = 'translate(0px, 0px)';
-    gusts.push(plane.animate([
-      { offset: 0, transform: seated, easing: glide },
-      { offset: .13, transform: `translate(${-distance}px, ${-distance / 4}px)`, easing: glide },
-      { offset: .34, transform: seated },
-      { offset: 1, transform: seated }
-    ], { delay: rest + order * 450, duration: 6400, iterations: Infinity }));
+    const distance = 18 - order * 3;
+    for (const cube of plane.querySelectorAll('use')) {
+      const { e: x, f: y } = cube.transform.baseVal.consolidate().matrix;
+      // The breeze crosses each plane from upper right to lower left.
+      const delay = rest + order * 340 + (505 - x) * 1.2 + (y + 130) * .6;
+      // Animate translate separately from the logo's SVG position and scale.
+      gusts.push(cube.animate([
+        { translate: '0px 0px' },
+        { translate: `${-distance}px ${-distance / 4}px` }
+      ], {
+        delay, duration: 2400, direction: 'alternate', iterations: Infinity,
+        easing: 'cubic-bezier(.37, 0, .63, 1)'
+      }));
+    }
   }
 }
 
