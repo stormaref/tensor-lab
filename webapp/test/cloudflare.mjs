@@ -28,6 +28,8 @@ test('Cloudflare routes, authentication and concurrent catalogue updates', async
     assert.ok(html.includes('rel="icon" href="/favicon-32.png?v=9"'), page);
     assert.ok(html.includes('rel="mask-icon" href="/safari-pinned-tab.svg?v=9"'), page);
   }
+  const mark = await (await server.fetch("/assets/tensor-lab-logo.svg")).text();
+  assert.doesNotMatch(mark, /\sstyle\s*=/i, "The cube mark must work under style-src self");
   assert.match((await server.fetch('/assets/tensor-lab-preview.jpg?v=10', { method: 'HEAD' })).headers.get('content-type'), /^image\/jpeg/);
   assert.match((await server.fetch('/favicon.svg', { method: 'HEAD' })).headers.get('content-type'), /^image\/svg\+xml/);
   assert.match((await server.fetch('/favicon-32.png?v=9', { method: 'HEAD' })).headers.get('content-type'), /^image\/png/);
