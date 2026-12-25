@@ -1,69 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-80 -152 632 632">
-<defs>
-<g id="sd5e3ee"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#000"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#000"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#000"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#000"/></g>
-<g id="sadc6d9"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#000"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#000"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#000"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#000"/></g>
-<g id="s789bb8"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#000"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#000"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#000"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#000"/></g>
-<g id="s0d2d4d"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#000"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#000"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#000"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#000"/></g>
-<g id="saec7d9"><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 68.898,36.578 15.906,76.594 -68.898,51.589" fill="#000"/><polygon points="-68.898,-36.578 -15.906,-76.594 68.898,-51.589 15.906,-11.574" fill="#000"/><polygon points="15.906,-11.574 68.898,-51.589 68.898,36.578 15.906,76.594" fill="#000"/><polygon points="-68.898,-36.578 15.906,-11.574 15.906,76.594 -68.898,51.589" fill="#000"/></g>
-</defs>
-<g id="Layer-3">
-<use xlink:href="#sd5e3ee" transform="translate(501.408 -22.455) scale(0.18000)"/>
-<use xlink:href="#sd5e3ee" transform="translate(416.603 -47.459) scale(0.18000)"/>
-<use xlink:href="#sd5e3ee" transform="translate(331.799 -72.463) scale(0.18000)"/>
-<use xlink:href="#sd5e3ee" transform="translate(246.994 -97.468) scale(0.18000)"/>
-<use xlink:href="#sd5e3ee" transform="translate(162.189 -122.472) scale(0.18000)"/>
-<use xlink:href="#sd5e3ee" transform="translate(501.408 65.713) scale(0.12240)"/>
-<use xlink:href="#sd5e3ee" transform="translate(501.408 153.881) scale(0.12240)"/>
-<use xlink:href="#sd5e3ee" transform="translate(501.408 242.049) scale(0.12240)"/>
-<use xlink:href="#sd5e3ee" transform="translate(501.408 330.216) scale(0.12240)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 48 164 164">
+<g>
+<polygon fill="black" points="100.85596,182.18966 100.85596,203.30507 111.62512,195.39124 111.62512,174.27583"/>
+<polygon fill="black" points="100.85596,182.18966 80.60207,177.98181 80.60207,199.09722 100.85596,203.30507"/>
+<polygon fill="black" points="100.85596,182.18966 80.60207,177.98181 91.37126,170.06798 111.62512,174.27583"/>
 </g>
-<g id="Layer-2">
-<use xlink:href="#sadc6d9" transform="translate(468.970 2.040) scale(0.29000)"/>
-<use xlink:href="#sadc6d9" transform="translate(384.166 -22.965) scale(0.29000)"/>
-<use xlink:href="#sadc6d9" transform="translate(299.361 -47.969) scale(0.29000)"/>
-<use xlink:href="#sadc6d9" transform="translate(214.556 -72.973) scale(0.29000)"/>
-<use xlink:href="#sadc6d9" transform="translate(129.751 -97.978) scale(0.29000)"/>
-<use xlink:href="#sadc6d9" transform="translate(468.970 90.207) scale(0.19720)"/>
-<use xlink:href="#sadc6d9" transform="translate(468.970 178.375) scale(0.19720)"/>
-<use xlink:href="#sadc6d9" transform="translate(468.970 266.543) scale(0.19720)"/>
-<use xlink:href="#sadc6d9" transform="translate(468.970 354.711) scale(0.19720)"/>
+<g>
+<polygon fill="black" points="53.75390,98.74554 53.75390,119.86094 64.52306,111.94711 64.52306,90.83171"/>
+<polygon fill="black" points="53.75390,98.74554 33.50001,94.53768 33.50001,115.65309 53.75390,119.86094"/>
+<polygon fill="black" points="53.75390,98.74554 33.50001,94.53768 44.26917,86.62385 64.52306,90.83171"/>
 </g>
-<g id="Layer-1">
-<use xlink:href="#s789bb8" transform="translate(417.070 41.231) scale(0.41000)"/>
-<use xlink:href="#s789bb8" transform="translate(332.265 16.226) scale(0.41000)"/>
-<use xlink:href="#s789bb8" transform="translate(247.460 -8.778) scale(0.41000)"/>
-<use xlink:href="#s789bb8" transform="translate(162.656 -33.782) scale(0.41000)"/>
-<use xlink:href="#s789bb8" transform="translate(77.851 -58.787) scale(0.41000)"/>
-<use xlink:href="#s789bb8" transform="translate(417.070 129.398) scale(0.27880)"/>
-<use xlink:href="#s789bb8" transform="translate(417.070 217.566) scale(0.27880)"/>
-<use xlink:href="#s789bb8" transform="translate(417.070 305.734) scale(0.27880)"/>
-<use xlink:href="#s789bb8" transform="translate(417.070 393.902) scale(0.27880)"/>
+<g>
+<polygon fill="black" points="100.85596,157.63686 100.85596,178.75226 111.62512,170.83843 111.62512,149.72303"/>
+<polygon fill="black" points="100.85596,157.63686 80.60207,153.42900 80.60207,174.54441 100.85596,178.75226"/>
+<polygon fill="black" points="100.85596,157.63686 80.60207,153.42900 91.37126,145.51517 111.62512,149.72303"/>
 </g>
-<g id="Layer-0">
-<use xlink:href="#s0d2d4d" transform="translate(339.219 100.017) scale(0.60000)"/>
-<use xlink:href="#s0d2d4d" transform="translate(254.414 75.013) scale(0.60000)"/>
-<use xlink:href="#s0d2d4d" transform="translate(169.610 50.009) scale(0.60000)"/>
-<use xlink:href="#s0d2d4d" transform="translate(84.805 25.004) scale(0.60000)"/>
-<use xlink:href="#s0d2d4d" transform="translate(0.000 0.000) scale(0.60000)"/>
-<use xlink:href="#saec7d9" transform="translate(339.219 188.185) scale(0.26000)"/>
-<use xlink:href="#saec7d9" transform="translate(254.414 163.181) scale(0.26000)"/>
-<use xlink:href="#s0d2d4d" transform="translate(169.610 138.176) scale(0.60000)"/>
-<use xlink:href="#saec7d9" transform="translate(84.805 113.172) scale(0.26000)"/>
-<use xlink:href="#saec7d9" transform="translate(0.000 88.168) scale(0.26000)"/>
-<use xlink:href="#saec7d9" transform="translate(339.219 276.353) scale(0.24000)"/>
-<use xlink:href="#saec7d9" transform="translate(254.414 251.349) scale(0.24000)"/>
-<use xlink:href="#s0d2d4d" transform="translate(169.610 226.344) scale(0.60000)"/>
-<use xlink:href="#saec7d9" transform="translate(84.805 201.340) scale(0.24000)"/>
-<use xlink:href="#saec7d9" transform="translate(0.000 176.336) scale(0.24000)"/>
-<use xlink:href="#saec7d9" transform="translate(339.219 364.521) scale(0.22000)"/>
-<use xlink:href="#saec7d9" transform="translate(254.414 339.516) scale(0.22000)"/>
-<use xlink:href="#s0d2d4d" transform="translate(169.610 314.512) scale(0.60000)"/>
-<use xlink:href="#saec7d9" transform="translate(84.805 289.508) scale(0.22000)"/>
-<use xlink:href="#saec7d9" transform="translate(0.000 264.504) scale(0.22000)"/>
-<use xlink:href="#saec7d9" transform="translate(339.219 452.688) scale(0.20000)"/>
-<use xlink:href="#saec7d9" transform="translate(254.414 427.684) scale(0.20000)"/>
-<use xlink:href="#s0d2d4d" transform="translate(169.610 402.680) scale(0.60000)"/>
-<use xlink:href="#saec7d9" transform="translate(84.805 377.676) scale(0.20000)"/>
-<use xlink:href="#saec7d9" transform="translate(0.000 352.671) scale(0.20000)"/>
+<g>
+<polygon fill="black" points="124.40700,187.08252 124.40700,208.19792 135.17617,200.28409 135.17617,179.16869"/>
+<polygon fill="black" points="124.40700,187.08252 104.15311,182.87466 104.15311,203.99007 124.40700,208.19792"/>
+<polygon fill="black" points="124.40700,187.08252 104.15311,182.87466 114.92228,174.96083 135.17617,179.16869"/>
+</g>
+<g>
+<polygon fill="black" points="53.75390,74.19273 53.75390,95.30814 64.52306,87.39431 64.52306,66.27890"/>
+<polygon fill="black" points="53.75390,74.19273 33.50001,69.98487 33.50001,91.10028 53.75390,95.30814"/>
+<polygon fill="black" points="53.75390,74.19273 33.50001,69.98487 44.26917,62.07104 64.52306,66.27890"/>
+</g>
+<g>
+<polygon fill="black" points="77.30491,103.63839 77.30491,124.75380 88.07411,116.83997 88.07411,95.72456"/>
+<polygon fill="black" points="77.30491,103.63839 57.05102,99.43053 57.05102,120.54594 77.30491,124.75380"/>
+<polygon fill="black" points="77.30491,103.63839 57.05102,99.43053 67.82022,91.51670 88.07411,95.72456"/>
+</g>
+<g>
+<polygon fill="black" points="100.85596,133.08405 100.85596,154.19945 111.62512,146.28562 111.62512,125.17022"/>
+<polygon fill="black" points="100.85596,133.08405 80.60207,128.87619 80.60207,149.99160 100.85596,154.19945"/>
+<polygon fill="black" points="100.85596,133.08405 80.60207,128.87619 91.37126,120.96236 111.62512,125.17022"/>
+</g>
+<g>
+<polygon fill="black" points="124.40700,162.52971 124.40700,183.64511 135.17617,175.73128 135.17617,154.61588"/>
+<polygon fill="black" points="124.40700,162.52971 104.15311,158.32185 104.15311,179.43726 124.40700,183.64511"/>
+<polygon fill="black" points="124.40700,162.52971 104.15311,158.32185 114.92228,150.40802 135.17617,154.61588"/>
+</g>
+<g>
+<polygon fill="black" points="77.30491,79.08558 77.30491,100.20099 88.07411,92.28718 88.07411,71.17175"/>
+<polygon fill="black" points="77.30491,79.08558 57.05102,74.87772 57.05102,95.99313 77.30491,100.20099"/>
+<polygon fill="black" points="77.30491,79.08558 57.05102,74.87772 67.82022,66.96389 88.07411,71.17175"/>
+</g>
+<g>
+<polygon fill="black" points="100.85596,108.53124 100.85596,129.64665 111.62512,121.73284 111.62512,100.61741"/>
+<polygon fill="black" points="100.85596,108.53124 80.60207,104.32338 80.60207,125.43879 100.85596,129.64665"/>
+<polygon fill="black" points="100.85596,108.53124 80.60207,104.32338 91.37126,96.40955 111.62512,100.61741"/>
+</g>
+<g>
+<polygon fill="black" points="124.40700,137.97690 124.40700,159.09231 135.17617,151.17850 135.17617,130.06307"/>
+<polygon fill="black" points="124.40700,137.97690 104.15311,133.76904 104.15311,154.88445 124.40700,159.09231"/>
+<polygon fill="black" points="124.40700,137.97690 104.15311,133.76904 114.92228,125.85521 135.17617,130.06307"/>
+</g>
+<g>
+<polygon fill="black" points="100.85596,83.97843 100.85596,105.09384 111.62512,97.18003 111.62512,76.06463"/>
+<polygon fill="black" points="100.85596,83.97843 80.60207,79.77057 80.60207,100.88601 100.85596,105.09384"/>
+<polygon fill="black" points="100.85596,83.97843 80.60207,79.77057 91.37126,71.85677 111.62512,76.06463"/>
+</g>
+<g>
+<polygon fill="black" points="124.40700,113.42409 124.40700,134.53952 135.17617,126.62569 135.17617,105.51029"/>
+<polygon fill="black" points="124.40700,113.42409 104.15311,109.21623 104.15311,130.33167 124.40700,134.53952"/>
+<polygon fill="black" points="124.40700,113.42409 104.15311,109.21623 114.92228,101.30243 135.17617,105.51029"/>
+</g>
+<g>
+<polygon fill="black" points="124.40700,88.87128 124.40700,109.98671 135.17617,102.07288 135.17617,80.95748"/>
+<polygon fill="black" points="124.40700,88.87128 104.15311,84.66345 104.15311,105.77886 124.40700,109.98671"/>
+<polygon fill="black" points="124.40700,88.87128 104.15311,84.66345 114.92228,76.74962 135.17617,80.95748"/>
+</g>
+<g>
+<polygon fill="black" points="147.95802,118.31694 147.95802,139.43237 158.72721,131.51854 158.72721,110.40314"/>
+<polygon fill="black" points="147.95802,118.31694 127.70413,114.10911 127.70413,135.22452 147.95802,139.43237"/>
+<polygon fill="black" points="147.95802,118.31694 127.70413,114.10911 138.47332,106.19528 158.72721,110.40314"/>
+</g>
+<g>
+<polygon fill="black" points="147.95802,93.76416 147.95802,114.87957 158.72721,106.96574 158.72721,85.85033"/>
+<polygon fill="black" points="147.95802,93.76416 127.70413,89.55630 127.70413,110.67171 147.95802,114.87957"/>
+<polygon fill="black" points="147.95802,93.76416 127.70413,89.55630 138.47332,81.64247 158.72721,85.85033"/>
+</g>
+<g>
+<polygon fill="black" points="171.50906,123.20982 171.50906,144.32522 182.27823,136.41139 182.27823,115.29599"/>
+<polygon fill="black" points="171.50906,123.20982 151.25517,119.00196 151.25517,140.11737 171.50906,144.32522"/>
+<polygon fill="black" points="171.50906,123.20982 151.25517,119.00196 162.02434,111.08813 182.27823,115.29599"/>
+</g>
+<g>
+<polygon fill="black" points="171.50906,98.65701 171.50906,119.77242 182.27823,111.85859 182.27823,90.74318"/>
+<polygon fill="black" points="171.50906,98.65701 151.25517,94.44915 151.25517,115.56456 171.50906,119.77242"/>
+<polygon fill="black" points="171.50906,98.65701 151.25517,94.44915 162.02434,86.53532 182.27823,90.74318"/>
 </g>
 </svg>
