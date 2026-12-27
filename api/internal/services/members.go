@@ -24,6 +24,7 @@ type Member struct {
 	Name     string       `json:"name"`
 	Role     string       `json:"role"`
 	Intro    string       `json:"intro"`
+	Teaching string       `json:"teaching,omitempty"`
 	Bio      string       `json:"bio"`
 	Photo    string       `json:"photo"`
 	Current  *bool        `json:"current"`
@@ -67,6 +68,9 @@ func (p *Member) validate() error {
 		return err
 	}
 	if err := field(&p.Bio, "biography", 5000, false); err != nil {
+		return err
+	}
+	if err := field(&p.Teaching, "teaching experience", 5000, false); err != nil {
 		return err
 	}
 	if p.Current == nil {

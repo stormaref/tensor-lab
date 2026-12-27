@@ -48,6 +48,7 @@ export function member(input, photo) {
   return {
     name: field(input.name, 'name', 150, true), role: field(input.role, 'role', 120, true),
     intro: field(input.intro, 'introduction', 600), bio: field(input.bio, 'biography', 5000),
+    teaching: field(input.teaching, 'teaching experience', 5000),
     current: input.current, photo,
     links: input.links.map(link => {
       const label = field(link?.label, 'link label', 80, true);

@@ -367,11 +367,35 @@ h2 { font-size: clamp(1.75rem,3vw,2.8rem); }
 .portrait-editor .links { align-items: center; }
 
 .back-to-directory { margin-bottom: 1.5rem; }
-.personal-profile { max-width: 68rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 4rem); }
-.personal-profile .portrait { width: clamp(5rem, 14vw, 11rem); }
-.personal-profile h1 { font: 400 clamp(2rem, 5vw, 4.5rem)/1.05 var(--serif); }
-.personal-profile .profile-body { margin-top: 2rem; overflow-wrap: anywhere; }
-.personal-profile .profile-body > p { font-size: 1.15rem; }
-.personal-profile .profile-body h2 { margin: 1.75rem 0 .65rem; font-size: 1.45rem; }
-.personal-profile .biography p { white-space: pre-line; }
-.personal-profile .links { margin-top: 1.25rem; }
+.member-page {
+  display: grid;
+  grid-template-columns: minmax(9rem, 19rem) minmax(0, 1fr);
+  grid-template-areas: "contact title" "contact writing";
+  gap: 2.5rem clamp(2rem, 7vw, 8rem);
+  max-width: 84rem; margin: 1rem auto 0; align-items: start;
+}
+.member-title { grid-area: title; align-self: end; overflow-wrap: anywhere; }
+.member-title .role { font: 500 .85rem/1.4 var(--mono); margin-bottom: .8rem; }
+.member-title h1 { font: 400 clamp(3rem, 6vw, 6rem)/.98 var(--serif); letter-spacing: -.045em; }
+.member-intro { max-width: 53ch; margin-top: 1rem; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.member-contact { grid-area: contact; }
+.member-photo, .member-monogram { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.member-monogram { display: grid; place-items: center; background: var(--logo-face); color: #e6eff4; font: italic 400 clamp(4rem, 9vw, 8rem)/1 var(--serif); letter-spacing: -.06em; }
+.member-links { display: flex; align-items: flex-start; flex-direction: column; margin-top: 1rem; }
+.member-writing { grid-area: writing; display: grid; gap: 3rem; min-width: 0; overflow-wrap: anywhere; }
+.member-writing h2 { font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.12 var(--serif); margin-bottom: 1rem; }
+.member-writing section > p { white-space: pre-line; max-width: 66ch; line-height: 1.75; }
+.member-writing section > p + p { margin-top: 1rem; }
+.member-publications { list-style: none; padding: 0; }
+.member-publications li { display: grid; grid-template-columns: 4ch 1fr; gap: 1.25rem; margin-bottom: 1.6rem; }
+.member-publications .year { padding-top: .15rem; }
+.member-publications h3 { font: 600 1.1rem/1.4 var(--sans); margin-bottom: .3rem; }
+.member-publications h3 a { text-decoration: none; }
+.member-publications h3 a:hover { text-decoration: underline; }
+.member-publications p { font-size: .9rem; color: var(--muted); }
+@media (max-width: 42.5em) {
+  .member-page { grid-template-columns: 1fr; grid-template-areas: "title" "contact" "writing"; gap: 1.75rem; }
+  .member-contact { display: flex; align-items: center; gap: 1rem; }
+  .member-photo, .member-monogram { width: 6.5rem; }
+  .member-links { margin: 0; min-width: 0; }
+}

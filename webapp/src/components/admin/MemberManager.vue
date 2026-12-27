@@ -20,6 +20,7 @@
       <div class="people-heading"><h3>Public profile</h3><a v-if="editing.id" :href="memberProfileUrl(editing.id)" target="_blank" rel="noopener">View profile ↗</a></div>
       <AppTextField label="Short introduction" multiline v-model.trim="editing.intro" maxlength="600" rows="2" />
       <AppTextField label="About this person" placeholder="Write about their background, research interests, and current work." multiline v-model.trim="editing.bio" maxlength="5000" rows="7" />
+      <AppTextField label="Teaching and supervision" multiline v-model.trim="editing.teaching" maxlength="5000" rows="4" placeholder="Courses taught, teaching assistantships, or supervision. Include the institution and term where relevant." />
       <h3>Social and profile links</h3><div v-for="(link,i) in editing.links" :key="i" class="link-editor">
         <AppTextField :id="'link-label-'+i" label="Label" v-model.trim="link.label" required maxlength="80" placeholder="LinkedIn" /><AppTextField :id="'link-url-'+i" label="URL" v-model.trim="link.url" type="url" required maxlength="1800" placeholder="https://" />
         <AdminActionButton action="remove" :label="'Remove link ' + (i + 1) + (link.label ? ' (' + link.label + ')' : '')" @click="editing.links.splice(i,1)" /></div>
