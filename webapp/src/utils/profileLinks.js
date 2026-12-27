@@ -27,3 +27,7 @@ export function profileLinkIcon(link) {
   if (/(^|\.)dblp\.org$/.test(host)) return 'dblp';
   return 'link';
 }
+
+export function memberProfileUrl(id) {
+  return '/people/' + encodeURIComponent(id);
+}

@@ -3,7 +3,7 @@
     <template v-if="!editing"><div class="people-heading"><h2>Members</h2><AppButton id="add-member" variant="primary" :disabled="busy" @click="edit(null)">Add member</AppButton></div>
       <p v-if="!site.people.length">No members yet.</p>
       <article v-for="p in site.people" :key="p.id" class="admin-row">
-        <div class="admin-member"><strong>{{p.name}}</strong><p>{{p.role}}</p></div>
+        <div class="admin-member"><a :href="memberProfileUrl(p.id)"><strong>{{p.name}}</strong></a><p>{{p.role}}</p></div>
         <span class="member-status" :class="{ current: p.current }">{{ p.current ? 'Current member' : 'Former member' }}</span>
         <div class="member-actions">
           <AdminActionButton action="edit" :id="'edit-'+p.id" :label="'Edit '+p.name" :disabled="busy" @click="edit(p)" />
@@ -17,8 +17,9 @@
       <fieldset :disabled="busy"><AppTextField id="member-name" label="Name" required maxlength="150" v-model.trim="editing.name" /><AppTextField label="Role" required maxlength="120" v-model.trim="editing.role" placeholder="PhD student" />
       <AppSelect label="Status" v-model="editing.current"><option :value="true">Current member</option><option :value="false">Former member</option></AppSelect>
       <PortraitEditor v-model="editing.photo" :run="run" />
-      <AppTextField label="Homepage introduction" multiline v-model.trim="editing.intro" maxlength="600" rows="2" />
-      <AppTextField label="Profile biography" multiline v-model.trim="editing.bio" maxlength="5000" rows="4" />
+      <div class="people-heading"><h3>Public profile</h3><a v-if="editing.id" :href="memberProfileUrl(editing.id)" target="_blank" rel="noopener">View profile ↗</a></div>
+      <AppTextField label="Short introduction" multiline v-model.trim="editing.intro" maxlength="600" rows="2" />
+      <AppTextField label="About this person" placeholder="Write about their background, research interests, and current work." multiline v-model.trim="editing.bio" maxlength="5000" rows="7" />
       <h3>Social and profile links</h3><div v-for="(link,i) in editing.links" :key="i" class="link-editor">
         <AppTextField :id="'link-label-'+i" label="Label" v-model.trim="link.label" required maxlength="80" placeholder="LinkedIn" /><AppTextField :id="'link-url-'+i" label="URL" v-model.trim="link.url" type="url" required maxlength="1800" placeholder="https://" />
         <AdminActionButton action="remove" :label="'Remove link ' + (i + 1) + (link.label ? ' (' + link.label + ')' : '')" @click="editing.links.splice(i,1)" /></div>
@@ -41,7 +42,7 @@ import AppSelect from '../ui/AppSelect.vue';
 import AppTextField from '../ui/AppTextField.vue';
 import PortraitEditor from './PortraitEditor.vue';
 import { nextTick, ref } from 'vue';
-import { profileLinkPresets } from '../../utils/profileLinks.js';
+import { memberProfileUrl, profileLinkPresets } from '../../utils/profileLinks.js';
 
 const props = defineProps({
   site: { type: Object, required: true },

@@ -67,6 +67,10 @@ function redirectPageAliases(server) {
     const url = req.url || '/';
     const query = url.indexOf('?');
     const path = query < 0 ? url : url.slice(0, query);
+    if (/^\/people\/[^/]+\/?$/.test(path) && ['GET', 'HEAD'].includes(req.method)) {
+      req.url = '/people.html' + (query < 0 ? '' : url.slice(query));
+      return next();
+    }
     const canonical = redirects.get(path);
     if (!canonical || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
     res.writeHead(308, { Location: canonical + (query < 0 ? '' : url.slice(query)) });

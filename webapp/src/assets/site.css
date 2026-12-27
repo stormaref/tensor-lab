@@ -365,3 +365,13 @@ h2 { font-size: clamp(1.75rem,3vw,2.8rem); }
 }
 .portrait-editor { display: grid; gap: .5rem; }
 .portrait-editor .links { align-items: center; }
+
+.back-to-directory { margin-bottom: 1.5rem; }
+.personal-profile { max-width: 68rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 4rem); }
+.personal-profile .portrait { width: clamp(5rem, 14vw, 11rem); }
+.personal-profile h1 { font: 400 clamp(2rem, 5vw, 4.5rem)/1.05 var(--serif); }
+.personal-profile .profile-body { margin-top: 2rem; overflow-wrap: anywhere; }
+.personal-profile .profile-body > p { font-size: 1.15rem; }
+.personal-profile .profile-body h2 { margin: 1.75rem 0 .65rem; font-size: 1.45rem; }
+.personal-profile .biography p { white-space: pre-line; }
+.personal-profile .links { margin-top: 1.25rem; }

@@ -28,7 +28,9 @@ export async function verifyCatalogue(request, token) {
   assert.equal(portrait.headers.get('content-type'), 'image/jpeg');
   assert.deepEqual(Buffer.from(await portrait.arrayBuffer()), jpeg);
   profile.name = 'Edited member';
+  profile.bio = 'First paragraph.\n\nSecond paragraph.';
   assert.equal((await admin(memberPath, 'PUT', profile)).status, 200);
+  assert.equal((await site()).people.find(p => p.id === memberId).bio, profile.bio);
   assert.equal((await admin(memberPath, 'PUT', profile)).status, 409);
   assert.equal((await request(profile.photo, { method: 'HEAD' })).status, 200);
   assert.equal((await admin(memberPath, 'DELETE', { revision: 2 })).status, 200);

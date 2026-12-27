@@ -1,3 +1,5 @@
 /index / 308
 /index/ / 308
 /index.html / 308
+/people/:member /people 200
+/people/:member/ /people 200

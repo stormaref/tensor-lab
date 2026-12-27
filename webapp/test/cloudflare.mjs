@@ -28,6 +28,11 @@ test('Cloudflare routes, authentication and concurrent catalogue updates', async
     assert.ok(html.includes('rel="icon" href="/favicon-32.png?v=9"'), page);
     assert.ok(html.includes('rel="mask-icon" href="/safari-pinned-tab.svg?v=9"'), page);
   }
+  for (const path of ['/people/mostafa-shamsi', '/people/aref-azizian/']) {
+    const profile = await server.fetch(path);
+    assert.equal(profile.status, 200, path);
+    assert.match(await profile.text(), /data-page="people"/);
+  }
   const mark = await (await server.fetch("/assets/tensor-lab-logo.svg")).text();
   assert.doesNotMatch(mark, /\sstyle\s*=/i, "The cube mark must work under style-src self");
   assert.match((await server.fetch('/assets/tensor-lab-preview.jpg?v=10', { method: 'HEAD' })).headers.get('content-type'), /^image\/jpeg/);

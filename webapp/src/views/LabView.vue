@@ -8,9 +8,10 @@ import { getSite } from '../services/api.js';
 
 export default {
   components: { AppButton, MemberProfile, PublicationCatalogue, PublicationEntry },
-  props: { view: {type: String, required: true} },
+  props: { view: {type: String, required: true}, memberId: String },
   data: () => ({site: null, error: ''}),
     computed:{
+      person() { return this.site?.people.find(p => encodeURIComponent(p.id) === this.memberId); },
       chronologicalPapers() {
         return [...this.site.papers].sort((a, b) => (b.year || 0) - (a.year || 0));
       },
@@ -22,6 +23,10 @@ export default {
       this.error = '';
       try {
         this.site = await getSite();
+        if (this.memberId) {
+          document.title = (this.person?.name || 'Member not found') + ' · Tensor Lab';
+          document.querySelector('link[rel="canonical"]').href = location.origin + location.pathname.replace(/\/$/, '');
+        }
         await nextTick();
         if (location.hash) {
           const hash = location.hash.slice(1);
@@ -50,6 +55,10 @@ export default {
 </Teleport>
 <div v-if="error" role="alert">{{error}} <AppButton class="text-link plain" @click="load">Try again</AppButton></div>
       <p v-else-if="!site" role="status">{{ view === 'publications' ? 'Loading publications…' : 'Loading members…' }}</p>
+      <template v-else-if="memberId">
+        <MemberProfile v-if="person" :person="person" :papers="site.papers" personal />
+        <h1 v-else>Member not found</h1>
+      </template>
       <PublicationCatalogue v-else-if="view==='publications'" :papers="chronologicalPapers"></PublicationCatalogue>
       <template v-else>
         <teleport v-if="view==='home'" to="#featured-list">
